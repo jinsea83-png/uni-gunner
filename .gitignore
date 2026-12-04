@@ -1,0 +1,8 @@
+# 빌드 산출물 · 대용량 원본 (저장소에는 소스만)
+node_modules/
+www/
+android/
+__pycache__/
+*.pyc
+assets/raw/
+tools/

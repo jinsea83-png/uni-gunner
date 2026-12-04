@@ -1,0 +1,28 @@
+{
+  "appId": "com.jinsea83.catmercenary",
+  "appName": "택티컬 냥용병단",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#080c0f",
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#080c0f",
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0a1216",
+      "overlaysWebView": false
+    }
+  }
+}

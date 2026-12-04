@@ -1,0 +1,25 @@
+{
+  "name": "cat-mercenary-idle-gunner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "택티컬 냥용병단 (Cat Mercenary: Idle Gunner) — 방치형 슈팅 머지 RPG. Capacitor 기반 Android 래핑 및 Google Play 출시용.",
+  "author": "jinsea83",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build:web": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www');for(const f of ['index.html'])fs.copyFileSync(f,'www/'+f);fs.cpSync('assets','www/assets',{recursive:true});console.log('www/ ready')\"",
+    "serve:web": "node -e \"const http=require('http'),fs=require('fs'),p=require('path');const t={'.html':'text/html','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.css':'text/css'};http.createServer((q,s)=>{let f=decodeURIComponent(q.url.split('?')[0]);if(f==='/')f='/index.html';const fp=p.join(process.cwd(),f);fs.readFile(fp,(e,d)=>{if(e){s.writeHead(404);return s.end('404')}s.writeHead(200,{'Content-Type':t[p.extname(fp)]||'application/octet-stream'});s.end(d)})}).listen(8080,()=>console.log('http://localhost:8080'))\"",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "android:apk": "cd android && ./gradlew assembleDebug",
+    "android:aab": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/splash-screen": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
