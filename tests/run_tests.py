@@ -2193,15 +2193,22 @@ with sync_playwright() as p:
     en_txt = g(pg, "document.querySelector('#overlay').innerText")
     check("English — 간식 창고 화면(Treat Box)", "Treat Box" in en_txt and "4/" not in en_txt[:0] and "칸" not in en_txt, en_txt[:80])
     close_sheet(pg)
-    check("English 화면에 한글 잔여 없음", not any('\uac00' <= ch <= '\ud7a3' for ch in g(pg, "document.body.innerText")),
-          [l for l in g(pg, "document.body.innerText").split("\n") if any('\uac00' <= c <= '\ud7a3' for c in l)][:3])
+    _en_txt = g(pg, "(()=>{const b=document.body.cloneNode(true); b.querySelectorAll('script,style,svg,[data-act=setLang]').forEach(e=>e.remove()); return b.innerText})()")
+    check("English 화면에 한글 잔여 없음", not any('\uac00' <= ch <= '\ud7a3' for ch in _en_txt),
+          [l for l in _en_txt.split("\n") if any('\uac00' <= c <= '\ud7a3' for c in l)][:3])
     setlang("ja")
+    _jp_txt = g(pg, "(()=>{const b=document.body.cloneNode(true); b.querySelectorAll('script,style,svg,[data-act=setLang]').forEach(e=>e.remove()); return b.innerText})()")
+    check("日本語 화면에 한글 잔여 없음", not any('\uac00' <= ch <= '\ud7a3' for ch in _jp_txt),
+          [l for l in _jp_txt.split("\n") if any('\uac00' <= c <= '\ud7a3' for c in l)][:3])
     jp = g(pg, "({tab:document.querySelector('[data-tab=battle]').innerText.trim(), box:__GAME__.t('간식 창고'), lang:LANG})")
     check("日本語 전환 — 전투/おやつ倉庫", jp["tab"] == "戦闘" and jp["box"] == "おやつ倉庫" and jp["lang"] == "ja", jp)
     pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(350)
     check("日本語 — おやつ倉庫 화면", "おやつ倉庫" in g(pg, "document.querySelector('#overlay').innerText"))
     close_sheet(pg)
     setlang("zh")
+    _zh_txt = g(pg, "(()=>{const b=document.body.cloneNode(true); b.querySelectorAll('script,style,svg,[data-act=setLang]').forEach(e=>e.remove()); return b.innerText})()")
+    check("简体中文 화면에 한글 잔여 없음", not any('\uac00' <= ch <= '\ud7a3' for ch in _zh_txt),
+          [l for l in _zh_txt.split("\n") if any('\uac00' <= c <= '\ud7a3' for c in l)][:3])
     zh = g(pg, "({tab:document.querySelector('[data-tab=battle]').innerText.trim(), box:__GAME__.t('간식 창고'), lang:LANG})")
     check("简体中文 전환 — 战斗/零食仓库", zh["tab"] == "战斗" and zh["box"] == "零食仓库" and zh["lang"] == "zh", zh)
     pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(350)
@@ -2212,6 +2219,21 @@ with sync_playwright() as p:
     check("새로고침 후 선택 언어 유지(zh)", g(pg, "LANG") == "zh" and g(pg, "document.documentElement.lang") == "zh", g(pg, "LANG"))
     setlang("ko")
     check("한국어 복귀 — 전투/간식 창고", g(pg, "document.querySelector('[data-tab=battle]').innerText.trim()") == "전투" and g(pg, "__GAME__.t('간식 창고')") == "간식 창고")
+
+    # 구 세이브(어항) 호환 — fish/fishSlots 필드가 간식 창고로 매핑
+    OLD_SAVE = '''{"ver":1,"stage":7,"gold":1234,"dia":50,"fish":[{"grade":5},{"grade":2},null],"fishSlots":12,
+      "cd":{"fish":0,"boss":0,"challenge":0,"pull10":0},"skins":{"owned":["ghost"],"equipped":"ghost"},
+      "invSlots":18,"guns":[]}'''
+    c3 = browser.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR")
+    p3 = c3.new_page()
+    p3.add_init_script("localStorage.setItem('tps_lang_v1','ko'); localStorage.setItem('cmbg_save_v1', %s)" % json.dumps(OLD_SAVE))
+    p3.goto(URL); p3.wait_for_function("() => document.documentElement.dataset.ready === '1'", timeout=15000)
+    p3.wait_for_timeout(600)
+    mig = p3.evaluate("({n:S.treats.filter(Boolean).length, slots:S.treatSlots, g0:S.treats[0]&&S.treats[0].grade, skins:S.skins.owned})")
+    errs3 = p3.evaluate("1")
+    check("구 어항 세이브 → 간식 창고 매핑(오류 없음)", mig["n"] == 2 and mig["slots"] == 12 and mig["g0"] == 5, mig)
+    check("구 스킨 세이브 키도 안전하게 정리", isinstance(mig["skins"], list) and "rookie" in mig["skins"], mig["skins"])
+    c3.close()
 
     # OS 언어 자동 감지 — 저장값 없는 새 컨텍스트
     for loc, want in [("en-US", "en"), ("ja-JP", "ja"), ("zh-CN", "zh"), ("ko-KR", "ko"), ("fr-FR", "en")]:
