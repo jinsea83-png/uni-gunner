@@ -20,12 +20,12 @@
     {
       "test": "자동 사격 · 골드 획득",
       "ok": true,
-      "detail": "0 -> 110"
+      "detail": "55 -> 165"
     },
     {
       "test": "장애물 파괴 카운트",
       "ok": true,
-      "detail": "0 -> 2"
+      "detail": "1 -> 3"
     },
     {
       "test": "스테이지 진행",
@@ -185,17 +185,17 @@
     {
       "test": "보스 누적 피해 증가",
       "ok": true,
-      "detail": "3036 -> 6682"
+      "detail": "6435 -> 11842"
     },
     {
       "test": "도전 종료 후 보상 모달",
       "ok": true,
-      "detail": "CHALLENGE RESULT\n보상 지급\n다이아 +8\n장애물 2개 파괴\n확인"
+      "detail": "CHALLENGE RESULT\n보상 지급\n다이아 +8\n장애물 1개 파괴\n확인"
     },
     {
       "test": "도전 보상 다이아 지급",
       "ok": true,
-      "detail": "1120 -> 1128"
+      "detail": "1121 -> 1129"
     },
     {
       "test": "환생 버튼 활성(Stage 14)",
@@ -250,7 +250,7 @@
     {
       "test": "패스 적용 시 광고 없이 즉시 수령",
       "ok": true,
-      "detail": "1128 -> 1168"
+      "detail": "1129 -> 1169"
     },
     {
       "test": "스킨 구매(정찰병 시바)",
@@ -285,12 +285,12 @@
     {
       "test": "오프라인 보상 모달",
       "ok": true,
-      "detail": "오프라인 보상\n2시간 0분 방치\n골드 +60M\n분대가 자리를 비운 동안 사냥했습니다\n다이아 +6\n최대 24시간 누적\n수령\n오프라인 보상은 최대 "
+      "detail": "오프라인 보상\n2시간 0분 방치\n골드 +78M\n분대가 자리를 비운 동안 사냥했습니다\n다이아 +6\n최대 24시간 누적\n수령\n오프라인 보상은 최대 "
     },
     {
       "test": "리로드 후 세이브 복원",
       "ok": true,
-      "detail": "{'gold': 60346850, 'stage': 2, 'guns': 14, 'pts': 69} vs {'gold': 60346792, 'stage': 2, 'guns': 14, 'pts': 69}"
+      "detail": "{'gold': 78230810, 'stage': 2, 'guns': 14, 'pts': 69} vs {'gold': 78230752, 'stage': 2, 'guns': 14, 'pts': 69}"
     },
     {
       "test": "메인 스테이지 배경 밝기",
@@ -300,12 +300,12 @@
     {
       "test": "꾹 누르면 연속 강화(0.9초)",
       "ok": true,
-      "detail": "Lv 1 -> 9"
+      "detail": "Lv 1 -> 11"
     },
     {
       "test": "손 뗀 뒤 연속 강화 중지",
       "ok": true,
-      "detail": "9"
+      "detail": "11"
     },
     {
       "test": "연속 강화 골드 소모",
@@ -315,17 +315,17 @@
     {
       "test": "골드 소진 시 강화 중단",
       "ok": true,
-      "detail": "{\"atk\":9,\"spd\":1,\"gld\":1}"
+      "detail": "{\"atk\":11,\"spd\":1,\"gld\":1}"
     },
     {
       "test": "영구강화 꾹 누르면 연속 강화",
       "ok": true,
-      "detail": "Lv 0 -> 8"
+      "detail": "Lv 0 -> 9"
     },
     {
       "test": "영구강화 포인트 차감",
       "ok": true,
-      "detail": "44"
+      "detail": "35"
     },
     {
       "test": "인벤토리 헤더에 자동합성 버튼",
@@ -370,7 +370,7 @@
     {
       "test": "적 스폰 시 아트 지정",
       "ok": true,
-      "detail": "[\"barricade\",\"barricade\",\"barricade\"]"
+      "detail": "[\"barricade\",\"barricade\",\"beast\"]"
     },
     {
       "test": "기본 인벤토리 18칸",
@@ -475,12 +475,12 @@
     {
       "test": "모달 위에 토스트가 실제로 그려짐",
       "ok": true,
-      "detail": "픽셀 차이 46.1"
+      "detail": "픽셀 차이 46.0"
     },
     {
       "test": "1회 뽑기 결과 팝업",
       "ok": true,
-      "detail": "보급 결과\n1회 · -10\n✕\nD 폭발 런처\nD등급\n같은 총을 드래그해 "
+      "detail": "보급 결과\n1회 · -10\n✕\nC 기관단총\nC등급\n같은 총을 드래그해 합"
     },
     {
       "test": "'한 번 더' 버튼 표시",
@@ -505,7 +505,7 @@
     {
       "test": "10회 결과에 '10회 더 뽑기'",
       "ok": true,
-      "detail": "보급 결과\n10회 · -90\n✕\nB 샷건\nB등급\nC 기관단총\nC등급\nC 기관단총\nC등급\nD 저격소총\nD등급\n"
+      "detail": "보급 결과\n10회 · -90\n✕\nB 권총\nB등급\nD 저격소총\nD등급\nD 샷건\nD등급\nD 폭발 런처\nD등급\nD"
     },
     {
       "test": "다이아 부족 시 뽑기 차단",
@@ -680,7 +680,7 @@
     {
       "test": "일괄 수령 토스트 안내",
       "ok": true,
-      "detail": "일일 미션 3건 일괄 수령 · 다이아 +105\nSECTOR CLEAR · STAGE 4-1"
+      "detail": "일일 미션 3건 일괄 수령 · 다이아 +105"
     },
     {
       "test": "주간 미션에도 전체받기 버튼",
@@ -765,7 +765,7 @@
     {
       "test": "확장 칸 사용 · 빈칸 자동 채움",
       "ok": true,
-      "detail": "[{\"grade\":1},{\"grade\":3}]"
+      "detail": "[{\"grade\":0},{\"grade\":3}]"
     },
     {
       "test": "새로고침 후 24칸 유지",
@@ -925,7 +925,7 @@
     {
       "test": "잠금 펫 구매 차단(다이아·보유 변화 없음)",
       "ok": true,
-      "detail": "SECTOR CLEAR · STAGE 2-3\nSTAGE 160 달성 시 해금"
+      "detail": "STAGE 160 달성 시 해금"
     },
     {
       "test": "신규 펫 구매(황금 거북 · 13,000◆ 차감)",
@@ -1050,7 +1050,7 @@
     {
       "test": "최대 뽑기 — 지급된 간식 모두 grade≥1",
       "ok": true,
-      "detail": "[1,1,2,2,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,2,4,1,1,1]"
+      "detail": "[2,1,1,1,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1]"
     },
     {
       "test": "무료 뽑기는 기존대로 D등급 가능",
@@ -1060,12 +1060,12 @@
     {
       "test": "10회 뽑기 결과 팝업에 자동합성 버튼",
       "ok": true,
-      "detail": "{'inRow': True, 'rowHasClose': True, 'gap': -160, 'text': '보급 결과\\n10회 · -90\\n✕\\nB 기관단총\\nB등급\\nD 샷건\\nD등급\\nD 폭발 런처\\nD등급\\nD 레이저\\nD등급\\nC 폭발 런처\\nC등급\\nC 기관단총\\nC등급\\nD 폭발 런처\\nD등급\\nC 저격소총\\nC등급\\nD 폭발 런처\\nD등급\\nD '}"
+      "detail": "{'inRow': True, 'rowHasClose': True, 'gap': -160, 'text': '보급 결과\\n10회 · -90\\n✕\\nB 권총\\nB등급\\nD 샷건\\nD등급\\nC 폭발 런처\\nC등급\\nD 권총\\nD등급\\nD 레이저\\nD등급\\nC 폭발 런처\\nC등급\\nD 권총\\nD등급\\nC 레이저\\nC등급\\nD 샷건\\nD등급\\nD 샷건\\nD등급\\n같은 총'}"
     },
     {
       "test": "팝업에서 자동합성 실행(무기 수 감소)",
       "ok": true,
-      "detail": "{'before': 22, 'after': 10}"
+      "detail": "{'before': 22, 'after': 7}"
     },
     {
       "test": "자동합성 후에도 뽑기 팝업 유지",
@@ -1075,17 +1075,17 @@
     {
       "test": "자동합성 결과 토스트 표시",
       "ok": true,
-      "detail": "최적 화력 자동 배치 완료 · DPS 302K\nSECTOR CLEAR · STAGE 4-1\n자동합성 12회 "
+      "detail": "간식 24개 획득 · -1,200 다이아 · 최고 삑삑이 공\n최적 화력 자동 배치 완료 · DPS 239K\n"
     },
     {
       "test": "합성 결과가 인벤토리에 반영(최고 등급 상승)",
       "ok": true,
-      "detail": "[3,2,2,2,1,1,0,0,0,0]"
+      "detail": "[4,2,1,1,1,0,0]"
     },
     {
       "test": "100회 뽑기 결과 팝업에 자동합성 버튼",
       "ok": true,
-      "detail": "{'has': True, 'inRow': True, 'text': '보급 결과\\n100회 · A↑ · -1,500\\n✕\\nSS ×1\\nX ×6\\nS ×22\\nA ×71\\nSS 기관단총\\nSS등급\\nX 샷건\\nX등급\\nX 폭발 런처\\nX등급\\nX 저격소총\\nX등급\\nX 레이저\\nX등급\\nX 권총\\nX등급\\nX 권총\\nX등급\\nS 샷건\\nS등급\\nS 샷건\\nS등급\\nS 기관단총\\nS등급\\nS 기관단총\\nS'}"
+      "detail": "{'has': True, 'inRow': True, 'text': '보급 결과\\n100회 · A↑ · -1,500\\n✕\\nX ×3\\nS ×19\\nA ×78\\nX 샷건\\nX등급\\nX 기관단총\\nX등급\\nX 저격소총\\nX등급\\nS 샷건\\nS등급\\nS 샷건\\nS등급\\nS 기관단총\\nS등급\\nS 기관단총\\nS등급\\nS 기관단총\\nS등급\\nS 기관단총\\nS등급\\nS 기관단총\\nS등급\\nS 폭발 런처\\nS등급\\n'}"
     },
     {
       "test": "100회 팝업 자동합성 실행",
@@ -1100,7 +1100,7 @@
     {
       "test": "100회 팝업 자동합성 토스트",
       "ok": true,
-      "detail": "SECTOR CLEAR · STAGE 5-2\n자동합성 93회 · SR 저격소총 획득\n⚠ 보스 구역 진입"
+      "detail": "최적 화력 자동 배치 완료 · DPS 23M\n자동합성 93회 · SSS 권총 획득"
     },
     {
       "test": "간식 창고 자동합성 버튼 표시",
@@ -1185,7 +1185,7 @@
     {
       "test": "100정 전부 A등급 이상(grade>=3)",
       "ok": true,
-      "detail": "{'min': 3, 'max': 7}"
+      "detail": "{'min': 3, 'max': 6}"
     },
     {
       "test": "100연차 비용 1,500◆ 차감",
@@ -1195,7 +1195,7 @@
     {
       "test": "결과 팝업에 100회·A↑ 표기",
       "ok": true,
-      "detail": "보급 결과 | 100회 · A↑ · -1,500 | ✕ | SSS ×4 | SS ×1 | X ×7 | S ×30 | A ×58 | SSS 폭발 런처 | SSS등급 | SSS 폭발 "
+      "detail": "보급 결과 | 100회 · A↑ · -1,500 | ✕ | SS ×1 | X ×7 | S ×23 | A ×69 | SS 기관단총 | SS등급 | X 샷건 | X등급 | X 기관단총 | X"
     },
     {
       "test": "결과 팝업에 닫기/100회 더 뽑기",
@@ -1205,7 +1205,7 @@
     {
       "test": "등급별 요약 표시",
       "ok": true,
-      "detail": "5"
+      "detail": "4"
     },
     {
       "test": "결과 팝업 가로 넘침 없음",
@@ -1220,12 +1220,12 @@
     {
       "test": "빈 칸 12칸에서도 100연차 진행",
       "ok": true,
-      "detail": "{'count': 100, 'packed': 17, 'placed': 12, 'free': 12, 'compressed': True}"
+      "detail": "{'count': 100, 'packed': 18, 'placed': 12, 'free': 12, 'compressed': True}"
     },
     {
       "test": "자리 모자란 만큼 다이아 환급(손실 없음)",
       "ok": true,
-      "detail": "{'placed': 12, 'overflow': 5, 'refund': 75}"
+      "detail": "{'placed': 12, 'overflow': 6, 'refund': 90}"
     },
     {
       "test": "100정 전부 A등급 이상(2차)",
@@ -1245,7 +1245,7 @@
     {
       "test": "환급 후 다이아 잔액 일치",
       "ok": true,
-      "detail": "{'dia': 18575, 'refund': 75}"
+      "detail": "{'dia': 18590, 'refund': 90}"
     },
     {
       "test": "빈 칸 부족 시 뽑지 않고 안내",
@@ -1495,7 +1495,7 @@
     {
       "test": "재진입 시 스플래시 스킵(즉시 본 화면)",
       "ok": true,
-      "detail": "{'dt': 0.1, 'vis': False, 'skipped': True}"
+      "detail": "{'dt': 0.17, 'vis': False, 'skipped': True}"
     },
     {
       "test": "스테이지 시작 진행률 0%",
@@ -1725,7 +1725,7 @@
     {
       "test": "주간 미션 5줄 렌더(목표·보상 표기)",
       "ok": true,
-      "detail": "주간 미션 전체받기 430 🏅 전선 확장 스테이지 140회 클리어 · 35/140  700 진행중 🪓 대량 파괴 나무·적 900개 파괴 · 39/900  350 진행중 ⚙️ 무기 개조 총기 42회 합성 · 42/42  250 받기 🎰"
+      "detail": "주간 미션 전체받기 430 🏅 전선 확장 스테이지 140회 클리어 · 34/140  700 진행중 🪓 대량 파괴 나무·적 900개 파괴 · 32/900  350 진행중 ⚙️ 무기 개조 총기 42회 합성 · 42/42  250 받기 🎰"
     },
     {
       "test": "주간 진행 바 표시",
@@ -1950,7 +1950,7 @@
     {
       "test": "캔버스 — 용병 3마리에 각 슬롯 스킨 hue가 개별 적용(필터 3종)",
       "ok": true,
-      "detail": "['hue-rotate(12deg) saturate(1.15)', 'hue-rotate(-25deg) saturate(1.15)', 'hue-rotate(45deg) saturate(1.15)']"
+      "detail": "['hue-rotate(12deg) saturate(1.15)', 'hue-rotate(-25deg) saturate(1.15)', 'hue-rotate(20deg) saturate(1.15)']"
     },
     {
       "test": "캔버스 — 같은 스킨 3개면 같은 필터(대조군)",
@@ -1960,7 +1960,7 @@
     {
       "test": "캔버스 — 슬롯 스킨을 바꾸면 그 용병만 색조가 바뀜",
       "ok": true,
-      "detail": "['hue-rotate(45deg) saturate(1.15)', 'hue-rotate(-25deg) saturate(1.15)', 'hue-rotate(12deg) saturate(1.15)']"
+      "detail": "['hue-rotate(20deg) saturate(1.15)', 'hue-rotate(-25deg) saturate(1.15)', 'hue-rotate(12deg) saturate(1.15)']"
     },
     {
       "test": "캔버스 — 용병 3종 기본 스프라이트(돌격·저격·중화기) 사용",
@@ -1970,12 +1970,12 @@
     {
       "test": "각 슬롯의 hue 값이 서로 다름",
       "ok": true,
-      "detail": "[12, -25, 45]"
+      "detail": "[12, -25, 20]"
     },
     {
       "test": "분대 슬롯 썸네일에 스킨 hue 적용",
       "ok": true,
-      "detail": "['filter:drop-shadow(0 2px 3px #000) hue-rotate(12deg) saturate(1.15)', 'filter:drop-shadow(0 2px 3px #000) hue-rotate(-25deg) saturate(1.15)', 'filter:drop-shadow(0 2px 3px #000) hue-rotate(45deg) saturate(1.15)']"
+      "detail": "['filter:drop-shadow(0 2px 3px #000) hue-rotate(12deg) saturate(1.15)', 'filter:drop-shadow(0 2px 3px #000) hue-rotate(-25deg) saturate(1.15)', 'filter:drop-shadow(0 2px 3px #000) hue-rotate(20deg) saturate(1.15)']"
     },
     {
       "test": "구 세이브 skins.equipped → 1번 용병 슬롯 자동 마이그레이션",

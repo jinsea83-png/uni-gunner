@@ -1986,7 +1986,7 @@ with sync_playwright() as p:
           hues:[hue('scout'),hue('fire'),hue('desert')]}})()""")
     check("캔버스 — 용병 3마리에 각 슬롯 스킨 hue가 개별 적용(필터 3종)", len(set(cv["mixed"])) == 3, cv["mixed"])
     check("캔버스 — 같은 스킨 3개면 같은 필터(대조군)", len(set(cv["same"])) == 1, cv["same"])
-    check("캔버스 — 슬롯 스킨을 바꾸면 그 용병만 색조가 바뀜", "45" in str(cv["swapped"][0]) and cv["swapped"][0] != cv["mixed"][0], cv["swapped"])
+    check("캔버스 — 슬롯 스킨을 바꾸면 그 용병만 색조가 바뀜", str(int(cv["hues"][2])) in str(cv["swapped"][0]) and cv["swapped"][0] != cv["mixed"][0], cv["swapped"])
     check("캔버스 — 용병 3종 기본 스프라이트(돌격·저격·중화기) 사용", all(any(k.startswith("unit_"+a) for k in cv["artKeys"]) for a in ("assault","sniper","heavy")), cv["artKeys"])
     check("각 슬롯의 hue 값이 서로 다름", len(set(cv["hues"])) == 3, cv["hues"])
     pg.screenshot(path=os.path.join(SHOT, "_skins3-canvas.png"))

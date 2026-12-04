@@ -43,7 +43,7 @@ function clampGold(v) {
 }
 
 /* ---------- 등급 / 총기 ---------- */
-/* 무기·물고기 공통 26단계 : D C B A S X + 이후 20단계 (index 0~25)
+/* 무기·간식 공통 26단계 : D C B A S X + 이후 20단계 (index 0~25)
    k  = 코드 키 (세이브·CSS 클래스용, 영문/숫자 3자 이내)
    lb = 화면 배지 표기 (UR+, Ω, ★1 …) — 없으면 k
    mult = 배율(단계마다 약 2.8~3.2배), fx = 탄환·이펙트 단계 */
@@ -123,7 +123,7 @@ function gunPower(g) {
 function gunName(g) { return g ? gLb(GRADES[g.grade]) + ' ' + famName(g.fam) : '-'; }
 function gunShort(g) { return g ? gLb(GRADES[g.grade]) + ' ' + famShort(g.fam) : '-'; }
 
-/* ---------- 스킨 / 펫 / 어항 ---------- */
+/* ---------- 스킨 / 펫 / 간식 창고 ---------- */
 /* 스킨 18종 — 댕댕이 특공대 테마. bonus=화력, b={spd,crit,gold} */
 const SKINS = [
   { k: 'rookie',  nm:{ko:'특공대 신병',en:'Squad Rookie',ja:'特攻隊の新兵',zh:'特攻队新兵'},        sprite: 'assault', bonus: 0.00, cost: 0,    unlock: null, hue: 0 },
@@ -223,7 +223,7 @@ function treatDesc(g) {
     + nm4({ko:'공격력',en:'Firepower',ja:'火力',zh:'火力'}) + ' +' + fmt(d.dmg);
 }
 
-/* ---------- 어항 칸수 (다이아로 확장 구매) ---------- */
+/* ---------- 간식 창고 칸수 (다이아로 확장 구매) ---------- */
 const TREAT_START = 8;        // 기본 8칸
 const TREAT_SLOT_MAX = 24;    // 최대 24칸
 const TREAT_STEP = 4;         // 4칸 단위
@@ -235,7 +235,7 @@ function nextTreatSlotTier() {
   const n = Math.min(TREAT_SLOT_MAX, cur + TREAT_STEP);
   return { slots: n, cost: TREAT_SLOT_COST[n] || 0 };
 }
-/* 어항 배열 길이를 현재 칸수에 맞춘다 (기존 세이브 호환) */
+/* 간식 배열 길이를 현재 칸수에 맞춘다 (기존 세이브 호환) */
 function syncTreatArray() {
   if (!Array.isArray(S.treats)) S.treats = [];
   const n = treatSlots();
@@ -395,7 +395,7 @@ function load() {
     let invTier = INV_START;
     for (const t of INV_TIERS) if (t <= rawInv) invTier = t;
     S.invSlots = clamp(invTier, INV_START, INV_MAX);
-    // 어항 칸수 확장분 유지 + 기존 8칸 세이브 호환 (칸 밖 물고기는 칸을 늘려 보존)
+    // 간식 칸수 확장분 유지 + 기존 8칸 세이브 호환 (칸 밖 간식은 칸을 늘려 보존)
     const rawTreats = Array.isArray(o.treats) ? o.treats.slice() : (Array.isArray(o.fish) ? o.fish.slice() : []);
     let rawFs = parseInt(o.treatSlots || o.fishSlots, 10) || TREAT_START;
     let fis = (rawFs >= TREAT_SLOT_MAX) ? TREAT_SLOT_MAX
@@ -502,9 +502,9 @@ function petRgba(def, a) {
   return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
 }
 /* ---------- 치명타 상한 정책 (하드캡 제거) ----------
-   예전에는 치명타 확률을 75%에서 자르고 어항 등급도 0.75에서 멈춰 두었다.
+   예전에는 치명타 확률을 75%에서 자르고 간식 등급도 0.75에서 멈춰 두었다.
    이제 100%까지는 그대로 발동 확률로 쓰고, 100%를 넘는 초과분은 버리지 않고
-   치명타 피해 배율(초과 ×2.0)로 전환해 어항·펫·스킨 성장이 한 푼도 버려지지 않게 한다. */
+   치명타 피해 배율(초과 ×2.0)로 전환해 간식·펫·스킨 성장이 한 푼도 버려지지 않게 한다. */
 const CRIT_MAX = 1.0;            // 실제 치명타 발동 확률 상한(100%)
 const CRIT_OVER_TO_DMG = 2.0;    // 100% 초과분 → 추가 치명타 피해 배율
 const OFFLINE_MAX_H = 24;        // 오프라인 보상 최대 누적 시간(시간)

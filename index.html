@@ -1190,7 +1190,7 @@ function clampGold(v) {
 }
 
 /* ---------- 등급 / 총기 ---------- */
-/* 무기·물고기 공통 26단계 : D C B A S X + 이후 20단계 (index 0~25)
+/* 무기·간식 공통 26단계 : D C B A S X + 이후 20단계 (index 0~25)
    k  = 코드 키 (세이브·CSS 클래스용, 영문/숫자 3자 이내)
    lb = 화면 배지 표기 (UR+, Ω, ★1 …) — 없으면 k
    mult = 배율(단계마다 약 2.8~3.2배), fx = 탄환·이펙트 단계 */
@@ -1270,7 +1270,7 @@ function gunPower(g) {
 function gunName(g) { return g ? gLb(GRADES[g.grade]) + ' ' + famName(g.fam) : '-'; }
 function gunShort(g) { return g ? gLb(GRADES[g.grade]) + ' ' + famShort(g.fam) : '-'; }
 
-/* ---------- 스킨 / 펫 / 어항 ---------- */
+/* ---------- 스킨 / 펫 / 간식 창고 ---------- */
 /* 스킨 18종 — 댕댕이 특공대 테마. bonus=화력, b={spd,crit,gold} */
 const SKINS = [
   { k: 'rookie',  nm:{ko:'특공대 신병',en:'Squad Rookie',ja:'特攻隊の新兵',zh:'特攻队新兵'},        sprite: 'assault', bonus: 0.00, cost: 0,    unlock: null, hue: 0 },
@@ -1370,7 +1370,7 @@ function treatDesc(g) {
     + nm4({ko:'공격력',en:'Firepower',ja:'火力',zh:'火力'}) + ' +' + fmt(d.dmg);
 }
 
-/* ---------- 어항 칸수 (다이아로 확장 구매) ---------- */
+/* ---------- 간식 창고 칸수 (다이아로 확장 구매) ---------- */
 const TREAT_START = 8;        // 기본 8칸
 const TREAT_SLOT_MAX = 24;    // 최대 24칸
 const TREAT_STEP = 4;         // 4칸 단위
@@ -1382,7 +1382,7 @@ function nextTreatSlotTier() {
   const n = Math.min(TREAT_SLOT_MAX, cur + TREAT_STEP);
   return { slots: n, cost: TREAT_SLOT_COST[n] || 0 };
 }
-/* 어항 배열 길이를 현재 칸수에 맞춘다 (기존 세이브 호환) */
+/* 간식 배열 길이를 현재 칸수에 맞춘다 (기존 세이브 호환) */
 function syncTreatArray() {
   if (!Array.isArray(S.treats)) S.treats = [];
   const n = treatSlots();
@@ -1542,7 +1542,7 @@ function load() {
     let invTier = INV_START;
     for (const t of INV_TIERS) if (t <= rawInv) invTier = t;
     S.invSlots = clamp(invTier, INV_START, INV_MAX);
-    // 어항 칸수 확장분 유지 + 기존 8칸 세이브 호환 (칸 밖 물고기는 칸을 늘려 보존)
+    // 간식 칸수 확장분 유지 + 기존 8칸 세이브 호환 (칸 밖 간식은 칸을 늘려 보존)
     const rawTreats = Array.isArray(o.treats) ? o.treats.slice() : (Array.isArray(o.fish) ? o.fish.slice() : []);
     let rawFs = parseInt(o.treatSlots || o.fishSlots, 10) || TREAT_START;
     let fis = (rawFs >= TREAT_SLOT_MAX) ? TREAT_SLOT_MAX
@@ -1649,9 +1649,9 @@ function petRgba(def, a) {
   return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
 }
 /* ---------- 치명타 상한 정책 (하드캡 제거) ----------
-   예전에는 치명타 확률을 75%에서 자르고 어항 등급도 0.75에서 멈춰 두었다.
+   예전에는 치명타 확률을 75%에서 자르고 간식 등급도 0.75에서 멈춰 두었다.
    이제 100%까지는 그대로 발동 확률로 쓰고, 100%를 넘는 초과분은 버리지 않고
-   치명타 피해 배율(초과 ×2.0)로 전환해 어항·펫·스킨 성장이 한 푼도 버려지지 않게 한다. */
+   치명타 피해 배율(초과 ×2.0)로 전환해 간식·펫·스킨 성장이 한 푼도 버려지지 않게 한다. */
 const CRIT_MAX = 1.0;            // 실제 치명타 발동 확률 상한(100%)
 const CRIT_OVER_TO_DMG = 2.0;    // 100% 초과분 → 추가 치명타 피해 배율
 const OFFLINE_MAX_H = 24;        // 오프라인 보상 최대 누적 시간(시간)
@@ -4018,7 +4018,7 @@ const Panel = {
         const cur = S.treats[UI.treatSel];
         let pairs = 0;
         for (let i = 0; i < fs; i++) if (S.treats[i] && S.treats[i].grade === cur.grade) pairs++;
-        mergeInfo = `<div class="item"><div class="ic">🐟</div><div class="grow"><div class="tt">${treatName(cur.grade)} ×${pairs}</div>
+        mergeInfo = `<div class="item"><div class="ic">🦴</div><div class="grow"><div class="tt">${treatName(cur.grade)} ×${pairs}</div>
           <div class="ss">${t('같은 등급 2개 합성 →')} ${cur.grade < TREAT_MAX ? treatName(cur.grade + 1) : t('최고 등급')}</div></div>
           <button class="mini pri" data-act="treatMerge" ${pairs < 2 ? 'disabled' : ''}>${t('합성')}</button></div>`;
       }
@@ -4317,7 +4317,7 @@ const Panel = {
       body = `
         ${row('🛡️', t('스킨 — 용병별 장착'), `${t('용병 1·2·3 각자 스킨을 따로 입힐 수 있습니다. 지금')} ${wear}${t('/3 장착. 장착한 스킨 3개의 화력·연사·치명타·골드 보너스가 모두 합산되고, 용병마다 색조가 달라 외형으로 구분됩니다. (수집 → 스킨)')}`)}
         ${row('🐾', t('펫 — 3슬롯 동시 출격'), t('펫을 최대 3마리까지 동시에 데리고 다닙니다. 화력·골드·치명타 확률·치명타 피해·연사·보스 피해 보너스가 전부 합산됩니다. (수집 → 펫)'))}
-        ${row('🐟', t('간식 창고 — 치명타 확률 / 피해'), t('같은 등급 간식 2개를 합성해 26등급까지 키웁니다. 치명타 확률은 100%까지 그대로 발동하고, 100%를 넘는 초과분은 치명타 피해(초과 ×') + CRIT_OVER_TO_DMG + t(')로 전환되어 한 푼도 버려지지 않습니다. (수집 → 간식 창고)'))}
+        ${row('🦴', t('간식 창고 — 치명타 확률 / 피해'), t('같은 등급 간식 2개를 합성해 26등급까지 키웁니다. 치명타 확률은 100%까지 그대로 발동하고, 100%를 넘는 초과분은 치명타 피해(초과 ×') + CRIT_OVER_TO_DMG + t(')로 전환되어 한 푼도 버려지지 않습니다. (수집 → 간식 창고)'))}
         ${row('🔧', t('무기 합성 — 26등급 · 500칸'), t('같은 종류·같은 등급 총 2정을 드래그(또는 탭 2번)하면 한 단계 위 등급이 됩니다. D → ★3 총 26단계. 인벤토리는 최대 500칸(100칸 단위 페이지)까지 확장되고, 최고등급 정렬·자동합성을 지원합니다.'))}
         ${row('🌀', t('환생 — 영구 성장'), t('STAGE 10부터 환생할 수 있습니다. 스테이지·골드·스탯은 초기화되지만 총기·간식 창고·스킨·펫·인벤토리 확장·환생 포인트는 그대로 유지됩니다. 환생 포인트로 화력·연사·골드 영구 강화. (환생 버튼)'))}
         ${row('💡', t('막힐 때'), t('화력 자동배치 → 같은 총 합성 → 안 되면 환생 순서로 진행하면 가장 빨리 앞으로 나갑니다. 보스 구역(5스테이지마다)은 분대 3슬롯을 먼저 여는 게 효율적입니다.'))}
