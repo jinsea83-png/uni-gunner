@@ -1,4 +1,4 @@
-"""가독성 검증: 화면 폭 4종에서 텍스트 잘림/넘침/너무 작은 글씨를 점검한다.
+"""가독성 검증: 4개국어(ko/en/ja/zh) × 화면 폭 4종에서 텍스트 잘림/넘침/너무 작은 글씨를 점검한다.
 실행: LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tests/text_fit.py
 """
 import os, sys
@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "file://" + os.path.join(ROOT, "index.html")
 SIZES = [(360, 640), (375, 667), (390, 844), (412, 915)]
+LANGS = [("ko", "ko-KR"), ("en", "en-US"), ("ja", "ja-JP"), ("zh", "zh-CN")]
 
 SEED = """() => {
   const S = __GAME__.S;
@@ -20,30 +21,30 @@ SEED = """() => {
   put(4,'pistol',1); put(5,'smg',1); put(6,'pistol',0); put(7,'pistol',0);
   put(8,'rifle',1); put(9,'shotgun',1); put(10,'smg',0); put(11,'smg',0);
   put(12,'rifle',0); put(13,'laser',1); put(14,'pistol',0);
-  S.skins = {owned:['scout','ghost','tundra','ember','cyber'], slots:['ghost','ember','cyber'], equipped:'ghost'};
+  S.skins = {owned:['rookie','scout','police','fire','desert'], slots:['scout','fire','desert'], equipped:'scout'};
   S.pets = {owned:['none','moth','crab','owl'], equipped:'moth', slots:['moth','crab','owl'], unlocked:3};
-  S.fishSlots = 24; S.fish = new Array(24).fill(null);
-  [0,0,1,1,2,3,4,5,6,7,8,9].forEach((gd,i)=>{ S.fish[i] = {grade:gd}; });
+  S.treatSlots = 24; S.treats = new Array(24).fill(null);
+  [0,0,1,1,2,3,4,5,6,7,8,9].forEach((gd,i)=>{ S.treats[i] = {grade:gd}; });
   S.invSlots = 500;
   S.perm = {atk:3, spd:2, gld:1}; S.prestigePts = 6; S.prestigeCount = 2;
   __GAME__.UI.syncAll(); __GAME__.autoDeploy();
 }"""
 
 # 텍스트가 넘치면 안 되는(ellipsis/클리핑) 요소
-CLIP_SEL = [".stagepill b", ".slot .gname", ".slot .gdps", ".adBanner .adtxt",
+CLIP_SEL = [".stagepill b", ".slot .gname", ".slot .gdps", "#adBanner .adtxt",
             ".item .tt", ".invhead .hint", ".stat .stitle"]
 
 MEASURE = """(sels) => {
   const out = {clipped: [], tiny: [], wide: []};
   for (const sel of sels) {
     document.querySelectorAll(sel).forEach(el => {
-      if (!el.offsetParent && sel !== '.adBanner .adtxt') return;
+      if (!el.offsetParent && sel !== '#adBanner .adtxt') return;
       if (el.textContent.trim().length <= 1) return;
       if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflow !== 'visible')
         out.clipped.push(sel + ' :: ' + el.textContent.trim().slice(0,30) + ' :: ' + el.scrollWidth + '>' + el.clientWidth);
     });
   }
-  const skip = new Set(['SCRIPT','STYLE','svg','SVG','path','use','circle','rect']);
+  const skip = new Set(['SCRIPT','STYLE','svg','SVG','path','use','circle','rect','IMG']);
   document.querySelectorAll('#app *').forEach(el => {
     if (skip.has(el.tagName)) return;
     const cs = getComputedStyle(el);
@@ -84,47 +85,49 @@ def report(tag, res, failures):
 with sync_playwright() as p:
     browser = p.chromium.launch()
     failures = []
-    for w, h in SIZES:
-        ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2,
-                                  is_mobile=True, has_touch=True, locale="ko-KR")
-        pg = ctx.new_page()
-        errs = []
-        pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-        pg.goto(URL); pg.wait_for_timeout(1200)
-        pg.evaluate(SEED); pg.wait_for_timeout(900)
-        print(f"\n=== {w}x{h} ===")
-        report(f"{w}-main", pg.evaluate(MEASURE, CLIP_SEL), failures)
+    for lang, loc in LANGS:
+        for w, h in SIZES:
+            ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2,
+                                      is_mobile=True, has_touch=True, locale=loc)
+            pg = ctx.new_page()
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            pg.add_init_script("localStorage.setItem('tps_lang_v1','%s')" % lang)
+            pg.goto(URL); pg.wait_for_timeout(1200)
+            pg.evaluate(SEED); pg.wait_for_timeout(900)
+            print(f"\n=== [{lang}] {w}x{h} ===")
+            report(f"{lang}-{w}-main", pg.evaluate(MEASURE, CLIP_SEL), failures)
 
-        for tab in TABS:
-            pg.evaluate("(t)=>__GAME__.UI.switchTab(t)", tab)
-            pg.wait_for_timeout(450)
-            report(f"{w}-{tab}", pg.evaluate(MEASURE, CLIP_SEL), failures)
-        # 수집 하위 탭
-        for sub in ("fish", "skin", "pet"):
-            pg.evaluate("(s)=>__GAME__.Panel.collect(s)", sub)
+            for tab in TABS:
+                pg.evaluate("(t)=>__GAME__.UI.switchTab(t)", tab)
+                pg.wait_for_timeout(450)
+                report(f"{lang}-{w}-{tab}", pg.evaluate(MEASURE, CLIP_SEL), failures)
+            # 수집 하위 탭
+            for sub in ("treat", "skin", "pet"):
+                pg.evaluate("(s)=>__GAME__.Panel.collect(s)", sub)
+                pg.wait_for_timeout(350)
+                report(f"{lang}-{w}-collect-{sub}", pg.evaluate(MEASURE, CLIP_SEL), failures)
+            # 설정 · 도움말
+            for sub in ("config", "help"):
+                pg.evaluate("(s)=>{document.querySelector('#overlay').classList.remove('on');__GAME__.Panel.settings(s)}", sub)
+                pg.wait_for_timeout(350)
+                report(f"{lang}-{w}-settings-{sub}", pg.evaluate(MEASURE, CLIP_SEL), failures)
+            # 환생
+            pg.evaluate("()=>{document.querySelector('#overlay').classList.remove('on');__GAME__.Panel.prestige()}")
             pg.wait_for_timeout(350)
-            report(f"{w}-collect-{sub}", pg.evaluate(MEASURE, CLIP_SEL), failures)
-        # 설정 · 도움말
-        for sub in ("config", "help"):
-            pg.evaluate("(s)=>{document.querySelector('#overlay').classList.remove('on');__GAME__.Panel.settings(s)}", sub)
+            report(f"{lang}-{w}-prestige", pg.evaluate(MEASURE, CLIP_SEL), failures)
+            # 뽑기 결과
+            pg.evaluate("()=>{document.querySelector('#overlay').classList.remove('on');__GAME__.doPull(10)}")
+            pg.wait_for_timeout(500)
+            report(f"{lang}-{w}-gacha", pg.evaluate(MEASURE, CLIP_SEL), failures)
+            # 오프라인 보상
+            pg.evaluate("()=>{document.querySelector('#overlay').classList.remove('on');__GAME__.S.lastSeen=Date.now()-7200000;__GAME__.settleOffline()}")
             pg.wait_for_timeout(350)
-            report(f"{w}-settings-{sub}", pg.evaluate(MEASURE, CLIP_SEL), failures)
-        # 환생
-        pg.evaluate("()=>{document.querySelector('#overlay').classList.remove('on');__GAME__.Panel.prestige()}")
-        pg.wait_for_timeout(350)
-        report(f"{w}-prestige", pg.evaluate(MEASURE, CLIP_SEL), failures)
-        # 뽑기 결과
-        pg.evaluate("()=>{document.querySelector('#overlay').classList.remove('on');__GAME__.doPull(10)}")
-        pg.wait_for_timeout(500)
-        report(f"{w}-gacha", pg.evaluate(MEASURE, CLIP_SEL), failures)
-        # 오프라인 보상
-        pg.evaluate("()=>{document.querySelector('#overlay').classList.remove('on');__GAME__.S.lastSeen=Date.now()-7200000;__GAME__.settleOffline()}")
-        pg.wait_for_timeout(350)
-        report(f"{w}-offline", pg.evaluate(MEASURE, CLIP_SEL), failures)
-        if errs:
-            failures.append(f"[{w}] console: {errs[:2]}")
-        ctx.close()
+            report(f"{lang}-{w}-offline", pg.evaluate(MEASURE, CLIP_SEL), failures)
+            if errs:
+                failures.append(f"[{lang}-{w}] console: {errs[:2]}")
+            ctx.close()
     browser.close()
 
 print("\n==== 요약 ====")
@@ -133,4 +136,4 @@ if failures:
     for f in failures:
         print(" -", f)
     sys.exit(1)
-print("가독성/레이아웃 문제 0건")
+print("4개국어 × 4해상도 가독성/레이아웃 문제 0건")

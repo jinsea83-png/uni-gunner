@@ -1,8 +1,8 @@
 {
-  "name": "cat-mercenary-idle-gunner",
+  "name": "tactical-puppy-squad",
   "version": "1.0.0",
   "private": true,
-  "description": "택티컬 냥용병단 (Cat Mercenary: Idle Gunner) — 방치형 슈팅 머지 RPG. Capacitor 기반 Android 래핑 및 Google Play 출시용.",
+  "description": "택티컬 댕댕 특공대 (Tactical Puppy Squad) — 방치형 슈팅 머지 RPG. Capacitor 기반 Android 래핑 및 Google Play 출시용.",
   "author": "jinsea83",
   "license": "UNLICENSED",
   "scripts": {

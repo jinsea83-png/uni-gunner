@@ -1,6 +1,6 @@
 # 💳 결제 연결 가이드 (Google Play Billing)
 
-> 대상: 《택티컬 냥용병단》 (`cat-gunner-game/`) · 앱 ID `com.jinsea83.catmercenary`
+> 대상: 《택티컬 댕댕 특공대》 (`cat-gunner-game/`) · 앱 ID `com.jinsea83.catmercenary`
 > 웹 게임은 `window.StoreBridge` 하나로 결제를 호출하고, 안드로이드 앱에서는
 > `android-native/StoreBridge.java`(Google Play Billing 7)가 그 브리지를 구현합니다.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f12">
-<title>택티컬 냥용병단 : 방치형 건너</title>
+<title>택티컬 댕댕 특공대 : 방치형 건너</title>
 <style>
 :root{
   --bg:#0b1218; --panel:#15202b; --panel2:#1b2a38; --panel3:#24384a;
@@ -367,9 +367,10 @@ body{
 #splash.gone{display:none !important;}
 .sp-glow{position:absolute;width:130%;padding-top:130%;border-radius:50%;top:2%;
   background:radial-gradient(circle,rgba(255,196,80,.26),rgba(255,196,80,0) 62%);}
-.sp-cats{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;margin-bottom:4px;}
-.sp-cat{height:min(28vh,180px);width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65));}
-.sp-cat.mid{height:min(34vh,220px);z-index:3;margin:0 -6%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.72));}
+.sp-cats{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;margin-bottom:4px;padding:0 10px;width:100%;}
+.sp-cat{height:auto;width:min(27vw,150px);max-height:28vh;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65));}
+.sp-cat.mid{width:min(33vw,185px);max-height:34vh;z-index:3;margin:0 -3%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.72));}
+@media (max-width:360px){.sp-cat{width:26vw;}.sp-cat.mid{width:31vw;}}
 .sp-logo{position:relative;z-index:2;text-align:center;margin-top:16px;padding:0 18px;}
 .sp-title{font-size:clamp(26px,8.6vw,38px);font-weight:900;letter-spacing:.02em;color:#ffffff;line-height:1.1;
   text-shadow:0 0 18px rgba(255,180,60,.85),0 0 42px rgba(255,140,30,.5),0 3px 6px rgba(0,0,0,.85);}
@@ -400,8 +401,9 @@ body{
 .item.done{border-color:#3d7a3f;}
 .item .ic{width:32px;height:32px;flex:0 0 32px;border-radius:8px;display:flex;align-items:center;justify-content:center;
   background:#13202a;border:1.5px solid rgba(148,180,210,.28);font-size:16px;}
-.item .tt{font-size:13px;font-weight:900;color:#f1f5f9;word-break:keep-all;}
-.item .ss{font-size:11px;color:#c7d4e0;margin-top:2px;word-break:keep-all;}
+.item .tt{font-size:13px;font-weight:900;color:#f1f5f9;word-break:keep-all;overflow-wrap:anywhere;}
+.item .ss{font-size:11px;color:#c7d4e0;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere;}
+.muted,.tiny{overflow-wrap:anywhere;}
 .item .rt{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto;min-width:62px;}
 .item .rew{font-size:12.5px;font-weight:900;color:#fde047;white-space:nowrap;letter-spacing:-.01em;text-shadow:0 1px 2px #000;}
 .mini{font-size:11px;font-weight:900;letter-spacing:.02em;padding:6px 10px;border-radius:9px;border:1.5px solid rgba(148,180,210,.36);
@@ -440,16 +442,16 @@ body{
 .card .cn{font-size:10.5px;font-weight:900;margin-top:3px;color:#f1f5f9;}
 .card .cg{font-size:9.5px;color:#c7d4e0;}
 /* aquarium */
-.fishgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
-.fishcell{
+.treatgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.treatcell{
   aspect-ratio:1/1;border-radius:11px;border:1.5px solid rgba(148,180,210,.22);position:relative;overflow:hidden;
   background:radial-gradient(circle at 50% 30%, #173a4c, #08131a 75%);
   display:flex;align-items:center;justify-content:center;cursor:pointer;
 }
-.fishcell.empty{border-style:dashed;border-color:rgba(148,180,210,.16);}
-.fishcell.sel{border-color:#6fe3ff;box-shadow:0 0 12px rgba(111,227,255,.55);}
-.fishcell svg{width:76%;height:76%;}
-.fishcell .fl{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:9.5px;font-weight:900;text-shadow:0 1px 2px #000;}
+.treatcell.empty{border-style:dashed;border-color:rgba(148,180,210,.16);}
+.treatcell.sel{border-color:#6fe3ff;box-shadow:0 0 12px rgba(111,227,255,.55);}
+.treatcell svg{width:76%;height:76%;}
+.treatcell .fl{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:9.5px;font-weight:900;text-shadow:0 1px 2px #000;}
 /* pet slots */
 .petslots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
 .petslot{

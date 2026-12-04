@@ -1,0 +1,141 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ic-pistol" viewBox="0 0 24 24">
+    <path d="M3 7h15v3.2h-4.2l-1.3 2.1H15v1.6h-2.4l-1.2 3H8.9l1.3-3H6.6L5 17H2.6l1.9-4.6L3 12V7z"/>
+    <rect x="4.2" y="8.1" width="9" height="1.1" fill="#000" opacity=".35"/>
+  </symbol>
+  <symbol id="ic-smg" viewBox="0 0 24 24">
+    <path d="M2 8h16.5l2.5 1v2.2h-5.6l-.9 1.9h-3.1l-1 4.2H7.7l1-4.2H6.2L4.6 18H2l1.7-5.4L2 11.2V8z"/>
+    <path d="M20.5 8.6l1.3.5v2.1h-1.3z"/>
+  </symbol>
+  <symbol id="ic-rifle" viewBox="0 0 24 24">
+    <path d="M1.4 9.4h3.2l1.1-2.1h3.6l.7 1.4h4.2l.9 1.1h4.6l1.1.9v1.6h-6.1l-1 3.4h-2.3l.5-3.4H8.4L7.6 18H5.1l.9-5.6H4.2L2.8 15H1l1.2-4.1L1.4 9.4z"/>
+  </symbol>
+  <symbol id="ic-shotgun" viewBox="0 0 24 24">
+    <path d="M1.2 9h8.3l1.2 1.1h4.6v-1h3.2v1h4.3v2H19l-.6 1.6h-3.4L14 15.4h-2.2l-.6 2.7H8.9l.6-2.7H6.4L5.4 18H3l1.3-4.2L1.2 12V9z"/>
+    <rect x="12.4" y="10.9" width="6.7" height="1" fill="#000" opacity=".35"/>
+  </symbol>
+  <symbol id="ic-launcher" viewBox="0 0 24 24">
+    <path d="M2 8.6h14.4c1.8 0 3.2 1 4.1 2.4l.7 1.3-1 1.1h-6.3l-.7 1.4H9.4l-1.2 3.1H5.7l1.2-3.1H4.4L2.7 18H.9l1.5-4.3L2 11.4V8.6z"/>
+    <circle cx="18.2" cy="11.4" r="1.3" fill="#000" opacity=".45"/>
+  </symbol>
+  <symbol id="ic-laser" viewBox="0 0 24 24">
+    <path d="M1.6 9.6h12.2l.9.9h2.6l.7-1.5h2.4v1.5h1.6v2h-1.6V14h-2.4l-.7-1.5h-2.6l-.9.9H8.4L7.6 18H5.2l.8-4.6H4.1L2.8 16H1l1.3-4L1.6 9.6z"/>
+    <path d="M22 10.5h1.6v1h-1.6z" opacity=".8"/>
+  </symbol>
+  <symbol id="ic-fish" viewBox="0 0 24 24">
+    <path d="M2 12c3.2-4.2 7.4-5.6 11.2-4.2 1.4.5 2.7 1.4 3.7 2.6L23 6.6v10.8l-6.1-3.8c-1 1.2-2.3 2.1-3.7 2.6C9.4 17.6 5.2 16.2 2 12z"/>
+    <circle cx="7.4" cy="11.1" r="1.15" fill="#04121a"/>
+  </symbol>
+  <symbol id="ic-tab-battle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 1.6v4M12 18.4v4M1.6 12h4M18.4 12h4"/></symbol>
+  <symbol id="ic-tab-armory" viewBox="0 0 24 24"><path d="M2 9h15l3 1.6v2.6h-5l-1 3.8h-2.6l.8-3.8H9.6L8.4 19H5.2l1.4-6.2H3.4L2 15.4H.6l1.4-4.2z"/></symbol>
+  <symbol id="ic-tab-collect" viewBox="0 0 24 24"><path d="M12 3.2c4 0 7 3 7 6.6 0 3.4-2.6 5.2-5.2 5.2h-1.2l-1.6 4.6H8l-3.4-9.6"/><circle cx="9.4" cy="9.4" r="1.1"/></symbol>
+  <symbol id="ic-tab-mission" viewBox="0 0 24 24"><path d="M5 3.5h14v17l-7-3.4-7 3.4z"/><path d="M9 8h6M9 11.4h6"/></symbol>
+  <symbol id="ic-tab-shop" viewBox="0 0 24 24"><path d="M3 7h18l-1.6 12.4H4.6z"/><path d="M8.4 7V5.6a3.6 3.6 0 017.2 0V7"/></symbol>
+</defs></svg>
+
+<div id="splash">
+  <div class="sp-glow"></div>
+  <div class="sp-cats">
+    <img class="sp-cat" src="assets/cat-heavy.png" alt="">
+    <img class="sp-cat mid" src="assets/cat-assault.png" alt="">
+    <img class="sp-cat" src="assets/cat-sniper.png" alt="">
+  </div>
+  <div class="sp-logo">
+    <div class="sp-title">택티컬 냥용병단</div>
+    <div class="sp-sub">CAT MERCENARY : IDLE GUNNER</div>
+  </div>
+  <div class="sp-foot">
+    <div class="sp-bar"><i id="spFill"></i></div>
+    <div class="sp-row"><span id="spStatus">전장 준비 중...</span><b id="spPct">0%</b></div>
+  </div>
+</div>
+
+<div id="app">
+  <div id="hud">
+    <button class="iconbtn" id="btnSound" title="소리">&#128266;</button>
+    <button class="iconbtn" id="btnSettings" title="설정 · 도움말" aria-label="설정 및 도움말">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:currentColor;stroke:none" d="M19.14 12.94a7.4 7.4 0 000-1.88l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.61-.22l-2.39.96a7.3 7.3 0 00-1.62-.94l-.36-2.54a.5.5 0 00-.5-.42h-3.84a.5.5 0 00-.5.42l-.36 2.54c-.58.24-1.12.55-1.62.94l-2.39-.96a.5.5 0 00-.61.22L2.71 8.84a.5.5 0 00.12.64l2.03 1.58a7.4 7.4 0 000 1.88L2.83 14.5a.5.5 0 00-.12.64l1.92 3.32c.13.22.39.31.61.22l2.39-.96c.5.39 1.04.7 1.62.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.58-.24 1.12-.55 1.62-.94l2.39.96c.22.09.48 0 .61-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.03-1.56zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/></svg>
+    </button>
+    <div class="stagepill">
+      <b id="stageLabel">STAGE 1-1</b>
+      <div class="pbar"><i id="stageBar"></i></div>
+      <em id="stagePct">0%</em>
+    </div>
+    <div class="currencies">
+      <div class="cur gold"><img class="ico coin" src="assets/icon-coin.png" alt="골드"><span id="goldTxt">0</span></div>
+      <div class="cur dia"><img class="ico dia" src="assets/icon-diamond.png" alt="다이아"><span id="diaTxt">0</span></div>
+    </div>
+  </div>
+
+  <div id="stageWrap">
+    <canvas id="cv"></canvas>
+    <div id="stageTop"><span class="stagelabel" id="mapName">밀림 전선 <small id="stageTopSub">SECTOR 1</small></span></div>
+    <div id="bossHud">
+      <div class="btop"><span id="bossName">IRON TUSK</span><span id="bossHpTxt">100%</span></div>
+      <div class="bbar"><i id="bossBar"></i></div>
+    </div>
+    <div id="timerHud">60</div>
+    <div id="buffBar"></div>
+    <div id="floatLayer"></div>
+  </div>
+
+  <div id="mid">
+    <div class="statrow">
+      <button class="stat" data-stat="atk">
+        <span class="stitle"><i class="sic atk"></i>화력<small class="slv">Lv.<i id="atkLv">1</i></small></span>
+        <span class="sval"><b id="atkVal">100</b></span>
+        <span class="scost"><img class="ico coin" src="assets/icon-coin.png" alt="골드"><i id="atkCost">50</i></span>
+        <span id="plusAtk" class="hidden" style="position:absolute;right:6px;top:5px;font-size:8px;font-weight:900;color:#0a0f12;background:linear-gradient(180deg,#ffd166,#ff9d1e);padding:1px 5px;border-radius:6px;">+</span>
+      </button>
+      <button class="stat" data-stat="spd">
+        <span class="stitle"><i class="sic spd"></i>연사<small class="slv">Lv.<i id="spdLv">1</i></small></span>
+        <span class="sval"><b id="spdVal">100</b></span>
+        <span class="scost"><img class="ico coin" src="assets/icon-coin.png" alt="골드"><i id="spdCost">50</i></span>
+      </button>
+      <button class="stat" data-stat="gld">
+        <span class="stitle"><i class="sic gld"></i>수금<small class="slv">Lv.<i id="gldLv">1</i></small></span>
+        <span class="sval"><b id="gldVal">100</b></span>
+        <span class="scost"><img class="ico coin" src="assets/icon-coin.png" alt="골드"><i id="gldCost">50</i></span>
+      </button>
+    </div>
+    <div class="squadrow">
+      <div class="slots" id="squadSlots"></div>
+      <div class="squadbtns">
+        <button class="minibtn" id="btnAutoDeploy">자동배치</button>
+        <button class="minibtn hot" id="btnPrestige">환생</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="inv">
+    <div class="invhead">
+      <span class="ttl">인벤</span>
+      <span class="hint" id="invHint">드래그 합성</span>
+      <button class="sortbtn" id="btnSortInv" title="최고 등급순 자동정렬">정렬</button>
+      <button class="slotbtn" id="btnExpandInv" title="다이아로 무기 인벤토리 칸 확장">＋칸</button>
+      <button class="mergebtn" id="btnAutoMerge" title="같은 등급·같은 종류 무기를 연쇄 합성">자동합성</button>
+      <button class="pullbtn" id="btnPull">뽑기 <b>10</b><img class="ico dia" src="assets/icon-diamond.png" alt="다이아"></button>
+    </div>
+    <div class="invpages hide" id="invPages"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="adBanner">
+    <span class="adtag">AD</span>
+    <span class="adtxt">광고 제거 패스로 이 배너를 끌 수 있어요</span>
+    <span class="adx" data-act="openShop">해제</span>
+  </div>
+
+  <nav id="tabs">
+    <button class="tab active" data-tab="battle"><svg viewBox="0 0 24 24"><use href="#ic-tab-battle"/></svg>전투</button>
+    <button class="tab" data-tab="armory"><svg viewBox="0 0 24 24"><use href="#ic-tab-armory"/></svg>무기</button>
+    <button class="tab" data-tab="collect"><svg viewBox="0 0 24 24"><use href="#ic-tab-collect"/></svg>수집<span class="dot" id="dotCollect"></span></button>
+    <button class="tab" data-tab="mission"><svg viewBox="0 0 24 24"><use href="#ic-tab-mission"/></svg>임무<span class="dot" id="dotMission"></span></button>
+    <button class="tab" data-tab="shop"><svg viewBox="0 0 24 24"><use href="#ic-tab-shop"/></svg>상점<span class="dot" id="dotShop"></span></button>
+  </nav>
+
+  <div id="toastWrap"></div>
+  <div id="dragGhost"></div>
+  <div id="overlay"></div>
+</div>
+<script>

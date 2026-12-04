@@ -96,15 +96,23 @@ const gLb = g => (g && (g.lb || g.k)) || '';
 })();
 
 const FAMS = {
-  pistol:   { name: '권총',       short: '권총',       rate: 0.44, dmg: 1.0,  pellets: 1, speed: 780,  spread: 0.030, pierce: 0, aoe: 0,  color: '#ffd166', icon: 'pistol' },
-  smg:      { name: '기관단총',   short: '기관단',   rate: 0.13, dmg: 0.52, pellets: 1, speed: 860,  spread: 0.075, pierce: 0, aoe: 0,  color: '#8fe3ff', icon: 'smg', burst: 3 },
-  rifle:    { name: '저격소총',   short: '저격',   rate: 0.72, dmg: 2.7,  pellets: 1, speed: 1300, spread: 0.006, pierce: 2, aoe: 0,  color: '#b7a6ff', icon: 'rifle' },
-  shotgun:  { name: '샷건',       short: '샷건',       rate: 0.92, dmg: 0.78, pellets: 6, speed: 620,  spread: 0.20,  pierce: 0, aoe: 0,  color: '#ff9f6b', icon: 'shotgun' },
-  launcher: { name: '폭발 런처',  short: '런처',  rate: 1.15, dmg: 4.4,  pellets: 1, speed: 420,  spread: 0.01,  pierce: 0, aoe: 72, color: '#ffcc4d', icon: 'launcher' },
-  laser:    { name: '레이저',     short: '레이저',     rate: 1.30, dmg: 3.3,  pellets: 1, speed: 0,    spread: 0,     pierce: 99, aoe: 0, color: '#6fe3ff', icon: 'laser', hitscan: true },
+  pistol:   { nm:{ko:'권총',en:'Pistol',ja:'拳銃',zh:'手枪'}, sh:{ko:'권총',en:'Pistol',ja:'拳銃',zh:'手枪'},
+              rate: 0.44, dmg: 1.0,  pellets: 1, speed: 780,  spread: 0.030, pierce: 0, aoe: 0,  color: '#ffd166', icon: 'pistol' },
+  smg:      { nm:{ko:'기관단총',en:'SMG',ja:'機関短銃',zh:'冲锋枪'}, sh:{ko:'기관단',en:'SMG',ja:'機関短',zh:'冲锋枪'},
+              rate: 0.13, dmg: 0.52, pellets: 1, speed: 860,  spread: 0.075, pierce: 0, aoe: 0,  color: '#8fe3ff', icon: 'smg', burst: 3 },
+  rifle:    { nm:{ko:'저격소총',en:'Sniper Rifle',ja:'狙撃銃',zh:'狙击枪'}, sh:{ko:'저격',en:'Sniper',ja:'狙撃',zh:'狙击'},
+              rate: 0.72, dmg: 2.7,  pellets: 1, speed: 1300, spread: 0.006, pierce: 2, aoe: 0,  color: '#b7a6ff', icon: 'rifle' },
+  shotgun:  { nm:{ko:'샷건',en:'Shotgun',ja:'ショットガン',zh:'霰弹枪'}, sh:{ko:'샷건',en:'Shotgun',ja:'散弾',zh:'霰弹'},
+              rate: 0.92, dmg: 0.78, pellets: 6, speed: 620,  spread: 0.20,  pierce: 0, aoe: 0,  color: '#ff9f6b', icon: 'shotgun' },
+  launcher: { nm:{ko:'폭발 런처',en:'Rocket Launcher',ja:'ロケットランチャー',zh:'火箭筒'}, sh:{ko:'런처',en:'Launcher',ja:'ランチ',zh:'火箭'},
+              rate: 1.15, dmg: 4.4,  pellets: 1, speed: 420,  spread: 0.01,  pierce: 0, aoe: 72, color: '#ffcc4d', icon: 'launcher' },
+  laser:    { nm:{ko:'레이저',en:'Laser',ja:'レーザー',zh:'激光枪'}, sh:{ko:'레이저',en:'Laser',ja:'レーザ',zh:'激光'},
+              rate: 1.30, dmg: 3.3,  pellets: 1, speed: 0,    spread: 0,     pierce: 99, aoe: 0, color: '#6fe3ff', icon: 'laser', hitscan: true },
 };
 const FAMK = Object.keys(FAMS);
 const GUNS_TOTAL = FAMK.length * GRADES.length;
+function famName(k) { return k ? nm4(FAMS[k].nm) : ''; }
+function famShort(k) { return k ? nm4(FAMS[k].sh || FAMS[k].nm) : ''; }
 
 function gunPower(g) {
   if (!g) return 0;
@@ -112,126 +120,127 @@ function gunPower(g) {
   const pellets = f.pellets;
   return safeNum(f.dmg * gr.mult * pellets / f.rate);
 }
-function gunName(g) { return g ? gLb(GRADES[g.grade]) + ' ' + FAMS[g.fam].name : '-'; }
-function gunShort(g) { return g ? gLb(GRADES[g.grade]) + ' ' + (FAMS[g.fam].short || FAMS[g.fam].name) : '-'; }
+function gunName(g) { return g ? gLb(GRADES[g.grade]) + ' ' + famName(g.fam) : '-'; }
+function gunShort(g) { return g ? gLb(GRADES[g.grade]) + ' ' + famShort(g.fam) : '-'; }
 
 /* ---------- 스킨 / 펫 / 어항 ---------- */
-/* 스킨 : 화력(atk) 기본 + 연사(spd) · 치명타(crit) · 골드(gold) 보너스 */
+/* 스킨 18종 — 댕댕이 특공대 테마. bonus=화력, b={spd,crit,gold} */
 const SKINS = [
-  { k: 'scout',  name: '정찰병 하바나',  sprite: 'assault', bonus: 0.00, desc: '기본 지급', cost: 0,    unlock: null },
-  { k: 'ghost',  name: '고스트 캘리코',  sprite: 'sniper',  bonus: 0.08, desc: '화력 +8%',  cost: 250,  unlock: 3, hue: 0 },
-  { k: 'tundra', name: '툰드라 빅보이',  sprite: 'heavy',   bonus: 0.12, desc: '화력 +12%', cost: 450,  unlock: 6, hue: 0 },
-  { k: 'ember',  name: '엠버 스트라이프', sprite: 'assault', bonus: 0.16, desc: '화력 +16%', cost: 700,  unlock: 9, hue: -25 },
-  { k: 'venom',  name: '베놈 셰도우',    sprite: 'sniper',  bonus: 0.20, desc: '화력 +20%', cost: 1100, unlock: 12, hue: 200 },
-  { k: 'frost',  name: '프로스트 퓨리',  sprite: 'heavy',   bonus: 0.24, desc: '화력 +24%', cost: 1600, unlock: 16, hue: 160 },
-  { k: 'crimson',name: '크림슨 팽',      sprite: 'assault', bonus: 0.30, desc: '화력 +30%', cost: 2400, unlock: 20, hue: -60 },
-  { k: 'void',   name: '보이드 하운드',  sprite: 'sniper',  bonus: 0.38, desc: '화력 +38%', cost: 3600, unlock: 25, hue: 260 },
-  /* ---- 추가 10종 ---- */
-  { k: 'neon',   name: '네온 스트라이커', sprite: 'assault', bonus: 0.42, desc: '화력 +42%', cost: 5200, unlock: 30, hue: 300 },
-  { k: 'jungle', name: '정글 팬텀',      sprite: 'heavy',   bonus: 0.30, b: { spd: 0.06 }, desc: '화력 +30% · 연사 +6%', cost: 6200, unlock: 34, hue: 90 },
-  { k: 'cyber',  name: '사이버 사무라이', sprite: 'sniper',  bonus: 0.45, b: { crit: 0.04 }, desc: '화력 +45% · 치명타 +4%', cost: 7400, unlock: 38, hue: 180 },
-  { k: 'gold',   name: '골드 러시',      sprite: 'assault', bonus: 0.38, b: { gold: 0.25 }, desc: '화력 +38% · 골드 +25%', cost: 8800, unlock: 42, hue: 45 },
-  { k: 'blackops', name: '블랙옵스',     sprite: 'heavy',   bonus: 0.52, desc: '화력 +52%', cost: 10500, unlock: 46, hue: 210 },
-  { k: 'snow',   name: '스노우 레오파드', sprite: 'sniper',  bonus: 0.40, b: { spd: 0.08 }, desc: '화력 +40% · 연사 +8%', cost: 12500, unlock: 50, hue: -140 },
-  { k: 'plasma', name: '플라즈마 캣',    sprite: 'assault', bonus: 0.60, desc: '화력 +60%', cost: 15000, unlock: 55, hue: 275 },
-  { k: 'toxic',  name: '톡식 리퍼',      sprite: 'sniper',  bonus: 0.48, b: { crit: 0.05 }, desc: '화력 +48% · 치명타 +5%', cost: 18000, unlock: 60, hue: 75 },
-  { k: 'aurora', name: '오로라 센티넬',  sprite: 'heavy',   bonus: 0.55, b: { gold: 0.20 }, desc: '화력 +55% · 골드 +20%', cost: 22000, unlock: 66, hue: 130 },
-  { k: 'eclipse',name: '이클립스',       sprite: 'assault', bonus: 0.70, b: { spd: 0.10 }, desc: '화력 +70% · 연사 +10%', cost: 27000, unlock: 72, hue: 240 },
+  { k: 'rookie',  nm:{ko:'특공대 신병',en:'Squad Rookie',ja:'特攻隊の新兵',zh:'特攻队新兵'},        sprite: 'assault', bonus: 0.00, cost: 0,    unlock: null, hue: 0 },
+  { k: 'scout',    nm:{ko:'정찰병 시바',en:'Scout Shiba',ja:'偵察兵シバ',zh:'侦察柴犬'},              sprite: 'assault', bonus: 0.08, cost: 250,  unlock: 3,  hue: 12 },
+  { k: 'police',  nm:{ko:'K-9 경찰견',en:'K-9 Police Dog',ja:'K-9 警察犬',zh:'K-9 警犬'},           sprite: 'heavy',   bonus: 0.12, cost: 450,  unlock: 6,  hue: 200 },
+  { k: 'fire',    nm:{ko:'소방견',en:'Firehouse Pup',ja:'消防犬',zh:'消防犬'},                        sprite: 'assault', bonus: 0.16, cost: 700,  unlock: 9,  hue: -25 },
+  { k: 'jungle',  nm:{ko:'정글 탐험가',en:'Jungle Explorer',ja:'ジャングル探検家',zh:'丛林探险家'},    sprite: 'sniper',  bonus: 0.20, cost: 1100, unlock: 12, hue: 90 },
+  { k: 'ninja',   nm:{ko:'닌자 시바',en:'Ninja Shiba',ja:'忍者シバ',zh:'忍者柴犬'},                   sprite: 'sniper',  bonus: 0.24, cost: 1600, unlock: 16, hue: 260 },
+  { k: 'royal',   nm:{ko:'왕실 근위대',en:'Royal Guard',ja:'王室近衛隊',zh:'王室卫队'},                sprite: 'heavy',   bonus: 0.30, cost: 2400, unlock: 20, hue: 220 },
+  { k: 'pirate',  nm:{ko:'해적 선장',en:'Pirate Captain',ja:'海賊船長',zh:'海盗船长'},                sprite: 'assault', bonus: 0.38, cost: 3600, unlock: 25, hue: -60 },
+  { k: 'cyber',   nm:{ko:'사이버 퍼피',en:'Cyber Puppy',ja:'サイバーパピー',zh:'赛博小狗'},            sprite: 'assault', bonus: 0.42, cost: 5200, unlock: 30, hue: 300 },
+  { k: 'snow',    nm:{ko:'눈의 사냥꾼',en:'Snow Hunter',ja:'雪の狩人',zh:'雪地猎手'},                sprite: 'heavy',   bonus: 0.30, b: { spd: 0.06 }, cost: 6200, unlock: 34, hue: 160 },
+  { k: 'desert',  nm:{ko:'사막 용병',en:'Desert Merc',ja:'砂漠の傭兵',zh:'沙漠佣兵'},                 sprite: 'sniper',  bonus: 0.45, b: { crit: 0.04 }, cost: 7400, unlock: 38, hue: 45 },
+  { k: 'gold',    nm:{ko:'황금 사령관',en:'Golden Commander',ja:'黄金司令官',zh:'黄金司令'},          sprite: 'assault', bonus: 0.38, b: { gold: 0.25 }, cost: 8800, unlock: 42, hue: 40 },
+  { k: 'shadow',  nm:{ko:'밤그림자',en:'Nightshadow',ja:'夜影',zh:'夜影'},                            sprite: 'heavy',   bonus: 0.52, cost: 10500, unlock: 46, hue: 250 },
+  { k: 'toy',     nm:{ko:'장난감 병정',en:'Toy Soldier',ja:'おもちゃの兵隊',zh:'玩具士兵'},            sprite: 'sniper',  bonus: 0.40, b: { spd: 0.08 }, cost: 12500, unlock: 50, hue: -140 },
+  { k: 'magma',   nm:{ko:'마그마 코기',en:'Magma Corgi',ja:'マグマコーギー',zh:'熔岩柯基'},            sprite: 'assault', bonus: 0.60, cost: 15000, unlock: 55, hue: 275 },
+  { k: 'venom',   nm:{ko:'독니 코기',en:'Venom Fang Corgi',ja:'毒牙コーギー',zh:'毒牙柯基'},           sprite: 'sniper',  bonus: 0.48, b: { crit: 0.05 }, cost: 18000, unlock: 60, hue: 75 },
+  { k: 'aurora',  nm:{ko:'오로라 수호자',en:'Aurora Guardian',ja:'オーロラの守護者',zh:'极光守护者'},  sprite: 'heavy',   bonus: 0.55, b: { gold: 0.20 }, cost: 22000, unlock: 66, hue: 130 },
+  { k: 'eclipse', nm:{ko:'월식의 왕',en:'Eclipse King',ja:'月食の王',zh:'月蚀之王'},                  sprite: 'assault', bonus: 0.70, b: { spd: 0.10 }, cost: 27000, unlock: 72, hue: 240 },
 ];
-/* 펫 : 화력(atk) · 골드(gold) · 치명타(crit/critDmg) · 연사(spd) · 보스(boss) */
+/* 펫 36종 — 이름은 4개국어, 설명은 보너스 수치에서 자동 생성한다 */
 const PETS = [
-  { k: 'none',  name: '없음',        desc: '펫 미장착',           bonus: {}, ic: '—', cost: 0 },
-  { k: 'moth',  name: '정찰 나방',   desc: '골드 획득 +15%',      bonus: { gold: 0.15 }, ic: '🦋', cost: 300 },
-  { k: 'crab',  name: '장갑 게',     desc: '치명타 확률 +3%',     bonus: { crit: 0.03 }, ic: '🦀', cost: 500 },
-  { k: 'owl',   name: '야간 올빼미', desc: '치명타 피해 +40%',    bonus: { critDmg: 0.40 }, ic: '🦉', cost: 800 },
-  { k: 'hound', name: '전투 하운드', desc: '보스 피해 +20%',      bonus: { boss: 0.20 }, ic: '🐕', cost: 1200 },
-  { k: 'drake', name: '새끼 드레이크',desc: '모든 화력 +10%',     bonus: { atk: 0.10 }, ic: '🐲', cost: 2000 },
-  /* ---- 추가 10종 ---- */
-  { k: 'fox',   name: '여우 정찰병', desc: '골드 획득 +22%',       bonus: { gold: 0.22 }, ic: '🦊', cost: 2600 },
-  { k: 'cheetah', name: '치타 러너', desc: '연사 +8%',             bonus: { spd: 0.08 }, ic: '🐆', cost: 3200 },
-  { k: 'penguin', name: '펭귄 냉동고', desc: '골드 +18% · 화력 +5%', bonus: { gold: 0.18, atk: 0.05 }, ic: '🐧', cost: 3800 },
-  { k: 'drone', name: '정찰 드론',   desc: '치명타 확률 +5%',      bonus: { crit: 0.05 }, ic: '🛸', cost: 4500 },
-  { k: 'bee',   name: '기계벌',      desc: '모든 화력 +14%',       bonus: { atk: 0.14 }, ic: '🐝', cost: 5200 },
-  { k: 'panda', name: '판다 수호신', desc: '보스 피해 +35%',       bonus: { boss: 0.35 }, ic: '🐼', cost: 6000 },
-  { k: 'scorpion', name: '전갈 독침', desc: '치명타 피해 +60%',    bonus: { critDmg: 0.60 }, ic: '🦂', cost: 7000 },
-  { k: 'phoenix', name: '불사조',    desc: '치명타 피해 +90% · 화력 +8%', bonus: { critDmg: 0.90, atk: 0.08 }, ic: '🔥', cost: 8200 },
-  { k: 'dragon', name: '용왕',       desc: '화력 +20% · 보스 +20%', bonus: { atk: 0.20, boss: 0.20 }, ic: '🐉', cost: 9500 },
-  { k: 'golem', name: '고대 골렘',   desc: '화력 +26% · 연사 +6%', bonus: { atk: 0.26, spd: 0.06 }, ic: '🗿', cost: 11000 },
-  /* ---- 추가 20종 (신화·환상·기계) ---- */
-  { k: 'gturtle', name: '황금 거북', desc: '골드 +30% · 보스 +10%', bonus: { gold: 0.30, boss: 0.10 }, ic: '🐢', color: '#f5c542', unlock: 30, cost: 13000 },
-  { k: 'bolt',    name: '번개 다람쥐', desc: '연사 +10% · 치명타 +3%', bonus: { spd: 0.10, crit: 0.03 }, ic: '🐿️', color: '#ffe14d', unlock: 36, cost: 14100 },
-  { k: 'shadowbat', name: '그림자 박쥐', desc: '치명타 +6% · 치명타 피해 +30%', bonus: { crit: 0.06, critDmg: 0.30 }, ic: '🦇', color: '#9a6bff', unlock: 42, cost: 15300 },
-  { k: 'mechawolf', name: '메카 늑대', desc: '화력 +20% · 연사 +6%', bonus: { atk: 0.20, spd: 0.06 }, ic: '🐺', color: '#7fd7ff', unlock: 48, cost: 16600 },
-  { k: 'spacecat', name: '우주 고양이', desc: '화력 +18% · 골드 +28%', bonus: { atk: 0.18, gold: 0.28 }, ic: '🐱', color: '#b06cff', unlock: 54, cost: 18000 },
-  { k: 'whitetiger', name: '백호', desc: '화력 +24% · 치명타 +4%', bonus: { atk: 0.24, crit: 0.04 }, ic: '🐯', color: '#e8f4ff', unlock: 60, cost: 19500 },
-  { k: 'hyeonmu', name: '현무', desc: '보스 피해 +40% · 골드 +15%', bonus: { boss: 0.40, gold: 0.15 }, ic: '🐍', color: '#2fbf9f', unlock: 66, cost: 21100 },
-  { k: 'jujak',   name: '주작', desc: '화력 +22% · 치명타 피해 +70%', bonus: { atk: 0.22, critDmg: 0.70 }, ic: '🦩', color: '#ff5b4a', unlock: 72, cost: 22900 },
-  { k: 'cheongryong', name: '청룡', desc: '화력 +30% · 연사 +8%', bonus: { atk: 0.30, spd: 0.08 }, ic: '🦎', color: '#3da9ff', unlock: 78, cost: 24800 },
-  { k: 'siren',   name: '세이렌', desc: '골드 +40% · 치명타 피해 +55%', bonus: { gold: 0.40, critDmg: 0.55 }, ic: '🐚', color: '#4de2d0', unlock: 84, cost: 26800 },
-  { k: 'griffin', name: '그리폰', desc: '화력 +28% · 보스 +30%', bonus: { atk: 0.28, boss: 0.30 }, ic: '🦅', color: '#d9a441', unlock: 90, cost: 29100 },
-  { k: 'unicorn', name: '유니콘', desc: '골드 +35% · 치명타 +7%', bonus: { gold: 0.35, crit: 0.07 }, ic: '🦄', color: '#ffb3f0', unlock: 96, cost: 31500 },
-  { k: 'chimera', name: '키메라', desc: '화력 +34% · 치명타 피해 +80%', bonus: { atk: 0.34, critDmg: 0.80 }, ic: '🦁', color: '#ff7a2e', unlock: 104, cost: 34200 },
-  { k: 'kraken',  name: '크라켄', desc: '보스 +55% · 치명타 피해 +60%', bonus: { boss: 0.55, critDmg: 0.60 }, ic: '🐙', color: '#6a4dff', unlock: 112, cost: 37000 },
-  { k: 'skyhawk', name: '천공의 매', desc: '연사 +16% · 치명타 +8%', bonus: { spd: 0.16, crit: 0.08 }, ic: '🐦', color: '#9fe8ff', unlock: 120, cost: 40100 },
-  { k: 'starlight', name: '별빛 정령', desc: '화력 +16% · 골드 +25% · 치명타 +4%', bonus: { atk: 0.16, gold: 0.25, crit: 0.04 }, ic: '✨', color: '#c9a3ff', unlock: 128, cost: 43500 },
-  { k: 'lavagiant', name: '용암 거인', desc: '화력 +42% · 보스 +35%', bonus: { atk: 0.42, boss: 0.35 }, ic: '🌋', color: '#ff4d1a', unlock: 136, cost: 47100 },
-  { k: 'cyberrabbit', name: '사이버 토끼', desc: '연사 +22% · 골드 +45%', bonus: { spd: 0.22, gold: 0.45 }, ic: '🐰', color: '#ff4dd2', unlock: 144, cost: 51000 },
-  { k: 'nanofairy', name: '나노 페어리', desc: '연사 +18% · 치명타 +10% · 피해 +50%', bonus: { spd: 0.18, crit: 0.10, critDmg: 0.50 }, ic: '🧚', color: '#7dffb0', unlock: 152, cost: 55300 },
-  { k: 'gumiho',  name: '천년 구미호', desc: '화력 +50% · 골드 +60% · 치명타 +6%', bonus: { atk: 0.50, gold: 0.60, crit: 0.06 }, ic: '🦝', color: '#ff9de2', unlock: 160, cost: 60000 },
+  { k: 'none',  nm:{ko:'없음',en:'None',ja:'なし',zh:'无'}, bonus: {}, ic: '—', cost: 0 },
+  { k: 'moth',  nm:{ko:'정찰 나방',en:'Scout Moth',ja:'偵察ガ',zh:'侦察飞蛾'}, bonus: { gold: 0.15 }, ic: '🦋', cost: 300 },
+  { k: 'crab',  nm:{ko:'장갑 게',en:'Armored Crab',ja:'装甲ガニ',zh:'装甲蟹'}, bonus: { crit: 0.03 }, ic: '🦀', cost: 500 },
+  { k: 'owl',   nm:{ko:'야간 올빼미',en:'Night Owl',ja:'夜のフクロウ',zh:'夜枭'}, bonus: { critDmg: 0.40 }, ic: '🦉', cost: 800 },
+  { k: 'hound', nm:{ko:'전투 하운드',en:'Battle Hound',ja:'戦闘ハウンド',zh:'战斗猎犬'}, bonus: { boss: 0.20 }, ic: '🐕', cost: 1200 },
+  { k: 'drake', nm:{ko:'새끼 드레이크',en:'Baby Drake',ja:'ベビードレイク',zh:'幼龙'}, bonus: { atk: 0.10 }, ic: '🐲', cost: 2000 },
+  { k: 'fox',   nm:{ko:'여우 정찰병',en:'Fox Scout',ja:'キツネ偵察兵',zh:'狐狸侦察兵'}, bonus: { gold: 0.22 }, ic: '🦊', cost: 2600 },
+  { k: 'cheetah', nm:{ko:'치타 러너',en:'Cheetah Runner',ja:'チーターランナー',zh:'猎豹跑者'}, bonus: { spd: 0.08 }, ic: '🐆', cost: 3200 },
+  { k: 'penguin', nm:{ko:'펭귄 냉동고',en:'Penguin Cooler',ja:'ペンギン冷凍庫',zh:'企鹅冰柜'}, bonus: { gold: 0.18, atk: 0.05 }, ic: '🐧', cost: 3800 },
+  { k: 'drone', nm:{ko:'정찰 드론',en:'Recon Drone',ja:'偵察ドローン',zh:'侦察无人机'}, bonus: { crit: 0.05 }, ic: '🛸', cost: 4500 },
+  { k: 'bee',   nm:{ko:'기계벌',en:'Mech Bee',ja:'メカバチ',zh:'机械蜂'}, bonus: { atk: 0.14 }, ic: '🐝', cost: 5200 },
+  { k: 'panda', nm:{ko:'판다 수호신',en:'Panda Guardian',ja:'パンダ守護神',zh:'熊猫守护神'}, bonus: { boss: 0.35 }, ic: '🐼', cost: 6000 },
+  { k: 'scorpion', nm:{ko:'전갈 독침',en:'Scorpion Sting',ja:'サソリの毒針',zh:'蝎毒针'}, bonus: { critDmg: 0.60 }, ic: '🦂', cost: 7000 },
+  { k: 'phoenix', nm:{ko:'불사조',en:'Phoenix',ja:'フェニックス',zh:'不死鸟'}, bonus: { critDmg: 0.90, atk: 0.08 }, ic: '🔥', cost: 8200 },
+  { k: 'dragon', nm:{ko:'용왕',en:'Dragon King',ja:'龍王',zh:'龙王'}, bonus: { atk: 0.20, boss: 0.20 }, ic: '🐉', cost: 9500 },
+  { k: 'golem', nm:{ko:'고대 골렘',en:'Ancient Golem',ja:'古代ゴーレム',zh:'古代魔像'}, bonus: { atk: 0.26, spd: 0.06 }, ic: '🗿', cost: 11000 },
+  { k: 'gturtle', nm:{ko:'황금 거북',en:'Golden Turtle',ja:'黄金ガメ',zh:'黄金龟'}, bonus: { gold: 0.30, boss: 0.10 }, ic: '🐢', color: '#f5c542', unlock: 30, cost: 13000 },
+  { k: 'bolt',    nm:{ko:'번개 다람쥐',en:'Thunder Squirrel',ja:'雷リス',zh:'闪电松鼠'}, bonus: { spd: 0.10, crit: 0.03 }, ic: '🐿️', color: '#ffe14d', unlock: 36, cost: 14100 },
+  { k: 'shadowbat', nm:{ko:'그림자 박쥐',en:'Shadow Bat',ja:'影のコウモリ',zh:'暗影蝙蝠'}, bonus: { crit: 0.06, critDmg: 0.30 }, ic: '🦇', color: '#9a6bff', unlock: 42, cost: 15300 },
+  { k: 'mechawolf', nm:{ko:'메카 늑대',en:'Mecha Wolf',ja:'メカウルフ',zh:'机械狼'}, bonus: { atk: 0.20, spd: 0.06 }, ic: '🐺', color: '#7fd7ff', unlock: 48, cost: 16600 },
+  { k: 'spacecat', nm:{ko:'우주 코요테',en:'Space Coyote',ja:'宇宙コヨーテ',zh:'太空郊狼'}, bonus: { atk: 0.18, gold: 0.28 }, ic: '🐱', color: '#b06cff', unlock: 54, cost: 18000 },
+  { k: 'whitetiger', nm:{ko:'백호',en:'White Tiger',ja:'白虎',zh:'白虎'}, bonus: { atk: 0.24, crit: 0.04 }, ic: '🐯', color: '#e8f4ff', unlock: 60, cost: 19500 },
+  { k: 'hyeonmu', nm:{ko:'현무',en:'Black Tortoise',ja:'玄武',zh:'玄武'}, bonus: { boss: 0.40, gold: 0.15 }, ic: '🐍', color: '#2fbf9f', unlock: 66, cost: 21100 },
+  { k: 'jujak',   nm:{ko:'주작',en:'Vermilion Bird',ja:'朱雀',zh:'朱雀'}, bonus: { atk: 0.22, critDmg: 0.70 }, ic: '🦩', color: '#ff5b4a', unlock: 72, cost: 22900 },
+  { k: 'cheongryong', nm:{ko:'청룡',en:'Azure Dragon',ja:'青龍',zh:'青龙'}, bonus: { atk: 0.30, spd: 0.08 }, ic: '🦎', color: '#3da9ff', unlock: 78, cost: 24800 },
+  { k: 'siren',   nm:{ko:'세이렌',en:'Siren',ja:'セイレーン',zh:'塞壬'}, bonus: { gold: 0.40, critDmg: 0.55 }, ic: '🐚', color: '#4de2d0', unlock: 84, cost: 26800 },
+  { k: 'griffin', nm:{ko:'그리폰',en:'Griffin',ja:'グリフォン',zh:'狮鹫'}, bonus: { atk: 0.28, boss: 0.30 }, ic: '🦅', color: '#d9a441', unlock: 90, cost: 29100 },
+  { k: 'unicorn', nm:{ko:'유니콘',en:'Unicorn',ja:'ユニコーン',zh:'独角兽'}, bonus: { gold: 0.35, crit: 0.07 }, ic: '🦄', color: '#ffb3f0', unlock: 96, cost: 31500 },
+  { k: 'chimera', nm:{ko:'키메라',en:'Chimera',ja:'キメラ',zh:'奇美拉'}, bonus: { atk: 0.34, critDmg: 0.80 }, ic: '🦁', color: '#ff7a2e', unlock: 104, cost: 34200 },
+  { k: 'kraken',  nm:{ko:'크라켄',en:'Kraken',ja:'クラーケン',zh:'海妖'}, bonus: { boss: 0.55, critDmg: 0.60 }, ic: '🐙', color: '#6a4dff', unlock: 112, cost: 37000 },
+  { k: 'skyhawk', nm:{ko:'천공의 매',en:'Sky Falcon',ja:'天空の鷹',zh:'苍穹之鹰'}, bonus: { spd: 0.16, crit: 0.08 }, ic: '🐦', color: '#9fe8ff', unlock: 120, cost: 40100 },
+  { k: 'starlight', nm:{ko:'별빛 정령',en:'Starlight Sprite',ja:'星明かりの精霊',zh:'星光精灵'}, bonus: { atk: 0.16, gold: 0.25, crit: 0.04 }, ic: '✨', color: '#c9a3ff', unlock: 128, cost: 43500 },
+  { k: 'lavagiant', nm:{ko:'용암 거인',en:'Lava Giant',ja:'溶岩巨人',zh:'熔岩巨人'}, bonus: { atk: 0.42, boss: 0.35 }, ic: '🌋', color: '#ff4d1a', unlock: 136, cost: 47100 },
+  { k: 'cyberrabbit', nm:{ko:'사이버 토끼',en:'Cyber Rabbit',ja:'サイバーうさぎ',zh:'赛博兔'}, bonus: { spd: 0.22, gold: 0.45 }, ic: '🐰', color: '#ff4dd2', unlock: 144, cost: 51000 },
+  { k: 'nanofairy', nm:{ko:'나노 페어리',en:'Nano Fairy',ja:'ナノフェアリー',zh:'纳米精灵'}, bonus: { spd: 0.18, crit: 0.10, critDmg: 0.50 }, ic: '🧚', color: '#7dffb0', unlock: 152, cost: 55300 },
+  { k: 'gumiho',  nm:{ko:'천년 구미호',en:'Thousand-Year Gumiho',ja:'千年九尾狐',zh:'千年九尾狐'}, bonus: { atk: 0.50, gold: 0.60, crit: 0.06 }, ic: '🔮', color: '#ff9de2', unlock: 160, cost: 60000 },
 ];
-/* 어항(물고기)도 무기와 같은 26단계 — 등급별 치명타 확률/피해가 계속 오른다 */
-/* 어항 등급 — 2마리 합성 시 crit·dmg 합계가 절대 줄지 않도록
-   crit는 단계마다 ×2, dmg는 단계마다 ×2.1 이상 성장한다.
-   (예전에는 crit를 0.75에서 멈춰 두었지만, 이제 100% 초과분도 치명타 피해로
-    전환되므로 상위 등급에서도 crit가 계속 자란다 — 아래 CRIT_OVER_TO_DMG 참고) */
-const FISH = [
-  { k: 'D', name: '멸치', color: '#9aa5ab', crit: 0.010, dmg: 0.04 },
-  { k: 'C', name: '볼락', color: '#6fd657', crit: 0.020, dmg: 0.09 },
-  { k: 'B', name: '광어', color: '#4ea6ff', crit: 0.040, dmg: 0.2 },
-  { k: 'A', name: '참치', color: '#c07bff', crit: 0.080, dmg: 0.43 },
-  { k: 'S', name: '황새치', color: '#ffa62e', crit: 0.160, dmg: 0.92 },
-  { k: 'X', name: '심해룡', color: '#ff4d6d', crit: 0.320, dmg: 1.96 },
-  { k: 'SS', name: '청새치', color: '#ff5b5b', crit: 0.640, dmg: 4.16 },
-  { k: 'SSS', name: '오징어', color: '#ff8a2e', crit: 1.28, dmg: 8.82 },
-  { k: 'SR', name: '철갑어', color: '#ffc32e', crit: 2.56, dmg: 18.7 },
-  { k: 'SSR', name: '아귀', color: '#e6ff3d', crit: 5.12, dmg: 39.65 },
-  { k: 'UR', name: '백상어', color: '#8dff4d', crit: 10.24, dmg: 84.06 },
-  { k: 'UR+', name: '원시어', color: '#3dff9e', crit: 20.48, dmg: 179 },
-  { k: 'LR', name: '크라켄', color: '#22f2d8', crit: 40.96, dmg: 380 },
-  { k: 'LR+', name: '해룡왕', color: '#2ec7ff', crit: 81.92, dmg: 806 },
-  { k: 'EX', name: '용궁해', color: '#4d8dff', crit: 163.84, dmg: 1710 },
-  { k: 'EX+', name: '용왕어', color: '#7a5cff', crit: 327.68, dmg: 3630 },
-  { k: 'GX', name: '뇌룡', color: '#a94dff', crit: 655.36, dmg: 7700 },
-  { k: 'MX', name: '심연룡', color: '#d94dff', crit: 1310.72, dmg: 16400 },
-  { k: 'Z', name: '심해왕', color: '#ff4de1', crit: 2621.44, dmg: 34800 },
-  { k: 'ZZ', name: '성운룡', color: '#ff9de2', crit: 5242.88, dmg: 73800 },
-  { k: 'ZZZ', name: '은하룡', color: '#ffffff', crit: 10485.76, dmg: 157000 },
-  { k: 'Ω', name: '태고룡', color: '#7dfff0', crit: 20971.52, dmg: 333000 },
-  { k: 'Ω+', name: '창세룡', color: '#c9b3ff', crit: 41943.04, dmg: 706000 },
-  { k: '★1', name: '별룡', color: '#ffe9a3', crit: 83886.08, dmg: 1500000 },
-  { k: '★2', name: '성좌룡', color: '#9df3ff', crit: 167772.16, dmg: 3180000 },
-  { k: '★3', name: '우주룡', color: '#ffd1f5', crit: 335544.32, dmg: 6750000 },
+/* 간식 창고 — 뼈다귀·수제간식·장난감 26등급 (무기와 같은 D~★3 단계)
+   등급별 치명타 확률/피해가 계속 오르고, 2개 합성 시 crit·dmg 합계가 절대 줄지 않는다. */
+const TREATS = [
+  { k: 'D',   nm:{ko:'개껌',en:'Chew Stick',ja:'ガム',zh:'咬胶'},            ic:'stick',   color: '#9aa5ab', crit: 0.010, dmg: 0.04 },
+  { k: 'C',   nm:{ko:'뼈다귀',en:'Bone',ja:'骨',zh:'骨头'},                   ic:'bone',    color: '#6fd657', crit: 0.020, dmg: 0.09 },
+  { k: 'B',   nm:{ko:'닭가슴살 육포',en:'Chicken Jerky',ja:'鶏むねジャーキー',zh:'鸡胸肉干'}, ic:'jerky', color: '#4ea6ff', crit: 0.040, dmg: 0.2 },
+  { k: 'A',   nm:{ko:'연어 큐브',en:'Salmon Cube',ja:'サーモンキューブ',zh:'三文鱼块'}, ic:'cube', color: '#c07bff', crit: 0.080, dmg: 0.43 },
+  { k: 'S',   nm:{ko:'삑삑이 공',en:'Squeaky Ball',ja:'ピーピー玉',zh:'吱吱球'}, ic:'ball', color: '#ffa62e', crit: 0.160, dmg: 0.92 },
+  { k: 'X',   nm:{ko:'프리스비',en:'Frisbee',ja:'フリスビー',zh:'飞盘'},      ic:'frisbee', color: '#ff4d6d', crit: 0.320, dmg: 1.96 },
+  { k: 'SS',  nm:{ko:'수제 쿠키',en:'Homemade Cookie',ja:'手作りクッキー',zh:'手工饼干'}, ic:'cookie', color: '#ff5b5b', crit: 0.640, dmg: 4.16 },
+  { k: 'SSS', nm:{ko:'소시지 스틱',en:'Sausage Stick',ja:'ソーセージスティック',zh:'香肠棒'}, ic:'sausage', color: '#ff8a2e', crit: 1.28, dmg: 8.82 },
+  { k: 'SR',  nm:{ko:'요거트 젤리',en:'Yogurt Jelly',ja:'ヨーグルトゼリー',zh:'酸奶果冻'}, ic:'jelly', color: '#ffc32e', crit: 2.56, dmg: 18.7 },
+  { k: 'SSR', nm:{ko:'말린 오리목',en:'Dried Duck Neck',ja:'鴨の首干し',zh:'风干鸭脖'}, ic:'neck', color: '#e6ff3d', crit: 5.12, dmg: 39.65 },
+  { k: 'UR',  nm:{ko:'황금 뼈다귀',en:'Golden Bone',ja:'黄金の骨',zh:'黄金骨头'}, ic:'gbone', color: '#8dff4d', crit: 10.24, dmg: 84.06 },
+  { k: 'UR+', nm:{ko:'수정 뼈다귀',en:'Crystal Bone',ja:'水晶の骨',zh:'水晶骨头'}, ic:'crystal', color: '#3dff9e', crit: 20.48, dmg: 179 },
+  { k: 'LR',  nm:{ko:'왕실 스테이크',en:'Royal Steak',ja:'王室ステーキ',zh:'王室牛排'}, ic:'steak', color: '#22f2d8', crit: 40.96, dmg: 380 },
+  { k: 'LR+', nm:{ko:'한우 등심 스테이크',en:'Wagyu Steak',ja:'和牛ステーキ',zh:'和牛牛排'}, ic:'steak', color: '#2ec7ff', crit: 81.92, dmg: 806 },
+  { k: 'EX',  nm:{ko:'별빛 츄르',en:'Starlight Treat',ja:'星明かりのおやつ',zh:'星光零食'}, ic:'star', color: '#4d8dff', crit: 163.84, dmg: 1710 },
+  { k: 'EX+', nm:{ko:'무지개 뼈다귀',en:'Rainbow Bone',ja:'虹の骨',zh:'彩虹骨头'}, ic:'gbone', color: '#7a5cff', crit: 327.68, dmg: 3630 },
+  { k: 'GX',  nm:{ko:'전설의 뼈다귀',en:'Legendary Bone',ja:'伝説の骨',zh:'传说骨头'}, ic:'bone', color: '#a94dff', crit: 655.36, dmg: 7700 },
+  { k: 'MX',  nm:{ko:'세계수 간식',en:'World Tree Treat',ja:'世界樹のおやつ',zh:'世界树零食'}, ic:'star', color: '#d94dff', crit: 1310.72, dmg: 16400 },
+  { k: 'Z',   nm:{ko:'달빛 뼈다귀',en:'Moonlight Bone',ja:'月光の骨',zh:'月光骨头'}, ic:'gbone', color: '#ff4de1', crit: 2621.44, dmg: 34800 },
+  { k: 'ZZ',  nm:{ko:'은하 뼈다귀',en:'Galaxy Bone',ja:'銀河の骨',zh:'银河骨头'}, ic:'gbone', color: '#ff9de2', crit: 5242.88, dmg: 73800 },
+  { k: 'ZZZ', nm:{ko:'성운 뼈다귀',en:'Nebula Bone',ja:'星雲の骨',zh:'星云骨头'}, ic:'gbone', color: '#ffffff', crit: 10485.76, dmg: 157000 },
+  { k: 'Ω',   nm:{ko:'태고의 뼈다귀',en:'Ancient Bone',ja:'太古の骨',zh:'太古骨头'}, ic:'bone', color: '#7dfff0', crit: 20971.52, dmg: 333000 },
+  { k: 'Ω+',  nm:{ko:'창세의 간식',en:'Genesis Treat',ja:'創世のおやつ',zh:'创世零食'}, ic:'star', color: '#c9b3ff', crit: 41943.04, dmg: 706000 },
+  { k: '★1',  nm:{ko:'성좌 뼈다귀',en:'Constellation Bone',ja:'星座の骨',zh:'星座骨头'}, ic:'gbone', color: '#ffe9a3', crit: 83886.08, dmg: 1500000 },
+  { k: '★2',  nm:{ko:'우주 뼈다귀',en:'Cosmic Bone',ja:'宇宙の骨',zh:'宇宙骨头'}, ic:'gbone', color: '#9df3ff', crit: 167772.16, dmg: 3180000 },
+  { k: '★3',  nm:{ko:'신화의 황금 뼈다귀',en:'Mythic Golden Bone',ja:'神話の黄金骨',zh:'神话黄金骨'}, ic:'gbone', color: '#ffd1f5', crit: 335544.32, dmg: 6750000 },
 ];
-const FISH_MAX = FISH.length - 1; // 어항 등급 상한 (25)
+const TREAT_MAX = TREATS.length - 1; // 간식 등급 상한 (25)
+function treatDef(g) { return TREATS[g] || TREATS[0]; }
+function treatName(g) { return nm4(treatDef(g).nm); }
+function treatDesc(g) {
+  const d = treatDef(g);
+  return nm4({ko:'치명타',en:'Crit',ja:'クリティカル',zh:'暴击'}) + ' +' + fmtPct(d.crit) + ' · '
+    + nm4({ko:'공격력',en:'Firepower',ja:'火力',zh:'火力'}) + ' +' + fmt(d.dmg);
+}
 
 /* ---------- 어항 칸수 (다이아로 확장 구매) ---------- */
-const FISH_START = 8;        // 기본 8칸
-const FISH_SLOT_MAX = 24;    // 최대 24칸
-const FISH_STEP = 4;         // 4칸 단위
-const FISH_SLOT_COST = { 12: 150, 16: 350, 20: 700, 24: 1200 };
-function fishSlots() { return clamp(parseInt(S.fishSlots || FISH_START, 10) || FISH_START, FISH_START, FISH_SLOT_MAX); }
-function nextFishSlotTier() {
-  const cur = fishSlots();
-  if (cur >= FISH_SLOT_MAX) return null;
-  const n = Math.min(FISH_SLOT_MAX, cur + FISH_STEP);
-  return { slots: n, cost: FISH_SLOT_COST[n] || 0 };
+const TREAT_START = 8;        // 기본 8칸
+const TREAT_SLOT_MAX = 24;    // 최대 24칸
+const TREAT_STEP = 4;         // 4칸 단위
+const TREAT_SLOT_COST = { 12: 150, 16: 350, 20: 700, 24: 1200 };
+function treatSlots() { return clamp(parseInt(S.treatSlots || TREAT_START, 10) || TREAT_START, TREAT_START, TREAT_SLOT_MAX); }
+function nextTreatSlotTier() {
+  const cur = treatSlots();
+  if (cur >= TREAT_SLOT_MAX) return null;
+  const n = Math.min(TREAT_SLOT_MAX, cur + TREAT_STEP);
+  return { slots: n, cost: TREAT_SLOT_COST[n] || 0 };
 }
 /* 어항 배열 길이를 현재 칸수에 맞춘다 (기존 세이브 호환) */
-function syncFishArray() {
-  if (!Array.isArray(S.fish)) S.fish = [];
-  const n = fishSlots();
-  while (S.fish.length < n) S.fish.push(null);
-  return S.fish;
+function syncTreatArray() {
+  if (!Array.isArray(S.treats)) S.treats = [];
+  const n = treatSlots();
+  while (S.treats.length < n) S.treats.push(null);
+  return S.treats;
 }
 
 /* ---------- 펫 슬롯 (기본 1 + 최대 2칸 추가 = 총 3슬롯) ---------- */
@@ -317,8 +326,8 @@ function defaultState() {
     stage: 1, kills: 0, killsNeed: 6, bestStage: 1,
     stats: { atk: 1, spd: 1, gld: 1 },
     guns, squad: [null, null, null], slotsUnlocked: 1,
-    fish: new Array(FISH_START).fill(null), fishSlots: FISH_START, fishSel: -1,
-    skins: { owned: ['scout'], slots: ['scout', null, null], equipped: 'scout' },
+    treats: new Array(TREAT_START).fill(null), treatSlots: TREAT_START, treatSel: -1,
+    skins: { owned: ['rookie'], slots: ['rookie', null, null], equipped: 'rookie' },
     pets: { owned: ['none'], equipped: 'none', slots: [null, null, null], unlocked: 1 },
     perm: { atk: 0, spd: 0, gld: 0 }, prestigeCount: 0, prestigePts: 0,
     settings: { shake: true, autoUp: true },
@@ -328,7 +337,7 @@ function defaultState() {
     ads: { removed: false, autoUpgrade: false },
     store: { owned: [], tokens: [], bought: 0 },
     buffs: { atk: 0, spd: 0, gold: 0 },
-    cd: { boss: 0, challenge: 0, fish: 0, pull10: 0 },
+    cd: { boss: 0, challenge: 0, treat: 0, pull10: 0 },
     prestigeBuffUntil: 0,
     lastSeen: Date.now(),
     muted: false, seenIntro: false, codex: {},
@@ -378,7 +387,8 @@ function load() {
     S.missions.weekly = (S.missions.weekly && typeof S.missions.weekly === 'object') ? S.missions.weekly : {};
     S.missions.claimedD = (S.missions.claimedD && typeof S.missions.claimedD === 'object') ? S.missions.claimedD : {};
     S.missions.claimedW = (S.missions.claimedW && typeof S.missions.claimedW === 'object') ? S.missions.claimedW : {};
-    S.cd = Object.assign({ boss: 0, challenge: 0, fish: 0, pull10: 0 }, o.cd || {});
+    S.cd = Object.assign({ boss: 0, challenge: 0, treat: 0, pull10: 0 }, o.cd || {});
+    if (o.cd && o.cd.fish !== undefined && S.cd.treat === 0) S.cd.treat = o.cd.fish; /* 구 세이브 호환 */
     if (!Array.isArray(S.guns) || S.guns.length !== INV_MAX) { const g = new Array(INV_MAX).fill(null); (S.guns || []).slice(0, INV_MAX).forEach((x, i) => g[i] = x); S.guns = g; }
     // 인벤토리 확장 칸수 정규화 (18~100)
     const rawInv = parseInt(o.invSlots, 10) || INV_START;
@@ -386,16 +396,16 @@ function load() {
     for (const t of INV_TIERS) if (t <= rawInv) invTier = t;
     S.invSlots = clamp(invTier, INV_START, INV_MAX);
     // 어항 칸수 확장분 유지 + 기존 8칸 세이브 호환 (칸 밖 물고기는 칸을 늘려 보존)
-    const rawFish = Array.isArray(o.fish) ? o.fish.slice() : [];
-    let rawFs = parseInt(o.fishSlots, 10) || FISH_START;
-    let fis = (rawFs >= FISH_SLOT_MAX) ? FISH_SLOT_MAX
-      : clamp(Math.round(rawFs / FISH_STEP) * FISH_STEP || FISH_START, FISH_START, FISH_SLOT_MAX);
+    const rawTreats = Array.isArray(o.treats) ? o.treats.slice() : (Array.isArray(o.fish) ? o.fish.slice() : []);
+    let rawFs = parseInt(o.treatSlots || o.fishSlots, 10) || TREAT_START;
+    let fis = (rawFs >= TREAT_SLOT_MAX) ? TREAT_SLOT_MAX
+      : clamp(Math.round(rawFs / TREAT_STEP) * TREAT_STEP || TREAT_START, TREAT_START, TREAT_SLOT_MAX);
     let lastUsed = -1;
-    rawFish.forEach((f, i) => { if (f) lastUsed = i; });
-    if (lastUsed + 1 > fis) fis = clamp(Math.ceil((lastUsed + 1) / FISH_STEP) * FISH_STEP, FISH_START, FISH_SLOT_MAX);
-    S.fishSlots = fis;
-    S.fish = new Array(fis).fill(null);
-    for (let i = 0; i < Math.min(fis, rawFish.length); i++) S.fish[i] = rawFish[i] || null;
+    rawTreats.forEach((f, i) => { if (f) lastUsed = i; });
+    if (lastUsed + 1 > fis) fis = clamp(Math.ceil((lastUsed + 1) / TREAT_STEP) * TREAT_STEP, TREAT_START, TREAT_SLOT_MAX);
+    S.treatSlots = fis;
+    S.treats = new Array(fis).fill(null);
+    for (let i = 0; i < Math.min(fis, rawTreats.length); i++) S.treats[i] = rawTreats[i] || null;
     // 펫 슬롯 하위 호환 : 예전 pets.equipped 문자열 → 1번 슬롯
     const po = o.pets || {};
     const owned = Array.isArray(po.owned) ? po.owned.slice() : ['none'];
@@ -414,26 +424,40 @@ function load() {
     S.pets = { owned, equipped: pslots[0] || 'none', slots: pslots, unlocked: pun };
     // 스킨 3슬롯 하위 호환 : 예전 skins.equipped 문자열 → 1번 용병 슬롯으로 승계
     const so = o.skins || {};
-    const sowned = Array.isArray(so.owned) ? so.owned.slice() : ['scout'];
-    if (!sowned.includes('scout')) sowned.unshift('scout');
+    const sowned = Array.isArray(so.owned) ? so.owned.slice() : ['rookie'];
+    if (!sowned.includes('rookie')) sowned.unshift('rookie');
     let sslots = Array.isArray(so.slots) ? so.slots.slice(0, SKIN_SLOTS_MAX) : [];
     while (sslots.length < SKIN_SLOTS_MAX) sslots.push(null);
-    if (!sslots[0] && so.equipped && skinExists(so.equipped) && (so.equipped === 'scout' || sowned.includes(so.equipped))) sslots[0] = so.equipped;
+    if (!sslots[0] && so.equipped && skinExists(so.equipped) && (so.equipped === 'rookie' || sowned.includes(so.equipped))) sslots[0] = so.equipped;
     for (let i = 0; i < SKIN_SLOTS_MAX; i++) {
       const k = sslots[i];
-      if (!k || !skinExists(k) || !(k === 'scout' || sowned.includes(k))) { sslots[i] = null; }
+      if (!k || !skinExists(k) || !(k === 'rookie' || sowned.includes(k))) { sslots[i] = null; }
     }
-    S.skins = { owned: sowned, slots: sslots, equipped: sslots[0] || 'scout' };
+    S.skins = { owned: sowned, slots: sslots, equipped: sslots[0] || 'rookie' };
     return true;
   } catch (e) { return false; }
 }
 
 /* ---------- 파생 수치 ---------- */
 function skinDef(k) { return SKINS.find(s => s.k === k) || SKINS[0]; }
-function skinOwned(k) { return k === 'scout' || !!(S.skins && Array.isArray(S.skins.owned) && S.skins.owned.includes(k)); }
+function skinOwned(k) { return k === 'rookie' || !!(S.skins && Array.isArray(S.skins.owned) && S.skins.owned.includes(k)); }
 function skinExists(k) { return SKINS.some(s => s.k === k); }
 /* 스킨 보너스 통합 (bonus=화력, b={spd,crit,gold}) */
 function skinB(k) { const s = skinDef(k); return Object.assign({ atk: s.bonus || 0 }, s.b || {}); }
+/* 보너스 객체 → 읽을 수 있는 문구 (스킨·펫 설명에 공통 사용) */
+const BONUS_NM = {
+  atk:    { ko: '화력', en: 'Firepower', ja: '火力', zh: '火力' },
+  spd:    { ko: '연사', en: 'Fire Rate', ja: '連射', zh: '射速' },
+  crit:   { ko: '치명타', en: 'Crit Rate', ja: 'クリティカル', zh: '暴击率' },
+  critDmg:{ ko: '치명타 피해', en: 'Crit DMG', ja: 'クリティカルダメージ', zh: '暴击伤害' },
+  gold:   { ko: '골드', en: 'Gold', ja: 'ゴールド', zh: '金币' },
+  boss:   { ko: '보스 피해', en: 'Boss DMG', ja: 'ボスダメージ', zh: '首领伤害' },
+};
+function bonusText(b) {
+  return Object.keys(b || {}).filter(k => b[k]).map(k => nm4(BONUS_NM[k] || { ko: k, en: k, ja: k, zh: k }) + ' +' + Math.round(b[k] * 100) + '%').join(' · ');
+}
+function skinName(k) { return nm4(skinDef(k).nm); }
+function skinDesc(k) { const d = bonusText(skinB(k)); return d || t('기본 지급'); }
 
 /* ---------- 스킨 슬롯 (용병 1·2·3 각각 개별 장착) ----------
    예전 세이브는 S.skins.equipped 문자열 하나였으므로, slots 배열이 없으면
@@ -448,11 +472,11 @@ function skinSlotList() {
   return arr.map(k => (k && skinExists(k) && skinOwned(k)) ? k : null);
 }
 function ensureSkinSlots() {
-  if (!S.skins) S.skins = { owned: ['scout'], equipped: 'scout' };
-  if (!Array.isArray(S.skins.owned)) S.skins.owned = ['scout'];
+  if (!S.skins) S.skins = { owned: ['rookie'], equipped: 'rookie' };
+  if (!Array.isArray(S.skins.owned)) S.skins.owned = ['rookie'];
   const list = skinSlotList();
   S.skins.slots = list;
-  S.skins.equipped = list[0] || 'scout';
+  S.skins.equipped = list[0] || 'rookie';
   return list;
 }
 /* 장착된 스킨 3개의 보너스 합산 — 전투·스탯 계산에 실제 반영된다 */
@@ -467,6 +491,8 @@ function skinBonusSum() {
 }
 function petDef(k) { return PETS.find(p => p.k === k) || PETS[0]; }
 function petB(k) { return petDef(k).bonus || {}; }
+function petName(k) { return nm4(petDef(k).nm); }
+function petDesc(k) { const p = petDef(k); if (p.k === 'none') return t('펫 미장착'); return bonusText(p.bonus); }
 /* 펫 고유 색상 → rgba 문자열 (색이 없으면 기존 금색 후광) */
 function petRgba(def, a) {
   const h = String((def && def.color) || '#ffc45a').replace('#', '');
@@ -489,12 +515,12 @@ function fmtPct(v) {
   return (Math.round(p * 10) / 10).toString().replace(/\.0$/, '') + '%';
 }
 
-function fishStats() {
+function treatStats() {
   let crit = 0.02, dmg = 1;
-  const fs = fishSlots();
+  const fs = treatSlots();
   for (let i = 0; i < fs; i++) {
-    const f = S.fish[i];
-    if (f && FISH[f.grade]) { crit += FISH[f.grade].crit; dmg += FISH[f.grade].dmg; }
+    const f = S.treats[i];
+    if (f && TREATS[f.grade]) { crit += TREATS[f.grade].crit; dmg += TREATS[f.grade].dmg; }
   }
   crit += petBonusSum('crit');
   dmg += petBonusSum('critDmg');
@@ -658,9 +684,9 @@ const SFX = {
 /* ---------- 에셋 ---------- */
 const IMG = {};
 const ASSETS = {
-  assault: 'assets/cat-assault.png',
-  sniper: 'assets/cat-sniper.png',
-  heavy: 'assets/cat-heavy.png',
+  assault: 'assets/unit-shiba.png',
+  sniper: 'assets/unit-sniper.png',
+  heavy: 'assets/unit-corgi.png',
   boss: 'assets/boss-ironboar.png',
   bg: 'assets/bg-jungle.jpg',
   barricade: 'assets/enemy-barricade.png',

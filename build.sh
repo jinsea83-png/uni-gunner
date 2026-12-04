@@ -14,6 +14,10 @@ PY
 out=index.html.tmp
 {
   cat src/head.html src/body.html
+  cat src/i18n-dict.js
+  printf '\n'
+  cat src/i18n.js
+  printf '\n'
   cat src/game1.js
   printf '\n'
   cat src/game2.js

@@ -1,0 +1,647 @@
+
+[1] 부팅
+  PASS  부팅 완료(data-ready)   ready flag
+  PASS  부팅 콘솔 에러 없음
+  PASS  캔버스 렌더 크기   780x652
+
+[2] 캔버스 전투 루프
+  PASS  자동 사격 · 골드 획득   55 -> 165
+  PASS  장애물 파괴 카운트   1 -> 3
+  PASS  스테이지 진행   stage=1
+  PASS  적 스폰/탄환   bullets=1
+
+[3] 스탯 강화
+  PASS  화력 강화 (+1 Lv)   Lv 1 -> 2
+  PASS  화력 값 증가
+  PASS  연사/수금 강화   {"atk":2,"spd":2,"gld":2}
+
+[4] 다이아 총기 뽑기
+  PASS  뽑기 1회 다이아 차감(-10)   650 -> 640
+  PASS  뽑기 총기 지급(+1)   10 -> 11
+  PASS  뽑기 결과 모달
+
+[5] 드래그 합성
+  PASS  드래그 합성 성공(D→C)   pistol grade 0->1
+  PASS  합성 후 원본 칸 비움
+  PASS  합성 미션 카운트   1
+  PASS  탭 2회 합성 보조   2
+
+[6] 분대 확장 · 자동배치
+  PASS  3슬롯 해금   3
+  PASS  자동배치 3정 장착   3
+  PASS  분대 DPS > 0
+
+[7] 간식 창고 뽑기/합성
+  PASS  간식 뽑기(50◆)   dia 1090->1040
+  PASS  간식 합성(등급 상승)   [{"grade":3},null,null]
+
+[8] 미션 · 출석 · 보석 광산
+  PASS  일일 미션 5종 렌더
+  PASS  주간 미션 렌더
+  PASS  7일 출석 렌더
+  PASS  출석 보상 지급   1040 -> 1060
+  PASS  출석 일차 증가
+  PASS  보석 광산 수령   1060 -> 1070
+
+[9] 모의 보상형 광고
+  PASS  광고 모달 표시
+  PASS  보상 버튼 잠김(카운트다운)
+  PASS  5초 후 보상 버튼 활성
+  PASS  광고 보상 지급(광산 ×4)   +40 다이아
+  PASS  광고 미션 카운트
+
+[10] 1분 보스전 · 파괴 도전
+  PASS  보스전 진입(타이머 HUD)
+  PASS  보스 오브젝트 생성
+  PASS  보스 HP바 표시
+  PASS  보스 누적 피해 증가   4815 -> 12595
+  PASS  도전 종료 후 보상 모달   CHALLENGE RESULT
+보상 지급
+다이아 +8
+장애물 2개 파괴
+확인
+  PASS  도전 보상 다이아 지급   1121 -> 1129
+
+[11] 환생(프레스티지)
+  PASS  환생 버튼 활성(Stage 14)   환생 +70
+  PASS  환생 후 스테이지 초기화   1
+  PASS  환생 포인트 획득   70
+  PASS  총기 유지   9 -> 9
+  PASS  환생 버프 적용
+  PASS  영구 강화 구매   {"atk":1,"spd":0,"gld":0}
+
+[12] 상점 · 광고 제거 패스
+  PASS  상점 상품 렌더(패스·자동·다이아 5종)
+  PASS  구매 확인 모달
+  PASS  광고 제거 패스 적용
+  PASS  배너 숨김
+  PASS  패스 적용 시 광고 없이 즉시 수령   1129 -> 1169
+
+[12-b] 스킨 · 펫 · 자동업그레이드 · 다이아 패키지
+  PASS  스킨 구매(정찰병 시바)   {"owned":["rookie","scout"],"slots":["scout",null,null],"equipped":"scout"}
+  PASS  펫 구매·장착(정찰 나방)   {"owned":["none","moth"],"equipped":"moth","slots":["moth",null,null],"unlocked":1}
+  PASS  스킨 보너스가 화력에 반영
+  PASS  자동 업그레이드 구매
+  PASS  다이아 패키지 지급(+1,200)   5450 -> 6650
+  PASS  10연차 뽑기(B 확정 포함)
+
+[13] 오프라인 보상
+  PASS  오프라인 보상 모달   오프라인 보상
+2시간 0분 방치
+골드 +64M
+분대가 자리를 비운 동안 사냥했습니다
+다이아 +6
+최대 24시간 누적
+수령
+오프라인 보상은 최대 
+
+[14] 세이브 지속성
+  PASS  리로드 후 세이브 복원   {'gold': 64273838, 'stage': 2, 'guns': 14, 'pts': 69} vs {'gold': 64273780, 'stage': 2, 'guns': 14, 'pts': 69}
+
+[15] 스크린샷
+  PASS  메인 스테이지 배경 밝기   평균 휘도 160
+
+[17] 꾹 누르기 연속 강화
+  PASS  꾹 누르면 연속 강화(0.9초)   Lv 1 -> 10
+  PASS  손 뗀 뒤 연속 강화 중지   10
+  PASS  연속 강화 골드 소모
+  PASS  골드 소진 시 강화 중단   {"atk":10,"spd":1,"gld":1}
+
+[17-b] 환생 영구강화 꾹 누르기
+  PASS  영구강화 꾹 누르면 연속 강화   Lv 0 -> 9
+  PASS  영구강화 포인트 차감   35
+
+[17-c] 자동합성 버튼
+  PASS  인벤토리 헤더에 자동합성 버튼
+  PASS  자동합성 연쇄 실행(합성 횟수)   {'n': 3, 'dup': 0, 'merges': 7, 'grades': [3, 2, 1], 'fams': ['smg', 'pistol', 'pistol']}
+  PASS  자동합성 후 합성 가능한 짝 없음   {'n': 3, 'dup': 0, 'merges': 7, 'grades': [3, 2, 1], 'fams': ['smg', 'pistol', 'pistol']}
+  PASS  자동합성 후 인벤토리 3칸   {'n': 3, 'dup': 0, 'merges': 7, 'grades': [3, 2, 1], 'fams': ['smg', 'pistol', 'pistol']}
+  PASS  합성할 짝 없음 안내   합성할 짝이 없습니다
+
+[17-d] 드래그 오차 보정(스냅)
+  PASS  살짝 빗나간 드롭도 합성   {'ok': True, 'src': True}
+
+[17-e] 새 아트 에셋
+  PASS  새 아트 8종 로드   {'assets/unit-shiba.png': 392, 'assets/unit-sniper.png': 468, 'assets/unit-corgi.png': 439, 'assets/enemy-beast.png': 425, 'assets/enemy-drone.png': 557, 'asset
+  PASS  적 아트 3종 매핑   ["barricade","beast","drone"]
+  PASS  적 스폰 시 아트 지정   ["barricade","barricade","barricade"]
+
+[18] 무기 인벤토리 확장 구매
+  PASS  기본 인벤토리 18칸   18칸 / 셀 18
+  PASS  확장 팝업 열림
+  PASS  18 → 24칸 확장   24
+  PASS  확장 비용 100◆ 차감   3000 -> 2900
+  PASS  그리드 셀 24개
+  PASS  확장 팝업 값 갱신
+  PASS  상점에 인벤토리 확장 항목
+  PASS  상점에서 30칸 확장(250◆)   30칸 / 2650
+  PASS  최대 42칸 확장   42
+  PASS  그리드 셀 42개
+  PASS  42칸에서도 ＋칸 버튼 유지(최대 500칸)
+  PASS  확장 후 레이아웃 유지(탭 안 밀림)   {'scrollH': 844, 'vh': 844, 'tabsB': 844}
+  PASS  새로고침 후 42칸 유지   42
+  PASS  리로드 후 그리드 42칸
+  PASS  환생 후에도 확장 칸 유지   42칸
+  PASS  확장된 인벤토리에서 10연차 뽑기   1 -> 11
+
+[19] 연사 수치 K/M 축약
+  PASS  연사 1,000 이상 K 축약   표시 1.6K / 실제 1586
+  PASS  연사 매우 높으면 M 축약   21M
+  PASS  연사 100은 그대로   100
+
+[20] 팝업 위 알림 메시지
+  PASS  토스트 z-index가 모달보다 높음   toast 99999 > overlay 50
+  PASS  모달 위에 토스트가 실제로 그려짐   픽셀 차이 46.1
+
+[21] 뽑기 결과 팝업에서 한 번 더
+  PASS  1회 뽑기 결과 팝업   보급 결과
+1회 · -10
+✕
+D 저격소총
+D등급
+같은 총을 드래그해 합
+  PASS  '한 번 더' 버튼 표시
+  PASS  '닫기' 버튼 표시
+  PASS  팝업 유지한 채 한 번 더 뽑기   0 -> 2
+  PASS  한 번 더 비용 차감(-10)   1000 -> 980
+  PASS  10회 결과에 '10회 더 뽑기'   보급 결과
+10회 · -90
+✕
+B 샷건
+B등급
+D 권총
+D등급
+C 샷건
+C등급
+D 기관단총
+D등급
+D 레이
+  PASS  다이아 부족 시 뽑기 차단
+  PASS  다이아 부족 안내 토스트   다이아가 부족합니다
+SECTOR CLEAR · STAGE 2-3
+
+[22] 무기 · 간식 등급 26단계
+  PASS  무기 등급 26단계(D~★3, 0~25)   26단계 / GMAX 25
+  PASS  간식 등급 26단계(0~25)   26단계 / TREAT_MAX 25
+  PASS  등급 색상 26종 전부 고유   26
+  PASS  등급 키·배지 표기 26종 고유   D,C,B,A,S,X,SS,SSS,SR,SSR,UR,UR+,LR,LR+,EX,EX+,GX,MX,Z,ZZ,ZZZ,Ω,Ω+,★1,★2,★3
+  PASS  등급 배지 3글자 이내   키 3자 / 표기 3자
+  PASS  등급 배수 단조 증가(2.8~3.2배)   x2.80 ~ x3.25
+  PASS  fx 26단계 연속 증가   0~25
+  PASS  도감 총 156종(6종 × 26단계)   156
+  PASS  무기 X(5) → SS(6) 합성   {'g': 6, 'fam': 'rifle', 'lb': 'SS'}
+  PASS  무기 24 → 최고 25(★3) 합성   {'g': 25, 'lb': '★3'}
+  PASS  최고 등급(25) 합성 차단   {'ng': None, 'keep': 25, 'toast': '★3 등급이 최고 등급입니다'}
+  PASS  최고 등급 안내 문구(★3)   ★3 등급이 최고 등급입니다
+  PASS  간식 X(5) → SS(6) 합성   {'g': 6, 'n': 1}
+  PASS  간식 24 → 최고 25 합성   25
+  PASS  간식 최고 등급(25) 합성 차단   {'g': 25, 'n': 2, 'toast': '최고 등급 간식 창고입니다'}
+  PASS  26등급 배지 360px에서 잘림/이탈 없음   {'bad': [], 'badges': 26, 'wide': []}
+
+[23] 스킨 18종 · 펫 16종
+  PASS  스킨 18종 구성   {'skins': 18, 'pets': 36}
+  PASS  펫 35종 이상 구성(없음 포함 36)   {'skins': 18, 'pets': 36}
+  PASS  스킨 그리드 18종 렌더   18
+  PASS  스킨 카드마다 색조(hue) 적용
+  PASS  신규 스킨 구매·장착(마그마 코기)
+  PASS  신규 스킨 화력 보너스 반영(+60%)   1.6
+  PASS  펫 36종 전부 렌더   36
+  PASS  펫 고유 아이콘 표시
+  PASS  신규 펫 구매·장착(불사조)
+  PASS  펫 치명타 피해 보너스 반영(+90%)   14842176.32 -> 14842177.22
+  PASS  새 스킨·펫 장착 후 캔버스 전투 정상
+
+[24] 일일 미션 전체받기 · 모달 스크롤 유지
+  PASS  일일 미션 상단에 전체받기 버튼   {'t': '전체받기 105', 'dis': False}
+  PASS  전체받기 활성 + 합산 표시(◆105)   {'t': '전체받기 105', 'dis': False}
+  PASS  전체받기 일괄 수령(+105◆)   +105 다이아
+  PASS  일일 미션 달성분 전부 수령 처리
+  PASS  일괄 수령 후 버튼 비활성
+  PASS  일괄 수령 토스트 안내   SECTOR CLEAR · STAGE 4-1
+일일 미션 3건 일괄 수령 · 다이아 +105
+  PASS  주간 미션에도 전체받기 버튼
+  PASS  미션 수령 후 모달 스크롤 유지   620 -> 620
+  PASS  전체받기 후에도 스크롤 유지   620 -> 620
+  PASS  모달을 새로 열면 스크롤 0
+  PASS  스킨 장착 후에도 스크롤 유지   240 -> 240
+
+[25] 간식 창고 칸 확장 구매
+  PASS  간식 창고 기본 8칸 · 8/24칸 표시
+  PASS  간식 창고 셀 8개   8
+  PASS  8 → 12칸 확장   12
+  PASS  확장 비용 150◆ 차감   5000 -> 4850
+  PASS  간식 창고 셀 12개
+  PASS  표시 12/24칸 갱신
+  PASS  최대 24칸 확장   24
+  PASS  확장 총 비용 2,400◆   5000 -> 2600
+  PASS  간식 창고 셀 24개
+  PASS  최대 도달 시 확장 버튼 없음
+  PASS  최대 24/24칸 표시
+  PASS  확장 칸 사용 · 빈칸 자동 채움   [{"grade":0},{"grade":3}]
+  PASS  새로고침 후 24칸 유지   24
+  PASS  새로고침 후 확장 칸 간식 유지   2
+  PASS  환생 후에도 24칸 유지   24
+  PASS  기존 8칸 세이브 호환(패딩)
+
+[26] 펫 슬롯 2칸 추가 해금 · 3마리 동시 장착
+  PASS  펫 슬롯 카드 3개 · 1개만 해금
+  PASS  해금 비용 표시(500 / 1,500)
+  PASS  1번 슬롯에 나방 장착   {"owned":["none","moth","crab","owl","hound","drake"],"equipped":"moth","slots":["moth",null,null],"unlocked":1}
+  PASS  2번 슬롯 해금(500◆)   unlocked=2 dia 9000->8500
+  PASS  해금 후 잠금 카드 1개
+  PASS  2번 슬롯에 게 장착   ["moth","crab",null]
+  PASS  3번 슬롯 해금(1,500◆)   dia 8500->7000
+  PASS  펫 3마리 동시 장착   ["moth","crab","drake"]
+  PASS  3펫 화력 보너스 합산(+10%)   {'atk': 1.1, 'gold': 1.15, 'crit': 0.03}
+  PASS  3펫 골드 보너스 합산(+15%)   {'atk': 1.1, 'gold': 1.15, 'crit': 0.03}
+  PASS  3펫 치명타 보너스 합산(+3%p)   {'atk': 1.1, 'gold': 1.15, 'crit': 0.03}
+  PASS  보스 피해 보너스도 합산(+20%)   0.2
+  PASS  펫 목록에 슬롯 번호 표시
+  PASS  슬롯 해제   ["moth",null,"drake"]
+  PASS  이미 장착한 펫은 중복 장착 버튼 비활성   ["moth",null,"drake"]
+  PASS  빈 슬롯에 다른 펫 장착   ["moth","crab","drake"]
+  PASS  캔버스에 장착 펫 3마리 렌더   {'diff': 882850, 'gap': 38.8, 'size': 27.9045, 'n': 3}
+  PASS  펫 3마리 겹치지 않고 배치   {'diff': 882850, 'gap': 38.8, 'size': 27.9045, 'n': 3}
+  PASS  펫 3마리 렌더 후 전투 정상
+
+[26b] 신규 펫 20종(총 36항목) — 구성 · 구매 · 3슬롯 · 캔버스
+  PASS  펫 총 36항목(실제 35종 + 없음)   {'n': 36, 'new': 20}
+  PASS  펫 키·아이콘 36종 모두 고유   {'keys': 36, 'icons': 36}
+  PASS  신규 20종 아이콘·고유 색상·해금 스테이지 모두 지정   {'noIcon': [], 'noColor': [], 'noUnlock': []}
+  PASS  신규 펫 보너스 키가 허용 범위(atk/spd/gold/crit/critDmg/boss)
+  PASS  신규 펫 가격이 기존 최고가(11,000◆)보다 높고 단조 상승   [13000, 14100, 15300, 16600, 18000, 19500, 21100, 22900, 24800, 26800, 29100, 31500, 34200, 37000, 40100, 43500, 47100, 51000, 55300, 60000]
+  PASS  신규 펫 해금 스테이지 단조 상승   [30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 104, 112, 120, 128, 136, 144, 152, 160]
+  PASS  잠금 펫도 목록에 표시(36행)   36
+  PASS  스테이지 미달 펫은 구매 버튼 없이 STAGE 표시   🔮 천년 구미호 화력 +50% · 골드 +60% · 치명타 +6% STAGE 160 잠금
+  PASS  잠금 펫 구매 차단(다이아·보유 변화 없음)   STAGE 160 달성 시 해금
+  PASS  신규 펫 구매(황금 거북 · 13,000◆ 차감)   500000 -> 487000
+  PASS  구매한 펫이 슬롯에 장착   ["gturtle",null,null]
+  PASS  신규 펫 3마리 슬롯 장착   ["gturtle","jujak","kraken"]
+  PASS  신규 3펫 보너스 합산(화력 .22 · 골드 .30 · 보스 .65 · 치명피해 1.30)   {'atk': 0.22, 'spd': 0, 'gold': 0.3, 'crit': 0, 'critDmg': 1.3, 'boss': 0.65}
+  PASS  신규 펫 보너스가 실제 화력·골드 수치에 반영   {'atk': 1.22, 'gold': 1.3}
+  PASS  펫 목록에 신규 펫 장착 슬롯 표시
+  PASS  캔버스에 신규 펫 3마리 렌더   {'diff': 926392, 'gap': 38.8, 'size': 27.9045, 'n': 3}
+  PASS  신규 펫도 겹치지 않고 배치   {'diff': 926392, 'gap': 38.8, 'size': 27.9045, 'n': 3}
+  PASS  펫마다 고유 색상 후광 적용(색 변경 시 렌더 변화)   {'colorDiff': 379413, 'color': '#ff5b4a'}
+  PASS  펫 후광 rgba 변환 정상(3자리·6자리 hex)
+  PASS  신규 펫 장착 상태로 전투 정상
+
+[26c] 자동합성 버튼 배치 — 간식 창고 뽑기 옆 · 뽑기 결과 팝업
+  PASS  간식 창고 자동합성 버튼은 1개만(중복 없음)   {'n': 1, 'sameRow': True, 'gap': 7, 'belowGrid': False}
+  PASS  자동합성 버튼이 50◆ 뽑기 버튼과 같은 줄에 인접   {'n': 1, 'sameRow': True, 'gap': 7, 'belowGrid': False}
+  PASS  자동합성 버튼이 간식 창고 그리드 아래로 밀리지 않음   {'n': 1, 'sameRow': True, 'gap': 7, 'belowGrid': False}
+  PASS  간식 창고 자동합성 동작(합성·토스트)   {'before': 6, 'after': 3, 'toast': '간식 창고 자동합성 3회 완료'}
+  PASS  간식 창고 최대 뽑기 버튼 표시(빈 칸 21 · 다이아 520 → 10회 500◆)   {'label': '⚡ 최대 뽑기 10회 · 500', 'disabled': False, 'belowPull': 10, 'empty': 21, 'dia': 520}
+  PASS  최대 뽑기 버튼이 뽑기 버튼 바로 아래   {'label': '⚡ 최대 뽑기 10회 · 500', 'disabled': False, 'belowPull': 10, 'empty': 21, 'dia': 520}
+  PASS  최대 뽑기 — 10마리 지급 · 500◆ 차감   {'dia': 20, 'fish': 13, 'toast': '간식 창고 자동합성 3회 완료\n간식 10개 획득 · -500 다이아 · 최고 닭가슴살 육포', 'label': '⚡ 최대 뽑기 · 다이아 부족', 'disabled': True}
+  PASS  최대 뽑기 — 결과 토스트 안내   간식 창고 자동합성 3회 완료
+간식 10개 획득 · -500 다이아 · 최고 닭가슴살 육포
+  PASS  최대 뽑기 — 다이아 소진 후 버튼 비활성   ⚡ 최대 뽑기 · 다이아 부족
+  PASS  최대 뽑기는 빈 칸이 상한(빈 24칸 · 다이아 5,000 → 24회)   {'label': '⚡ 최대 뽑기 24회 · 1,200', 'n': 21}
+  PASS  빈 칸 상한까지 일괄 지급(24마리 · 1,200◆)   fish=24 dia=3800
+  PASS  가득 찬 간식 창고에서는 최대 뽑기 비활성   ⚡ 최대 뽑기 · 간식 창고 가득 참
+  PASS  50◆ 유료 뽑기 — 모두 grade≥1(C 이상, D 없음)   [1,1,1,1,1,2]
+  PASS  최대 뽑기 — 지급된 간식 모두 grade≥1   [1,1,1,1,1,1,1,1,1,1,1,1,1,1,4,1,1,1,1,1,1,1,1,1]
+  PASS  무료 뽑기는 기존대로 D등급 가능
+  PASS  10회 뽑기 결과 팝업에 자동합성 버튼   {'inRow': True, 'rowHasClose': True, 'gap': -160, 'text': '보급 결과\n10회 · -90\n✕\nB 샷건\nB등급\nD 레이저\nD등급\nC 기관단총\nC등급\nD 샷건\nD등급\nD 샷건\nD등급\nD 기관단총\nD등급\nD 기관단총\nD
+  PASS  팝업에서 자동합성 실행(무기 수 감소)   {'before': 22, 'after': 9}
+  PASS  자동합성 후에도 뽑기 팝업 유지
+  PASS  자동합성 결과 토스트 표시   간식 24개 획득 · -1,200 다이아 · 최고 삑삑이 공
+최적 화력 자동 배치 완료 · DPS 385K
+
+  PASS  합성 결과가 인벤토리에 반영(최고 등급 상승)   [3,2,2,2,1,1,1,0,0]
+  PASS  100회 뽑기 결과 팝업에 자동합성 버튼   {'has': True, 'inRow': True, 'text': '보급 결과\n100회 · A↑ · -1,500\n✕\nSS ×3\nX ×5\nS ×24\nA ×68\nSS 폭발 런처\nSS등급\nSS 레이저\nSS등급\nSS 권총\nSS등급\nX 폭발 런처\nX등급\nX 폭발 런처\
+  PASS  100회 팝업 자동합성 실행   {'before': 112, 'after': 23}
+  PASS  100회 팝업 자동합성 후 팝업 유지
+  PASS  100회 팝업 자동합성 토스트   자동합성 89회 · SSS 권총 획득
+
+[27] 간식 창고 자동합성
+  PASS  간식 창고 자동합성 버튼 표시
+  PASS  4+2 연쇄 합성(4회) → [3,2,4]   [4,3,2]
+  PASS  합성한 간식만 남음(3마리)   3
+  PASS  앞쪽부터 빈칸 없이 정리
+  PASS  간식 배열 길이 = 해금 칸수
+  PASS  자동합성 토스트(4회 완료)   간식 창고 자동합성 4회 완료
+  PASS  합성 후 치명타 합계가 실제 간식와 일치   2.48 -> 2.55 (기대 2.55)
+  PASS  자동합성 후 스크롤 위치 유지   150 -> 150
+  PASS  합성 후 간식 창고 칸수 그대로
+  PASS  짝 없을 때 안내 토스트   간식 창고 자동합성 4회 완료
+합성할 짝이 없습니다
+
+[28] 인벤토리 정렬 — 같은 등급 내 화력순
+  PASS  같은 등급 섞여도 정렬 중단 없음(에러 0)
+  PASS  최고 등급 → 최고 화력 순   ["3:smg","2:rifle","2:pistol","2:pistol","1:launcher"]
+  PASS  정렬 후에도 무기 5개 유지
+  PASS  정렬 후 그리드 반영   A
+
+[29] 100연차 · 전부 A등급 이상
+  PASS  보급 상자에 100회(A↑) 버튼   ['1회 10', '10회 90', '100회 1,500']
+  PASS  100정 뽑기 실행   {'count': 100}
+  PASS  100정 전부 A등급 이상(grade>=3)   {'min': 3, 'max': 7}
+  PASS  100연차 비용 1,500◆ 차감   20000 -> 18500
+  PASS  결과 팝업에 100회·A↑ 표기   보급 결과 | 100회 · A↑ · -1,500 | ✕ | SSS ×2 | SS ×3 | X ×9 | S ×18 | A ×68 | SSS 샷건 | SSS등급 | SSS 폭발 런처 | 
+  PASS  결과 팝업에 닫기/100회 더 뽑기
+  PASS  등급별 요약 표시   5
+  PASS  결과 팝업 가로 넘침 없음   358/358
+  PASS  인벤토리 100칸 이내로 반영   100
+  PASS  빈 칸 12칸에서도 100연차 진행   {'count': 100, 'packed': 18, 'placed': 12, 'free': 12, 'compressed': True}
+  PASS  자리 모자란 만큼 다이아 환급(손실 없음)   {'placed': 12, 'overflow': 6, 'refund': 90}
+  PASS  100정 전부 A등급 이상(2차)   3
+  PASS  압축 후 인벤토리 24칸에 수용   24
+  PASS  기존 12정 보존   12
+  PASS  환급 후 다이아 잔액 일치   {'dia': 18590, 'refund': 90}
+  PASS  빈 칸 부족 시 뽑지 않고 안내   인벤토리 빈 칸이 8칸뿐입니다 · 비우기나 칸 확장(100 다이아부터) 후 다시 시도하세요
+
+[30] 인벤토리 비우기 버튼 제거
+  PASS  메인 인벤토리 헤더에 비우기 버튼 없음
+  PASS  헤더에 정렬·＋칸·자동합성·뽑기 유지
+  PASS  무기고 팝업에도 비우기 버튼 없음
+  PASS  인벤토리 헤더 한 줄 유지   {'h': 32, 'right': 380, 'vw': 390}
+
+[31] 스탯 전수 감사
+  PASS  무기 등급 배율 · 실탄 데미지 반영   {'grade': 892000000000, 'want': 892000000000, 'bulletRatio': 892000000000}
+  PASS  간식 창고 치명타 확률 반영   {'got': 0.32, 'want': 0.32}
+  PASS  간식 창고 치명타 피해 반영   {'got': 1.96, 'want': 1.96}
+  PASS  실탄 치명타 배율(2×치명타피해)   {'got': 5.92, 'want': 5.92}
+  PASS  간식 창고 26단계(★3) 치명타 — 발동 100% + 초과분 피해 전환   {'crit': 1, 'raw': 335544.3, 'dmg': 7421087.68, 'want': 7421087.64}
+  PASS  펫 골드 보너스(+15%)   {'atk': 1, 'spd': 1, 'gold': 1.15, 'crit': 0, 'cd': 0}
+  PASS  펫 연사 보너스(+8%)   {'atk': 1, 'spd': 1.08, 'gold': 1, 'crit': 0, 'cd': 0}
+  PASS  펫 치명타 피해 보너스(+40%)   {'atk': 1, 'spd': 1, 'gold': 1, 'crit': 0, 'cd': 0.4}
+  PASS  펫 치명타 확률 보너스(+3%)   {'atk': 1, 'spd': 1, 'gold': 1, 'crit': 0.03, 'cd': 0}
+  PASS  펫 화력 보너스(+10%)   {'atk': 1.1, 'spd': 1, 'gold': 1, 'crit': 0, 'cd': 0}
+  PASS  펫 3마리 합산(화력·연사·골드)   {'gold': 1.15, 'spd': 1.08, 'atk': 1.1}
+  PASS  펫 보스 피해가 실탄에 반영(+20%)   1.2
+  PASS  스킨 화력(+8%)   {'atk': 1.08, 'spd': 1, 'gold': 1, 'crit': 0}
+  PASS  스킨 연사(+6%)   {'atk': 1.3, 'spd': 1.06, 'gold': 1, 'crit': 0}
+  PASS  스킨 치명타(+4%p)   {'atk': 1.45, 'spd': 1, 'gold': 1, 'crit': 0.04}
+  PASS  스킨 골드(+25%)   {'atk': 1.38, 'spd': 1, 'gold': 1.25, 'crit': 0}
+  PASS  광고 화력 버프 ×2 (실탄 포함)   {'atk': 2, 'bullet': 2}
+  PASS  광고 연사 버프 ×2 (발사 쿨타임 절반)   {'spd': 2, 'cool': 0.22}
+  PASS  광고 골드 버프 ×2 (적 처치 골드 실측)   {'val': 2, 'kill': 2}
+  PASS  환생 90초 버프 화력·연사 ×2   {'atk': 2, 'spd': 2}
+  PASS  환생 영구강화(화력 +50%·연사 +16%·골드 +60%)   {'atk': 1.5, 'spd': 1.16, 'gold': 1.6}
+
+[32] 인벤토리 500칸 확장 · 페이지 탭
+  PASS  기본 18칸 · 페이지 바 숨김   invpages hide
+  PASS  최대 500칸까지 확장   500
+  PASS  500칸 그리드 수용(INV_MAX)
+  PASS  페이지 바 표시
+  PASS  5페이지 탭(1P~5P)   ['1P0/100', '2P0/100', '3P0/100', '4P0/100', '5P0/100']
+  PASS  탭 배지에 사용/칸수   1P0/100
+  PASS  1페이지 100칸 렌더
+  PASS  5페이지 전환(401~500칸)   400
+  PASS  3페이지 전환(201~300칸)
+  PASS  정렬이 500칸 전체 대상 · 1페이지 앞으로   ["p5","p3","p1"]
+  PASS  정렬 후 1페이지로 이동
+  PASS  자동합성이 500칸 전체 대상(같은 총 2개 합성)   [1,0]
+  PASS  자동합성 후 1페이지로 이동
+  PASS  500칸에서 100연차 압축 없이 수용   {'count': 100, 'packed': 100, 'placed': 100, 'free': 500, 'compressed': False}
+  PASS  100연차도 전부 A등급 이상   3
+  PASS  500칸에서도 페이지당 100칸만 렌더
+
+[33] 기동 스플래시 · 로딩바 · 재진입 스킵
+  PASS  최초 기동 시 타이틀 스플래시 표시   {'vis': True, 'title': '택티컬 댕댕 특공대', 'sub': 'PUPPY SQUAD : IDLE GUNNER', 'bar': True, 'pct': '100%', 'status': '전장 준비 완료!', 'cats': 3}
+  PASS  스플래시 부제 표기   PUPPY SQUAD : IDLE GUNNER
+  PASS  하단 로딩바·퍼센트·상태 문구   {'vis': True, 'title': '택티컬 댕댕 특공대', 'sub': 'PUPPY SQUAD : IDLE GUNNER', 'bar': True, 'pct': '100%', 'status': '전장 준비 완료!', 'cats': 3}
+  PASS  용병 3종 포트레이트   3
+  PASS  스플래시 종료 후 게임 진입(data-ready)   100%
+  PASS  스플래시 종료 후 세이브 유지(500칸)   500
+  PASS  첫 기동 후 세션 표식 저장   1
+  PASS  재진입 시 스플래시 스킵(즉시 본 화면)   {'dt': 0.25, 'vis': False, 'skipped': True}
+
+[34] 스테이지 진행률 HUD
+  PASS  스테이지 시작 진행률 0%   0%
+  PASS  적 처치 후 진행률이 0% 초과   {'kills': 1, 'pct': '12%', 'bar': 12.5}
+  PASS  진행률 = 처치/필요 비율   {'bar': 12.5, 'kills': 1, 'need': 8}
+
+[35] 스탯 카드 Lv 표기
+  PASS  360px에서 Lv·수치 겹침/잘림 없음
+  PASS  Lv가 제목 줄에 표시(화력 Lv.N)   ['화력Lv.5', '연사Lv.4', '수금Lv.4']
+  PASS  수치 줄에는 수치만 표시   ['268', '133', '181']
+
+[36] 극고레벨 수치 · UI ∞/NaN 노출 · 분대 슬롯 겹침
+  PASS  극고레벨 파생 수치 전부 유한수(atk/spd/gold/cost/dps/hp/gold/dia)   {'vals': ['1.00e+290', '8.36e+208', '1.00e+290', '1.00e+290', '1.00e+290', '1.00e+290', '3.00e+290', '1.00e+3'], 'allFinite': True, 'gold': 3e+290}
+  PASS  골드·스탯카드·비용·슬롯 DPS·데미지 표기에 ∞/NaN/null/undefined 없음   {'vals': ['2.0e248', '1,000', '1.0e248', '1.0e248', '8.4e166', '1.0e248', '1.0e248', '1.0e248', 'DPS1.0e248', 'DPS1.0e248', 'DPS1.0e248', '+1.0e248', '+1.0e248'
+  PASS  극고레벨 메인 화면 전체 텍스트에 ∞/NaN/null/undefined 없음
+  PASS  오프라인 보상 팝업에 ∞/NaN 없음   오프라인 보상 2시간 0분 방치 골드 +1.0e248 분대가 자리를 비운 동안 사냥했습니다 다이아 +6 최대 24시간 누적 수령 오프라인 보상은
+  PASS  극고레벨 save() 후 gold가 숫자로 저장(null 아님)   {'gold': 5.0000000000000005e+290, 'dia': 1006, 'gEarned': 5.0000000000000005e+290, 'ok': True}
+  PASS  stats {atk:5000,spd:5000,gld:4000}에서 자동업그레이드·처치·저장 모두 유한수   {'afterUp': 1e+200, 'afterKill': 1e+290, 'rawGold': 1e+290, 'finite': True}
+  PASS  360px 분대 슬롯 — 썸네일·등급·무기명·DPS 겹침 없음   [{'overlap': 0, 'clipped': [], 'texts': ['', '★3', '저격', 'DPS21Qa'], 'inside': True}, {'overlap': 0, 'clipped': [], 'texts': ['', '★3', '샷건', 'DPS29Qa'], 'insid
+  PASS  360px 분대 슬롯 — 4요소 모두 슬롯 안에 있고 텍스트 잘리지 않음   [{'overlap': 0, 'clipped': [], 'texts': ['', '★3', '저격', 'DPS21Qa'], 'inside': True}, {'overlap': 0, 'clipped': [], 'texts': ['', '★3', '샷건', 'DPS29Qa'], 'insid
+  PASS  골드 null 세이브 자동 복구(0이 아닌 안전 골드)   {'gold': 153800973735.3068, 'stage': 40, 'finite': True, 'txt': '153B'}
+
+[37] 스탯 버튼 더블탭 → 최대 레벨 구매
+  PASS  스탯 한 번 탭은 기존대로 1레벨 구매   11
+  PASS  한 번 탭으로는 팝업이 열리지 않음
+  PASS  더블탭 시 최대 레벨 구매 팝업 표시   화력 최대 강화 보유 골드 전액 사용 ✕ 화력 Lv.12 → Lv.54 (+42) 소모 골드 943K 현재 보유한 골드를 사용해 화력을(를) 가능한 최대 레벨(L
+  PASS  팝업에 현재→최대 레벨과 소모 골드 표시   화력 최대 강화 보유 골드 전액 사용 ✕ 화력 Lv.12 → Lv.54 (+42) 소모 골드 943K 현재 보유한 골드를 사용해 화력을(를) 가능한 최대 레벨(L
+  PASS  최대 구매 — 레벨이 계산된 최대치로 일괄 상승   {'atk': 54, 'to': 54}
+  PASS  최대 구매 — 소모 골드만큼 차감   {'before': 999497, 'after': 55912, 'cost': 943494}
+  PASS  최대 구매 — HUD·토스트 갱신 및 팝업 종료   화력 Lv.12 → Lv.54 (+42) · -943K 다이아
+  PASS  골드 부족 시 팝업 없이 안내 토스트   {'on': False, 'toast': '골드가 부족합니다\n골드가 부족합니다', 'atk': 10}
+
+[38] 간식 창고 합성 역전 · 스킨/펫 전수 · 100회 팝업 레이아웃
+  PASS  간식 창고 26등급 전부 — 2마리 합성 후 치명타 확률 감소 없음   {'grades': 25}
+  PASS  간식 창고 26등급 전부 — 2마리 합성 후 치명타 피해 증가   {'grades': 25}
+  PASS  스킨 18종·펫 36종 보너스 키·반영 전수 이상 없음
+  PASS  360×640 100회 팝업 하단 버튼이 팝업 안쪽에 있음   {'sheet': {'top': 45, 'bottom': 595, 'h': 550}, 'vh': 640, 'btns': [{'a': 'pull100', 'has': True, 'inside': True, 'visible': True}, {'a': 'autoMergeGuns', 'has'
+  PASS  100회 팝업이 화면 높이를 넘지 않음   {'top': 45, 'bottom': 595, 'h': 550}
+  PASS  '100회 더' 클릭 시 팝업 유지한 채 재뽑기   {'on': True, 'txt': '보급 결과\n100회 · A↑ · -1,500\n✕\nSS ', 'guns': 200, 'dia': 97000}
+
+[39] 치명타 하드캡(75%) 해제 · 100% 초과분 전환
+  PASS  간식 창고 없을 때 기본 치명타 2%   {'raw': 0.02, 'crit': 0.02, 'over': 0, 'dmg': 1}
+  PASS  간식 창고 치명타에 0.75 고정값 없음   {'flat75': 0, 'mono': True, 'above': 19, 'max': 335544.32, 'n': 26}
+  PASS  간식 창고 26등급 치명타 단조 증가(상위 등급도 계속 성장)   {'flat75': 0, 'mono': True, 'above': 19, 'max': 335544.32, 'n': 26}
+  PASS  75% 상한 해제 — 간식 창고 1마리로 100% 초과 달성   {'raw': 1.3, 'crit': 1, 'over': 0.3, 'overDmg': 0.6, 'dmg': 10.42, 'exp': 10.42, 'k': 2}
+  PASS  초과분 = (원래 확률 - 100%)   {'raw': 1.3, 'crit': 1, 'over': 0.3, 'overDmg': 0.6, 'dmg': 10.42, 'exp': 10.42, 'k': 2}
+  PASS  초과분이 치명타 피해로 전환(×2.0)   {'raw': 1.3, 'crit': 1, 'over': 0.3, 'overDmg': 0.6, 'dmg': 10.42, 'exp': 10.42, 'k': 2}
+  PASS  치명타 100% → 모든 탄환이 치명타로 발동   {'crit': True, 'ratio': 20.84, 'want': 20.84, 'raw': 1.3}
+  PASS  치명타 탄환 = 기본 × 2 × (치명타 피해 + 초과분)   {'crit': True, 'ratio': 20.84, 'want': 20.84, 'raw': 1.3}
+  PASS  간식 창고 화면에 100% 초과 전환 안내 표시   수집 간식 창고 · 스킨 · 펫 ✕ 간식 창고 스킨 펫 🦴 간식 창고 24/24칸 최대까지 확장 완료 최대 무료 뽑기 50 뽑기 🔧 자동합성 ⚡ 최대 뽑기 23회 · 1,150 📺 광고로 무료 간식
+  PASS  간식 창고 화면 치명타 확률이 130%로 표기(상한 없음)   치명타 확률 130% · 발동 100% 치명타 피해 배율 ×10 100% 초과분 → 치명타 피해 +0.6 같
+  PASS  오프라인 보상 상한 8시간 → 24시간으로 완화   {'dia': 60, 'has20h': True, 'max': 24}
+
+[40] 주간 미션 밸런스(5종) · 진행도 호환
+  PASS  주간 미션 5종 구성(중복 키 없음)   ['stage:140/700', 'kill:900/350', 'merge:42/250', 'pull:20/180', 'boss:8/520']
+  PASS  주간 스테이지 목표 120~150   140
+  PASS  주간 처치·합성·뽑기 목표가 일일의 5~7배   {'kill': 6, 'merge': 7, 'pull': 6.67}
+  PASS  주간 보상 합계가 일일의 8배 이상   {'weekly': 2000, 'daily': 155}
+  PASS  주간 개별 보상이 일일 개별 보상보다 큼   ['stage:140/700', 'kill:900/350', 'merge:42/250', 'pull:20/180', 'boss:8/520']
+  PASS  주간 미션 5줄 렌더(목표·보상 표기)   주간 미션 전체받기 430 🏅 전선 확장 스테이지 140회 클리어 · 34/140  700 진행중 🪓 대량 파괴 나무·적 900개 파괴 · 34/900  350 진행중 ⚙️ 무기 개조 총기 42회 합성 · 42/42  250 받기 🎰
+  PASS  주간 진행 바 표시   5
+  PASS  기존 주간 진행도(stage 30·merge 45·boss 5) 승계   {'stage': 30, 'merge': 45, 'boss': 5, 'bossClaimed': True, 'kill': 0, 'pull': 0}
+  PASS  기존 주간 수령 기록 유지   {'stage': 30, 'merge': 45, 'boss': 5, 'bossClaimed': True, 'kill': 0, 'pull': 0}
+  PASS  신규 주간 목표(처치·뽑기)는 0부터 시작   {'stage': 30, 'merge': 45, 'boss': 5, 'bossClaimed': True, 'kill': 0, 'pull': 0}
+  PASS  주간 스테이지 140 달성 시 다이아 700 지급   700
+  PASS  주간 전체받기 — 남은 4종 일괄 수령(+1300)   2000
+
+[41] 화면 흔들림 완화(사격·일반 처치 제거 / 보스만) · ON·OFF
+  PASS  고등급·고연사 사격 80발에도 화면 흔들림 0   {'shots': 0, 'kill': 0, 'bossKill': 0.26, 'bossSpawn': 0.3}
+  PASS  일반 적 처치에 화면 흔들림 0   {'shots': 0, 'kill': 0, 'bossKill': 0.26, 'bossSpawn': 0.3}
+  PASS  보스 처치에만 짧은 흔들림   {'shots': 0, 'kill': 0, 'bossKill': 0.26, 'bossSpawn': 0.3}
+  PASS  보스 등장 시 짧은 흔들림   {'shots': 0, 'kill': 0, 'bossKill': 0.26, 'bossSpawn': 0.3}
+  PASS  화면 흔들림 OFF면 보스 처치에도 흔들리지 않음   {'off': 0, 'sp': 0}
+  PASS  shake() 가 설정 OFF를 즉시 반영
+
+[42] 설정 · 도움말 모달 · 상단 ⚙️ 버튼
+  PASS  상단 HUD에 ⚙️ 설정 버튼 존재(사운드 옆)   {'inHud': True, 'hudRight': 390, 'vw': 390, 'btnW': 30, 'sndW': 30, 'curRight': 383, 'wide': [], 'labelClip': False, 'gearSvg': True}
+  PASS  360px에서 상단 바 넘침·라벨 잘림 없음   {'inHud': True, 'hudRight': 390, 'vw': 390, 'btnW': 30, 'sndW': 30, 'curRight': 383, 'wide': [], 'labelClip': False, 'gearSvg': True}
+  PASS  아이콘 버튼 크기 균형(사운드=설정)   {'inHud': True, 'hudRight': 390, 'vw': 390, 'btnW': 30, 'sndW': 30, 'curRight': 383, 'wide': [], 'labelClip': False, 'gearSvg': True}
+  PASS  설정 모달 열림   설정 · 도움말 게임 안내 ✕ 설정 도움말 🔊 효과음 사격·합성·보상 효과음 켜짐 ON 💥 화면 흔들림 보스 등장·처치에만 약하게 흔들립니다 ON ⚙️ 자동 업그레이드 골드가 남으면 화력·연사·수금 자동 강화 ON 
+  PASS  자동 업그레이드 항목(미보유 시 상점 안내)
+  PASS  화면 흔들림 토글 OFF   {'shake': False, 'autoUp': True}
+  PASS  화면 흔들림 토글 ON 복귀
+  PASS  효과음 토글이 S.muted와 연동   True
+  PASS  효과음 OFF 버튼 표기
+  PASS  효과음 다시 ON
+  PASS  미보유 시 자동 업그레이드 토글 비활성(상점 버튼)
+  PASS  보유 시 자동 업그레이드 OFF 토글   {'shake': True, 'autoUp': False}
+  PASS  자동 업그레이드 OFF면 골드가 있어도 강화 안 함   1
+  PASS  도움말 5개 주제(스킨·펫·간식 창고·합성·환생) 안내   설정 · 도움말 게임 안내 ✕ 설정 도움말 🛡️ 스킨 — 용병별 장착 용병 1·2·3 각자 스킨을 따로 입힐 수 있습니다. 지금 1/3 장착. 장착한 스킨 3개의 화력·연사·치명타·골드 보너스가 모두 합산되고, 용병마다 색조가 달라 외형으로 구분됩니다. (수집 → 스킨
+  PASS  도움말에 100% 초과 치명타 전환 설명
+  PASS  도움말에 3슬롯·합산 설명
+  PASS  도움말/설정 팝업 가로 넘침 없음
+  PASS  도움말에서 설정 탭 복귀
+  PASS  새로고침 후 화면 흔들림 설정 유지(OFF)   {'shake': False, 'autoUp': True}
+
+[43] 스킨 3슬롯 개별 장착 · 보너스 합산 · 3마리 캔버스 외형
+  PASS  스킨 슬롯 3칸 상수
+  PASS  장착 목록이 3칸으로 정규화   ["scout",null,null]
+  PASS  스킨 탭 상단에 용병 1·2·3 슬롯 카드   용병 1 · 돌격병 | 정찰병 시바 | 해제 | 용병 2 · 저격수 | 기본 외형 | 용병 3 · 중화기 | 기본 외형
+  PASS  용병별 서로 다른 스킨 3개 장착   ["scout","police","gold"]
+  PASS  슬롯 카드에 장착 스킨 이름 표시   용병 1 · 돌격병 | 정찰병 시바 | 해제 | 용병 2 · 저격수 | K-9 경찰견 | 해제 | 용병 3 · 중화기 | 황금 사령관 | 해제
+  PASS  스킨 3개 보너스 합산(화력 .08+.12+.38 · 골드 .25)   {'atk': 0.58, 'spd': 0, 'crit': 0, 'gold': 0.25}
+  PASS  3슬롯 보너스가 실제 화력·골드에 반영   {'atk': 1.58, 'gold': 1.25, 'crit': 0}
+  PASS  슬롯 3을 사막 용병으로 교체   ["scout","police","desert"]
+  PASS  스킨 치명타 보너스도 합산(치명타 +4%)   0.06
+  PASS  같은 스킨을 두 용병에게 장착 가능   ["scout","police","police"]
+  PASS  중복 장착 시 보너스도 두 번 합산   {'atk': 0.32, 'spd': 0, 'crit': 0, 'gold': 0, 'critDmg': 0}
+  PASS  슬롯 해제(기본 외형 복귀)   ["scout","police",null]
+  PASS  해제 후 보너스 감소(화력 .20)   {'atk': 0.2, 'spd': 0, 'crit': 0, 'gold': 0, 'critDmg': 0}
+  PASS  캔버스 — 용병 3마리에 각 슬롯 스킨 hue가 개별 적용(필터 3종)   ['hue-rotate(12deg) saturate(1.15)', 'hue-rotate(-25deg) saturate(1.15)', 'hue-rotate(45deg) saturate(1.15)']
+  PASS  캔버스 — 같은 스킨 3개면 같은 필터(대조군)   ['hue-rotate(12deg) saturate(1.15)', 'hue-rotate(12deg) saturate(1.15)', 'hue-rotate(12deg) saturate(1.15)']
+  PASS  캔버스 — 슬롯 스킨을 바꾸면 그 용병만 색조가 바뀜   ['hue-rotate(45deg) saturate(1.15)', 'hue-rotate(-25deg) saturate(1.15)', 'hue-rotate(12deg) saturate(1.15)']
+  PASS  캔버스 — 용병 3종 기본 스프라이트(돌격·저격·중화기) 사용   ['unit_heavy|rgba(8,18,28,0.92)', 'unit_sniper|rgba(8,18,28,0.92)', 'unit_assault|rgba(8,18,28,0.92)']
+  PASS  각 슬롯의 hue 값이 서로 다름   [12, -25, 45]
+  PASS  분대 슬롯 썸네일에 스킨 hue 적용   ['filter:drop-shadow(0 2px 3px #000) hue-rotate(12deg) saturate(1.15)', 'filter:drop-shadow(0 2px 3px #000) hue-rotate(-25deg) saturate(1.15)', 'filter:drop-sha
+  PASS  구 세이브 skins.equipped → 1번 용병 슬롯 자동 마이그레이션   {'slots': ['jungle', None, None], 'eq': 'jungle'}
+  PASS  마이그레이션 후에도 보너스 적용   {'atk': 0.2, 'spd': 0, 'crit': 0, 'gold': 0, 'critDmg': 0}
+  PASS  새로고침 후 스킨 3슬롯 유지   ["scout","fire","desert"]
+  PASS  3슬롯 합산 보너스 유지(화력 .08+.16+.45)   {'atk': 0.69, 'spd': 0, 'crit': 0.04, 'gold': 0, 'critDmg': 0}
+
+[27] 상점 SKU · 5만/10만 다이아 · 결제 브리지 · 재화 아이콘
+  PASS  상점 상품 7종 · SKU ID 규칙·중복 없음   ['catm_noads', 'catm_autoupgrade', 'catm_dia_1200', 'catm_dia_3200', 'catm_dia_8000', 'catm_dia_20000', 'catm_dia_40000']
+  PASS  5만원대·10만원대 다이아 패키지 추가(₩55,000 / ₩110,000)   [['다이아 20,000', '₩55,000', 20000], ['다이아 40,000', '₩110,000', 40000]]
+  PASS  다이아 단가 효율 일관(1,000원당 363.6)   [363.6, 363.6, 363.6, 363.6, 363.6]
+  PASS  소모품/영구 상품 구분   ['entitlement', 'entitlement', 'consumable', 'consumable', 'consumable', 'consumable', 'consumable']
+  PASS  상단 자원 바 코인·다이아 이미지 아이콘 2개 로드   {'hud': 2, 'loaded': True, 'coin': 'assets/icon-coin.png', 'dia': 'assets/icon-diamond.png', 'statCost': 3, 'pull': True}
+  PASS  새 이미지 파일(icon-coin.png · icon-diamond.png) 사용   {'hud': 2, 'loaded': True, 'coin': 'assets/icon-coin.png', 'dia': 'assets/icon-diamond.png', 'statCost': 3, 'pull': True}
+  PASS  스탯 업그레이드 버튼 3곳 + 뽑기 버튼도 코인/다이아 아이콘   {'hud': 2, 'loaded': True, 'coin': 'assets/icon-coin.png', 'dia': 'assets/icon-diamond.png', 'statCost': 3, 'pull': True}
+  PASS  모든 화면에서 텍스트 화폐 기호(◆·💵·💰·💠) 0건   {'battle': '', 'armory': '', 'collect': '', 'mission': '', 'shop': '', 'fish': '', 'pet': '', 'prestige': '', 'pull': ''}
+  PASS  index.html 안에 화폐 문자 기호 없음
+  PASS  아이콘 파일 존재 · 투명 PNG · 128px 이상: icon-coin.png   (261, 'RGBA')
+  PASS  아이콘 파일 존재 · 투명 PNG · 128px 이상: icon-diamond.png   (298, 'RGBA')
+  PASS  미니앱 assets 동일 아이콘 존재: icon-coin.png   /workspace/cat-gunner-miniapp/assets/icon-coin.png
+  PASS  미니앱 assets 동일 아이콘 존재: icon-diamond.png   /workspace/cat-gunner-miniapp/assets/icon-diamond.png
+  PASS  상점 다이아 패키지 5종 모두 다이아 아이콘 표시   {'ic': 6, 'buy': 7}
+  PASS  브리지가 있으면 모의 결제창 대신 purchase(SKU) 호출   {'last': ['purchase', 'catm_dia_20000'], 'pending': 'catm_dia_20000', 'mock': False}
+  PASS  결제 진행 중 다른 상품 구매 요청은 막힘   [['purchase', 'catm_dia_20000']]
+  PASS  결제 성공 → 다이아 20,000 지급 · 영수증 기록 · consume 요청   {'dia': 21000, 'fin': [['finish', 'catm_dia_20000', True]], 'pending': None, 'tokens': ['tok-A'], 'bought': 1}
+  PASS  같은 영수증 토큰 재수신 → 중복 지급 없음   21000
+  PASS  결제 취소 → 지급 없음 · 대기 해제   [['purchase', 'catm_dia_20000'], ['finish', 'catm_dia_20000', True], ['finish', 'catm_dia_20000', True]]
+  PASS  결제 오류 → 지급 없음 · 오류 안내   이미 지급된 결제입니다
+결제를 취소했습니다
+알 수 없는 상품의 결제 결과입니다
+  PASS  광고 제거 패스 결제 → 혜택 적용 · acknowledge(consume=false) · 보유중 표시   {'removed': True, 'owned': ['catm_noads'], 'fin': [['finish', 'catm_dia_20000', True], ['finish', 'catm_dia_20000', True], ['finish', 'catm_noads', False]], 'di
+  PASS  이미 보유한 영구 상품은 다시 결제 요청하지 않음(보유중 버튼 비활성)   1
+  PASS  구매 복원 → 광고 제거 패스·자동 업그레이드 복구   {'owned': ['catm_noads', 'catm_autoupgrade'], 'removed': True, 'auto': True}
+  PASS  지급 전에 끊긴 소모품(미지급 영수증)도 복원 시 지급   22200
+  PASS  승인 대기(pending) → 지급 보류 · 대기 유지·잠금   catm_dia_8000
+  PASS  대기 후 승인 → 정상 지급(+8,000)   8500
+  PASS  스토어가 준 현지 통화 가격으로 표시   상점
+Google Play 결제 · 패스 · 다이아
+✕
+패스
+🚫
+광고 제거 패스
+모든 보상형 광고를 5초 없이 즉시 수령 · 배너 제거
+₩15,000
+보유중
+⚙️
+자동 업그레이드
+골드가 쌓이면 화력·연사·수금 자동 강화
+₩9,000
+보유중
+인벤토리
+🎒
+무기 인벤토리 확장
+현재 500칸 
+  PASS  브리지 없는 브라우저 → 모의 결제 확인창
+  PASS  모의 결제 승인 → 40,000 지급 · 상점 유지   40000
+
+[44] 신 콘셉트 · 캐릭터/브랜딩/간식 창고/스킨
+  PASS  캐릭터 3종 에셋(시바·코기·블랙탄) 로드
+  PASS  스플래시 캐릭터 3종이 새 스프라이트
+  PASS  게임 타이틀 = 택티컬 댕댕 특공대   택티컬 댕댕 특공대 : 방치형 건너
+  PASS  간식 창고 26등급 구성   26
+  PASS  간식 이름 26종 모두 고유   ['개껌', '뼈다귀', '닭가슴살 육포', '연어 큐브', '삑삑이 공']
+  PASS  간식 1등급=개껌 · 최고=신화의 황금 뼈다귀   ['개껌', '신화의 황금 뼈다귀']
+  PASS  간식 아이콘 심볼 14종 정의   14
+  PASS  모든 간식 등급에 아이콘 심볼 매핑
+  PASS  스킨 18종 · 이름 모두 고유   ['특공대 신병', '정찰병 시바', 'K-9 경찰견', '소방견']
+  PASS  스킨 이름에 고양이 표현 없음   ['특공대 신병', '정찰병 시바', 'K-9 경찰견', '소방견', '정글 탐험가', '닌자 시바', '왕실 근위대', '해적 선장', '사이버 퍼피', '눈의 사냥꾼', '사막 용병', '황금 사령관', '밤그림자', '장난감 병정', '마그마 코기', '독니 코기', '오로라 수호
+  PASS  수집 화면 = 간식 창고(물고기·어항 없음)   수집
+간식 창고 · 스킨 · 펫
+✕
+간식 창고
+스킨
+펫
+🦴
+간식 창고 24/24칸
+최대까지 확장 완료
+최대
+무료 뽑기
+50
+뽑기
+🔧 자동합성
+⚡
+  PASS  HUD·탭에 고양이 표현 없음   🔊
+STAGE 41-1
+0%
+999M
+40,000
+밀림 전선 SECTOR 9 · Lv.9
+화력
+Lv.7
+74
+
+[45] 4개국어 전환 · 저장 · OS 감지
+  PASS  지원 언어 4종(ko/en/ja/zh)   [{"k":"ko","nm":"한국어"},{"k":"en","nm":"English"},{"k":"ja","nm":"日本語"},{"k":"zh","nm":"简体中文"}]
+  PASS  English 전환 — 탭/HUD/스탯   {'tab': 'Battle', 'atk': 'Firepower\nLv.7', 'hud': 'Jungle Front SECTOR 9 · Lv.9', 'shop': 'Shop', 'lang': 'en'}
+  PASS  English — 저장(localStorage tps_lang_v1)
+  PASS  English — 간식 창고 화면(Treat Box)   Collection
+Treat Box · Skins · Pets
+✕
+Treat Box
+Skins
+Pets
+🦴
+Treat Box 24/24
+Ful
+  PASS  English 화면에 한글 잔여 없음
+  PASS  日本語 전환 — 전투/おやつ倉庫   {'tab': '戦闘', 'box': 'おやつ倉庫', 'lang': 'ja'}
+  PASS  日本語 — おやつ倉庫 화면
+  PASS  简体中文 전환 — 战斗/零食仓库   {'tab': '战斗', 'box': '零食仓库', 'lang': 'zh'}
+  PASS  简体中文 — 零食仓库 화면
+  PASS  새로고침 후 선택 언어 유지(zh)   zh
+  PASS  한국어 복귀 — 전투/간식 창고
+  PASS  OS 언어 감지 en-US → en   en
+  PASS  OS 언어 감지 ja-JP → ja   ja
+  PASS  OS 언어 감지 zh-CN → zh   zh
+  PASS  OS 언어 감지 ko-KR → ko   ko
+  PASS  OS 언어 감지 fr-FR → en   en
+
+[16] 콘솔 에러 최종 점검
+  PASS  전체 콘솔/페이지 에러 0건
+
+===== 457/457 PASS =====

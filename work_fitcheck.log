@@ -1,0 +1,19 @@
+ko 360x640 PASS {'vw': 360, 'vh': 640, 'scrollW': 360, 'scrollH': 640, 'canvasH': 158, 'gridH': 174, 'tabsB': 640, 'appH': 640, 'wide': []}
+ko 375x667 PASS {'vw': 375, 'vh': 667, 'scrollW': 375, 'scrollH': 667, 'canvasH': 177, 'gridH': 181, 'tabsB': 667, 'appH': 667, 'wide': []}
+ko 390x844 PASS {'vw': 390, 'vh': 844, 'scrollW': 390, 'scrollH': 844, 'canvasH': 326, 'gridH': 189, 'tabsB': 844, 'appH': 844, 'wide': []}
+ko 412x915 PASS {'vw': 412, 'vh': 915, 'scrollW': 412, 'scrollH': 915, 'canvasH': 385, 'gridH': 200, 'tabsB': 915, 'appH': 915, 'wide': []}
+en 360x640 PASS {'vw': 360, 'vh': 640, 'scrollW': 360, 'scrollH': 640, 'canvasH': 150, 'gridH': 174, 'tabsB': 640, 'appH': 640, 'wide': []}
+en 375x667 PASS {'vw': 375, 'vh': 667, 'scrollW': 375, 'scrollH': 667, 'canvasH': 180, 'gridH': 181, 'tabsB': 667, 'appH': 667, 'wide': []}
+en 390x844 PASS {'vw': 390, 'vh': 844, 'scrollW': 390, 'scrollH': 844, 'canvasH': 329, 'gridH': 189, 'tabsB': 844, 'appH': 844, 'wide': []}
+en 412x915 PASS {'vw': 412, 'vh': 915, 'scrollW': 412, 'scrollH': 915, 'canvasH': 388, 'gridH': 200, 'tabsB': 915, 'appH': 915, 'wide': []}
+ja 360x640 PASS {'vw': 360, 'vh': 640, 'scrollW': 360, 'scrollH': 640, 'canvasH': 161, 'gridH': 174, 'tabsB': 640, 'appH': 640, 'wide': []}
+ja 375x667 PASS {'vw': 375, 'vh': 667, 'scrollW': 375, 'scrollH': 667, 'canvasH': 180, 'gridH': 181, 'tabsB': 667, 'appH': 667, 'wide': []}
+ja 390x844 PASS {'vw': 390, 'vh': 844, 'scrollW': 390, 'scrollH': 844, 'canvasH': 329, 'gridH': 189, 'tabsB': 844, 'appH': 844, 'wide': []}
+ja 412x915 PASS {'vw': 412, 'vh': 915, 'scrollW': 412, 'scrollH': 915, 'canvasH': 388, 'gridH': 200, 'tabsB': 915, 'appH': 915, 'wide': []}
+zh 360x640 PASS {'vw': 360, 'vh': 640, 'scrollW': 360, 'scrollH': 640, 'canvasH': 158, 'gridH': 174, 'tabsB': 640, 'appH': 640, 'wide': []}
+zh 375x667 PASS {'vw': 375, 'vh': 667, 'scrollW': 375, 'scrollH': 667, 'canvasH': 177, 'gridH': 181, 'tabsB': 667, 'appH': 667, 'wide': []}
+zh 390x844 PASS {'vw': 390, 'vh': 844, 'scrollW': 390, 'scrollH': 844, 'canvasH': 326, 'gridH': 189, 'tabsB': 844, 'appH': 844, 'wide': []}
+zh 412x915 PASS {'vw': 412, 'vh': 915, 'scrollW': 412, 'scrollH': 915, 'canvasH': 385, 'gridH': 200, 'tabsB': 915, 'appH': 915, 'wide': []}
+
+==== 요약 ====
+0 문제 / 16 조합

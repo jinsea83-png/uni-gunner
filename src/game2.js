@@ -196,7 +196,7 @@ const Battle = {
     cat.recoil = 1; cat.flash = 0.09;
     SFX.shot(gr.fx, gun.fam);
     const baseDmg = catDamage(gun);
-    const critInfo = fishStats();
+    const critInfo = treatStats();
     const n = f.hitscan ? 1 : f.pellets;
     for (let p = 0; p < n; p++) {
       const isCrit = Math.random() < critInfo.crit;
@@ -287,7 +287,7 @@ const Battle = {
     if (e === this.boss) {
       this.boss = null; UI.bossHud(false);
       S.stats_total.bosses++; Missions.add('boss', 1);
-      toast('보스 처치! ' + (this.mode === 'boss' ? '화력 집계 중...' : '다음 구역 개방'));
+      toast(t('보스 처치! ') + (this.mode === 'boss' ? t('화력 집계 중...') : t('다음 구역 개방')));
     }
     if (this.mode === 'challenge') { this.challengeKills++; Missions.add('kill', 1); S.stats_total.kills++; return; }
     S.stats_total.kills++; Missions.add('kill', 1);
@@ -316,7 +316,7 @@ const Battle = {
     UI.syncStage();
     UI.syncStats();
     UI.syncCats();
-    if (S.stage % 5 === 0) setTimeout(() => toast('⚠ 보스 구역 진입'), 900);
+    if (S.stage % 5 === 0) setTimeout(() => toast(t('⚠ 보스 구역 진입')), 900);
   },
 
   /* ---------- 루프 ---------- */
@@ -616,7 +616,7 @@ const Battle = {
     const SLOT_ART = ['assault', 'sniper', 'heavy'];
     const artKey = SLOT_ART[i] || 'assault';
     const rawSpr = IMG[artKey] || IMG.assault;
-    const spr = rawSpr ? this.outlined('cat_' + artKey, rawSpr, 'rgba(8,18,28,0.92)', Math.max(2.5, (rawSpr.height || 300) * 0.008)) : null;
+    const spr = rawSpr ? this.outlined('unit_' + artKey, rawSpr, 'rgba(8,18,28,0.92)', Math.max(2.5, (rawSpr.height || 300) * 0.008)) : null;
     const sc = i === 0 ? 1 : (i === 1 ? 0.95 : 0.9);
     const h = this.catH * sc, w = this.catW * sc;
     const bob = Math.sin(this.t * 3 + cat.bob) * 1.2;

@@ -1,6 +1,6 @@
 {
-  "passed": 429,
-  "total": 429,
+  "passed": 457,
+  "total": 457,
   "results": [
     {
       "test": "부팅 완료(data-ready)",
@@ -20,12 +20,12 @@
     {
       "test": "자동 사격 · 골드 획득",
       "ok": true,
-      "detail": "55 -> 165"
+      "detail": "0 -> 165"
     },
     {
       "test": "장애물 파괴 카운트",
       "ok": true,
-      "detail": "1 -> 3"
+      "detail": "0 -> 3"
     },
     {
       "test": "스테이지 진행",
@@ -103,12 +103,12 @@
       "detail": ""
     },
     {
-      "test": "물고기 뽑기(50◆)",
+      "test": "간식 뽑기(50◆)",
       "ok": true,
       "detail": "dia 1090->1040"
     },
     {
-      "test": "물고기 합성(등급 상승)",
+      "test": "간식 합성(등급 상승)",
       "ok": true,
       "detail": "[{\"grade\":2},null,null]"
     },
@@ -185,7 +185,7 @@
     {
       "test": "보스 누적 피해 증가",
       "ok": true,
-      "detail": "6559 -> 13018"
+      "detail": "2969 -> 6906"
     },
     {
       "test": "도전 종료 후 보상 모달",
@@ -195,7 +195,7 @@
     {
       "test": "도전 보상 다이아 지급",
       "ok": true,
-      "detail": "1121 -> 1129"
+      "detail": "1120 -> 1128"
     },
     {
       "test": "환생 버튼 활성(Stage 14)",
@@ -250,12 +250,12 @@
     {
       "test": "패스 적용 시 광고 없이 즉시 수령",
       "ok": true,
-      "detail": "1129 -> 1169"
+      "detail": "1128 -> 1168"
     },
     {
-      "test": "스킨 구매(고스트 캘리코)",
+      "test": "스킨 구매(정찰병 시바)",
       "ok": true,
-      "detail": "{\"owned\":[\"scout\",\"ghost\"],\"slots\":[\"ghost\",null,null],\"equipped\":\"ghost\"}"
+      "detail": "{\"owned\":[\"rookie\",\"scout\"],\"slots\":[\"scout\",null,null],\"equipped\":\"scout\"}"
     },
     {
       "test": "펫 구매·장착(정찰 나방)",
@@ -285,12 +285,12 @@
     {
       "test": "오프라인 보상 모달",
       "ok": true,
-      "detail": "오프라인 보상\n2시간 0분 방치\n골드 +67M\n분대가 자리를 비운 동안 사냥했습니다\n다이아 +6\n최대 24시간 누적\n수령\n오프라인 보상은 최대 "
+      "detail": "오프라인 보상\n2시간 0분 방치\n골드 +77M\n분대가 자리를 비운 동안 사냥했습니다\n다이아 +6\n최대 24시간 누적\n수령\n오프라인 보상은 최대 "
     },
     {
       "test": "리로드 후 세이브 복원",
       "ok": true,
-      "detail": "{'gold': 67648738, 'stage': 2, 'guns': 15, 'pts': 69} vs {'gold': 67648680, 'stage': 2, 'guns': 15, 'pts': 69}"
+      "detail": "{'gold': 77859435, 'stage': 3, 'guns': 14, 'pts': 69} vs {'gold': 77859377, 'stage': 3, 'guns': 14, 'pts': 69}"
     },
     {
       "test": "메인 스테이지 배경 밝기",
@@ -300,12 +300,12 @@
     {
       "test": "꾹 누르면 연속 강화(0.9초)",
       "ok": true,
-      "detail": "Lv 1 -> 9"
+      "detail": "Lv 1 -> 8"
     },
     {
       "test": "손 뗀 뒤 연속 강화 중지",
       "ok": true,
-      "detail": "9"
+      "detail": "8"
     },
     {
       "test": "연속 강화 골드 소모",
@@ -315,17 +315,17 @@
     {
       "test": "골드 소진 시 강화 중단",
       "ok": true,
-      "detail": "{\"atk\":9,\"spd\":1,\"gld\":1}"
+      "detail": "{\"atk\":8,\"spd\":1,\"gld\":1}"
     },
     {
       "test": "영구강화 꾹 누르면 연속 강화",
       "ok": true,
-      "detail": "Lv 0 -> 8"
+      "detail": "Lv 0 -> 7"
     },
     {
       "test": "영구강화 포인트 차감",
       "ok": true,
-      "detail": "44"
+      "detail": "52"
     },
     {
       "test": "인벤토리 헤더에 자동합성 버튼",
@@ -360,7 +360,7 @@
     {
       "test": "새 아트 8종 로드",
       "ok": true,
-      "detail": "{'assets/cat-assault.png': 320, 'assets/cat-sniper.png': 330, 'assets/cat-heavy.png': 299, 'assets/enemy-beast.png': 425, 'assets/enemy-drone.png': 557, 'assets/enemy-barricade.png': 427, 'assets/boss-ironboar.png': 780, 'assets/bg-jungle.jpg': 1400}"
+      "detail": "{'assets/unit-shiba.png': 392, 'assets/unit-sniper.png': 468, 'assets/unit-corgi.png': 439, 'assets/enemy-beast.png': 425, 'assets/enemy-drone.png': 557, 'assets/enemy-barricade.png': 427, 'assets/boss-ironboar.png': 780, 'assets/bg-jungle.jpg': 1400}"
     },
     {
       "test": "적 아트 3종 매핑",
@@ -370,7 +370,7 @@
     {
       "test": "적 스폰 시 아트 지정",
       "ok": true,
-      "detail": "[\"drone\",\"barricade\",\"barricade\"]"
+      "detail": "[\"beast\",\"barricade\",\"barricade\"]"
     },
     {
       "test": "기본 인벤토리 18칸",
@@ -505,7 +505,7 @@
     {
       "test": "10회 결과에 '10회 더 뽑기'",
       "ok": true,
-      "detail": "보급 결과\n10회 · -90\n✕\nB 저격소총\nB등급\nD 레이저\nD등급\nC 레이저\nC등급\nC 저격소총\nC등급\n"
+      "detail": "보급 결과\n10회 · -90\n✕\nB 저격소총\nB등급\nD 샷건\nD등급\nD 기관단총\nD등급\nC 폭발 런처\nC등급"
     },
     {
       "test": "다이아 부족 시 뽑기 차단",
@@ -523,9 +523,9 @@
       "detail": "26단계 / GMAX 25"
     },
     {
-      "test": "물고기 등급 26단계(0~25)",
+      "test": "간식 등급 26단계(0~25)",
       "ok": true,
-      "detail": "26단계 / FISH_MAX 25"
+      "detail": "26단계 / TREAT_MAX 25"
     },
     {
       "test": "등급 색상 26종 전부 고유",
@@ -578,19 +578,19 @@
       "detail": "★3 등급이 최고 등급입니다"
     },
     {
-      "test": "물고기 X(5) → SS(6) 합성",
+      "test": "간식 X(5) → SS(6) 합성",
       "ok": true,
       "detail": "{'g': 6, 'n': 1}"
     },
     {
-      "test": "물고기 24 → 최고 25 합성",
+      "test": "간식 24 → 최고 25 합성",
       "ok": true,
       "detail": "25"
     },
     {
-      "test": "물고기 최고 등급(25) 합성 차단",
+      "test": "간식 최고 등급(25) 합성 차단",
       "ok": true,
-      "detail": "{'g': 25, 'n': 2, 'toast': '최고 등급 어항입니다'}"
+      "detail": "{'g': 25, 'n': 2, 'toast': '최고 등급 간식 창고입니다'}"
     },
     {
       "test": "26등급 배지 360px에서 잘림/이탈 없음",
@@ -618,7 +618,7 @@
       "detail": ""
     },
     {
-      "test": "신규 스킨 구매·장착(플라즈마 캣)",
+      "test": "신규 스킨 구매·장착(마그마 코기)",
       "ok": true,
       "detail": ""
     },
@@ -708,12 +708,12 @@
       "detail": "240 -> 240"
     },
     {
-      "test": "어항 기본 8칸 · 8/24칸 표시",
+      "test": "간식 창고 기본 8칸 · 8/24칸 표시",
       "ok": true,
       "detail": ""
     },
     {
-      "test": "어항 셀 8개",
+      "test": "간식 창고 셀 8개",
       "ok": true,
       "detail": "8"
     },
@@ -728,7 +728,7 @@
       "detail": "5000 -> 4850"
     },
     {
-      "test": "어항 셀 12개",
+      "test": "간식 창고 셀 12개",
       "ok": true,
       "detail": ""
     },
@@ -748,7 +748,7 @@
       "detail": "5000 -> 2600"
     },
     {
-      "test": "어항 셀 24개",
+      "test": "간식 창고 셀 24개",
       "ok": true,
       "detail": ""
     },
@@ -773,7 +773,7 @@
       "detail": "24"
     },
     {
-      "test": "새로고침 후 확장 칸 물고기 유지",
+      "test": "새로고침 후 확장 칸 간식 유지",
       "ok": true,
       "detail": "2"
     },
@@ -920,12 +920,12 @@
     {
       "test": "스테이지 미달 펫은 구매 버튼 없이 STAGE 표시",
       "ok": true,
-      "detail": "🦝 천년 구미호 화력 +50% · 골드 +60% · 치명타 +6% STAGE 160 잠금"
+      "detail": "🔮 천년 구미호 화력 +50% · 골드 +60% · 치명타 +6% STAGE 160 잠금"
     },
     {
       "test": "잠금 펫 구매 차단(다이아·보유 변화 없음)",
       "ok": true,
-      "detail": "STAGE 160 달성 시 해금"
+      "detail": "SECTOR CLEAR · STAGE 2-3\nSTAGE 160 달성 시 해금"
     },
     {
       "test": "신규 펫 구매(황금 거북 · 13,000◆ 차감)",
@@ -970,7 +970,7 @@
     {
       "test": "펫마다 고유 색상 후광 적용(색 변경 시 렌더 변화)",
       "ok": true,
-      "detail": "{'colorDiff': 377686, 'color': '#ff5b4a'}"
+      "detail": "{'colorDiff': 379494, 'color': '#ff5b4a'}"
     },
     {
       "test": "펫 후광 rgba 변환 정상(3자리·6자리 hex)",
@@ -983,7 +983,7 @@
       "detail": "[]"
     },
     {
-      "test": "어항 자동합성 버튼은 1개만(중복 없음)",
+      "test": "간식 창고 자동합성 버튼은 1개만(중복 없음)",
       "ok": true,
       "detail": "{'n': 1, 'sameRow': True, 'gap': 7, 'belowGrid': False}"
     },
@@ -993,17 +993,17 @@
       "detail": "{'n': 1, 'sameRow': True, 'gap': 7, 'belowGrid': False}"
     },
     {
-      "test": "자동합성 버튼이 어항 그리드 아래로 밀리지 않음",
+      "test": "자동합성 버튼이 간식 창고 그리드 아래로 밀리지 않음",
       "ok": true,
       "detail": "{'n': 1, 'sameRow': True, 'gap': 7, 'belowGrid': False}"
     },
     {
-      "test": "어항 자동합성 동작(합성·토스트)",
+      "test": "간식 창고 자동합성 동작(합성·토스트)",
       "ok": true,
-      "detail": "{'before': 6, 'after': 3, 'toast': '어항 자동합성 3회 완료'}"
+      "detail": "{'before': 6, 'after': 3, 'toast': '간식 창고 자동합성 3회 완료'}"
     },
     {
-      "test": "어항 최대 뽑기 버튼 표시(빈 칸 21 · 다이아 520 → 10회 500◆)",
+      "test": "간식 창고 최대 뽑기 버튼 표시(빈 칸 21 · 다이아 520 → 10회 500◆)",
       "ok": true,
       "detail": "{'label': '⚡ 최대 뽑기 10회 · 500', 'disabled': False, 'belowPull': 10, 'empty': 21, 'dia': 520}"
     },
@@ -1015,12 +1015,12 @@
     {
       "test": "최대 뽑기 — 10마리 지급 · 500◆ 차감",
       "ok": true,
-      "detail": "{'dia': 20, 'fish': 13, 'toast': '어항 자동합성 3회 완료\\n물고기 10마리 획득 · -500 다이아 · 최고 황새치', 'label': '⚡ 최대 뽑기 · 다이아 부족', 'disabled': True}"
+      "detail": "{'dia': 20, 'fish': 13, 'toast': '간식 창고 자동합성 3회 완료\\n간식 10개 획득 · -500 다이아 · 최고 닭가슴살 육포\\nSECTOR CLEAR · STAGE 3-4', 'label': '⚡ 최대 뽑기 · 다이아 부족', 'disabled': True}"
     },
     {
       "test": "최대 뽑기 — 결과 토스트 안내",
       "ok": true,
-      "detail": "어항 자동합성 3회 완료\n물고기 10마리 획득 · -500 다이아 · 최고 황새치"
+      "detail": "간식 창고 자동합성 3회 완료\n간식 10개 획득 · -500 다이아 · 최고 닭가슴살 육포\nSECTOR CL"
     },
     {
       "test": "최대 뽑기 — 다이아 소진 후 버튼 비활성",
@@ -1038,19 +1038,19 @@
       "detail": "fish=24 dia=3800"
     },
     {
-      "test": "가득 찬 어항에서는 최대 뽑기 비활성",
+      "test": "가득 찬 간식 창고에서는 최대 뽑기 비활성",
       "ok": true,
-      "detail": "⚡ 최대 뽑기 · 어항 가득 참"
+      "detail": "⚡ 최대 뽑기 · 간식 창고 가득 참"
     },
     {
       "test": "50◆ 유료 뽑기 — 모두 grade≥1(C 이상, D 없음)",
       "ok": true,
-      "detail": "[1,1,1,1,1,1]"
+      "detail": "[1,1,1,2,1,1]"
     },
     {
-      "test": "최대 뽑기 — 지급된 물고기 모두 grade≥1",
+      "test": "최대 뽑기 — 지급된 간식 모두 grade≥1",
       "ok": true,
-      "detail": "[1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,2,2,2,1,1,1,1,1]"
+      "detail": "[1,1,1,1,1,4,1,1,1,2,1,1,1,1,1,2,1,1,1,1,1,1,1,1]"
     },
     {
       "test": "무료 뽑기는 기존대로 D등급 가능",
@@ -1060,12 +1060,12 @@
     {
       "test": "10회 뽑기 결과 팝업에 자동합성 버튼",
       "ok": true,
-      "detail": "{'inRow': True, 'rowHasClose': True, 'gap': -160, 'text': '보급 결과\\n10회 · -90\\n✕\\nB 레이저\\nB등급\\nD 폭발 런처\\nD등급\\nD 샷건\\nD등급\\nD 샷건\\nD등급\\nC 권총\\nC등급\\nD 샷건\\nD등급\\nD 기관단총\\nD등급\\nD 저격소총\\nD등급\\nC 폭발 런처\\nC등급\\nD 기관단총\\nD등급'}"
+      "detail": "{'inRow': True, 'rowHasClose': True, 'gap': -160, 'text': '보급 결과\\n10회 · -90\\n✕\\nB 권총\\nB등급\\nD 샷건\\nD등급\\nD 기관단총\\nD등급\\nC 레이저\\nC등급\\nD 기관단총\\nD등급\\nC 저격소총\\nC등급\\nC 레이저\\nC등급\\nC 폭발 런처\\nC등급\\nD 저격소총\\nD등급\\nC 기관단총\\nC'}"
     },
     {
       "test": "팝업에서 자동합성 실행(무기 수 감소)",
       "ok": true,
-      "detail": "{'before': 22, 'after': 10}"
+      "detail": "{'before': 22, 'after': 7}"
     },
     {
       "test": "자동합성 후에도 뽑기 팝업 유지",
@@ -1075,22 +1075,22 @@
     {
       "test": "자동합성 결과 토스트 표시",
       "ok": true,
-      "detail": "물고기 24마리 획득 · -1,200 다이아 · 최고 광어\n최적 화력 자동 배치 완료 · DPS 176K\n자"
+      "detail": "간식 24개 획득 · -1,200 다이아 · 최고 삑삑이 공\n최적 화력 자동 배치 완료 · DPS 205K\n"
     },
     {
       "test": "합성 결과가 인벤토리에 반영(최고 등급 상승)",
       "ok": true,
-      "detail": "[3,2,2,1,1,1,1,0,0,0]"
+      "detail": "[4,2,2,1,1,0,0]"
     },
     {
       "test": "100회 뽑기 결과 팝업에 자동합성 버튼",
       "ok": true,
-      "detail": "{'has': True, 'inRow': True, 'text': '보급 결과\\n100회 · A↑ · -1,500\\n✕\\nSS ×1\\nX ×5\\nS ×19\\nA ×75\\nSS 샷건\\nSS등급\\nX 샷건\\nX등급\\nX 샷건\\nX등급\\nX 기관단총\\nX등급\\nX 폭발 런처\\nX등급\\nX 레이저\\nX등급\\nS 샷건\\nS등급\\nS 샷건\\nS등급\\nS 샷건\\nS등급\\nS 샷건\\nS등급\\nS 기관단총\\nS등급\\nS'}"
+      "detail": "{'has': True, 'inRow': True, 'text': '보급 결과\\n100회 · A↑ · -1,500\\n✕\\nSSS ×1\\nSS ×1\\nX ×10\\nS ×17\\nA ×71\\nSSS 샷건\\nSSS등급\\nSS 저격소총\\nSS등급\\nX 샷건\\nX등급\\nX 샷건\\nX등급\\nX 샷건\\nX등급\\nX 폭발 런처\\nX등급\\nX 저격소총\\nX등급\\nX 저격소총\\nX등급\\nX 저격소총\\nX등급\\nX 레이'}"
     },
     {
       "test": "100회 팝업 자동합성 실행",
       "ok": true,
-      "detail": "{'before': 112, 'after': 20}"
+      "detail": "{'before': 112, 'after': 21}"
     },
     {
       "test": "100회 팝업 자동합성 후 팝업 유지",
@@ -1100,10 +1100,10 @@
     {
       "test": "100회 팝업 자동합성 토스트",
       "ok": true,
-      "detail": "자동합성 92회 · SR 샷건 획득"
+      "detail": "자동합성 91회 · SR 샷건 획득"
     },
     {
-      "test": "어항 자동합성 버튼 표시",
+      "test": "간식 창고 자동합성 버튼 표시",
       "ok": true,
       "detail": ""
     },
@@ -1113,7 +1113,7 @@
       "detail": "[4,3,2]"
     },
     {
-      "test": "합성한 물고기만 남음(3마리)",
+      "test": "합성한 간식만 남음(3마리)",
       "ok": true,
       "detail": "3"
     },
@@ -1123,17 +1123,17 @@
       "detail": ""
     },
     {
-      "test": "물고기 배열 길이 = 해금 칸수",
+      "test": "간식 배열 길이 = 해금 칸수",
       "ok": true,
       "detail": ""
     },
     {
       "test": "자동합성 토스트(4회 완료)",
       "ok": true,
-      "detail": "어항 자동합성 4회 완료"
+      "detail": "간식 창고 자동합성 4회 완료"
     },
     {
-      "test": "합성 후 치명타 합계가 실제 물고기와 일치",
+      "test": "합성 후 치명타 합계가 실제 간식와 일치",
       "ok": true,
       "detail": "2.48 -> 2.55 (기대 2.55)"
     },
@@ -1143,14 +1143,14 @@
       "detail": "150 -> 150"
     },
     {
-      "test": "합성 후 어항 칸수 그대로",
+      "test": "합성 후 간식 창고 칸수 그대로",
       "ok": true,
       "detail": ""
     },
     {
       "test": "짝 없을 때 안내 토스트",
       "ok": true,
-      "detail": "어항 자동합성 4회 완료\n합성할 짝이 없습니다"
+      "detail": "간식 창고 자동합성 4회 완료\n합성할 짝이 없습니다"
     },
     {
       "test": "같은 등급 섞여도 정렬 중단 없음(에러 0)",
@@ -1195,7 +1195,7 @@
     {
       "test": "결과 팝업에 100회·A↑ 표기",
       "ok": true,
-      "detail": "보급 결과 | 100회 · A↑ · -1,500 | ✕ | SS ×2 | X ×5 | S ×22 | A ×71 | SS 기관단총 | SS등급 | SS 기관단총 | SS등급 | X 샷건"
+      "detail": "보급 결과 | 100회 · A↑ · -1,500 | ✕ | SS ×2 | X ×7 | S ×26 | A ×65 | SS 폭발 런처 | SS등급 | SS 저격소총 | SS등급 | X 샷"
     },
     {
       "test": "결과 팝업에 닫기/100회 더 뽑기",
@@ -1220,12 +1220,12 @@
     {
       "test": "빈 칸 12칸에서도 100연차 진행",
       "ok": true,
-      "detail": "{'count': 100, 'packed': 16, 'placed': 12, 'free': 12, 'compressed': True}"
+      "detail": "{'count': 100, 'packed': 18, 'placed': 12, 'free': 12, 'compressed': True}"
     },
     {
       "test": "자리 모자란 만큼 다이아 환급(손실 없음)",
       "ok": true,
-      "detail": "{'placed': 12, 'overflow': 4, 'refund': 60}"
+      "detail": "{'placed': 12, 'overflow': 6, 'refund': 90}"
     },
     {
       "test": "100정 전부 A등급 이상(2차)",
@@ -1245,7 +1245,7 @@
     {
       "test": "환급 후 다이아 잔액 일치",
       "ok": true,
-      "detail": "{'dia': 18560, 'refund': 60}"
+      "detail": "{'dia': 18590, 'refund': 90}"
     },
     {
       "test": "빈 칸 부족 시 뽑지 않고 안내",
@@ -1278,12 +1278,12 @@
       "detail": "{'grade': 892000000000, 'want': 892000000000, 'bulletRatio': 892000000000}"
     },
     {
-      "test": "어항 치명타 확률 반영",
+      "test": "간식 창고 치명타 확률 반영",
       "ok": true,
       "detail": "{'got': 0.32, 'want': 0.32}"
     },
     {
-      "test": "어항 치명타 피해 반영",
+      "test": "간식 창고 치명타 피해 반영",
       "ok": true,
       "detail": "{'got': 1.96, 'want': 1.96}"
     },
@@ -1293,7 +1293,7 @@
       "detail": "{'got': 5.92, 'want': 5.92}"
     },
     {
-      "test": "어항 26단계(★3) 치명타 — 발동 100% + 초과분 피해 전환",
+      "test": "간식 창고 26단계(★3) 치명타 — 발동 100% + 초과분 피해 전환",
       "ok": true,
       "detail": "{'crit': 1, 'raw': 335544.3, 'dmg': 7421087.68, 'want': 7421087.64}"
     },
@@ -1460,17 +1460,17 @@
     {
       "test": "최초 기동 시 타이틀 스플래시 표시",
       "ok": true,
-      "detail": "{'vis': True, 'title': '택티컬 냥용병단', 'sub': 'CAT MERCENARY : IDLE GUNNER', 'bar': True, 'pct': '100%', 'status': '전장 준비 완료!', 'cats': 3}"
+      "detail": "{'vis': True, 'title': '택티컬 댕댕 특공대', 'sub': 'PUPPY SQUAD : IDLE GUNNER', 'bar': True, 'pct': '100%', 'status': '전장 준비 완료!', 'cats': 3}"
     },
     {
       "test": "스플래시 부제 표기",
       "ok": true,
-      "detail": "CAT MERCENARY : IDLE GUNNER"
+      "detail": "PUPPY SQUAD : IDLE GUNNER"
     },
     {
       "test": "하단 로딩바·퍼센트·상태 문구",
       "ok": true,
-      "detail": "{'vis': True, 'title': '택티컬 냥용병단', 'sub': 'CAT MERCENARY : IDLE GUNNER', 'bar': True, 'pct': '100%', 'status': '전장 준비 완료!', 'cats': 3}"
+      "detail": "{'vis': True, 'title': '택티컬 댕댕 특공대', 'sub': 'PUPPY SQUAD : IDLE GUNNER', 'bar': True, 'pct': '100%', 'status': '전장 준비 완료!', 'cats': 3}"
     },
     {
       "test": "용병 3종 포트레이트",
@@ -1495,7 +1495,7 @@
     {
       "test": "재진입 시 스플래시 스킵(즉시 본 화면)",
       "ok": true,
-      "detail": "{'dt': 0.09, 'vis': False, 'skipped': True}"
+      "detail": "{'dt': 0.1, 'vis': False, 'skipped': True}"
     },
     {
       "test": "스테이지 시작 진행률 0%",
@@ -1530,12 +1530,12 @@
     {
       "test": "극고레벨 파생 수치 전부 유한수(atk/spd/gold/cost/dps/hp/gold/dia)",
       "ok": true,
-      "detail": "{'vals': ['1.00e+290', '8.36e+208', '1.00e+290', '1.00e+290', '1.00e+290', '1.00e+290', '2.00e+290', '1.00e+3'], 'allFinite': True, 'gold': 1.9999999999999998e+290}"
+      "detail": "{'vals': ['1.00e+290', '8.36e+208', '1.00e+290', '1.00e+290', '1.00e+290', '1.00e+290', '3.00e+290', '1.00e+3'], 'allFinite': True, 'gold': 3e+290}"
     },
     {
       "test": "골드·스탯카드·비용·슬롯 DPS·데미지 표기에 ∞/NaN/null/undefined 없음",
       "ok": true,
-      "detail": "{'vals': ['1.0e248', '1,000', '1.0e248', '1.0e248', '8.4e166', '1.0e248', '1.0e248', '1.0e248', 'DPS1.0e248', 'DPS1.0e248', 'DPS1.0e248', '+1.0e248', '+1.0e248', '+1.0e248'], 'bad': []}"
+      "detail": "{'vals': ['2.0e248', '1,000', '1.0e248', '1.0e248', '8.4e166', '1.0e248', '1.0e248', '1.0e248', 'DPS1.0e248', 'DPS1.0e248', 'DPS1.0e248', '+1.0e248', '+1.0e248', '+1.0e248'], 'bad': []}"
     },
     {
       "test": "극고레벨 메인 화면 전체 텍스트에 ∞/NaN/null/undefined 없음",
@@ -1550,7 +1550,7 @@
     {
       "test": "극고레벨 save() 후 gold가 숫자로 저장(null 아님)",
       "ok": true,
-      "detail": "{'gold': 4e+290, 'dia': 1006, 'gEarned': 5.0000000000000005e+290, 'ok': True}"
+      "detail": "{'gold': 5.0000000000000005e+290, 'dia': 1006, 'gEarned': 5.0000000000000005e+290, 'ok': True}"
     },
     {
       "test": "stats {atk:5000,spd:5000,gld:4000}에서 자동업그레이드·처치·저장 모두 유한수",
@@ -1613,12 +1613,12 @@
       "detail": "{'on': False, 'toast': '골드가 부족합니다\\n골드가 부족합니다', 'atk': 10}"
     },
     {
-      "test": "어항 26등급 전부 — 2마리 합성 후 치명타 확률 감소 없음",
+      "test": "간식 창고 26등급 전부 — 2마리 합성 후 치명타 확률 감소 없음",
       "ok": true,
       "detail": "{'grades': 25}"
     },
     {
-      "test": "어항 26등급 전부 — 2마리 합성 후 치명타 피해 증가",
+      "test": "간식 창고 26등급 전부 — 2마리 합성 후 치명타 피해 증가",
       "ok": true,
       "detail": "{'grades': 25}"
     },
@@ -1640,25 +1640,25 @@
     {
       "test": "'100회 더' 클릭 시 팝업 유지한 채 재뽑기",
       "ok": true,
-      "detail": "{'on': True, 'txt': '보급 결과\\n100회 · A↑ · -1,500\\n✕\\nSSS', 'guns': 200, 'dia': 97000}"
+      "detail": "{'on': True, 'txt': '보급 결과\\n100회 · A↑ · -1,500\\n✕\\nX ×', 'guns': 200, 'dia': 97000}"
     },
     {
-      "test": "어항 없을 때 기본 치명타 2%",
+      "test": "간식 창고 없을 때 기본 치명타 2%",
       "ok": true,
       "detail": "{'raw': 0.02, 'crit': 0.02, 'over': 0, 'dmg': 1}"
     },
     {
-      "test": "어항 치명타에 0.75 고정값 없음",
+      "test": "간식 창고 치명타에 0.75 고정값 없음",
       "ok": true,
       "detail": "{'flat75': 0, 'mono': True, 'above': 19, 'max': 335544.32, 'n': 26}"
     },
     {
-      "test": "어항 26등급 치명타 단조 증가(상위 등급도 계속 성장)",
+      "test": "간식 창고 26등급 치명타 단조 증가(상위 등급도 계속 성장)",
       "ok": true,
       "detail": "{'flat75': 0, 'mono': True, 'above': 19, 'max': 335544.32, 'n': 26}"
     },
     {
-      "test": "75% 상한 해제 — 어항 1마리로 100% 초과 달성",
+      "test": "75% 상한 해제 — 간식 창고 1마리로 100% 초과 달성",
       "ok": true,
       "detail": "{'raw': 1.3, 'crit': 1, 'over': 0.3, 'overDmg': 0.6, 'dmg': 10.42, 'exp': 10.42, 'k': 2}"
     },
@@ -1683,12 +1683,12 @@
       "detail": "{'crit': True, 'ratio': 20.84, 'want': 20.84, 'raw': 1.3}"
     },
     {
-      "test": "어항 화면에 100% 초과 전환 안내 표시",
+      "test": "간식 창고 화면에 100% 초과 전환 안내 표시",
       "ok": true,
-      "detail": "수집 어항 · 스킨 · 펫 ✕ 어항 스킨 펫 🐠 어항 24/24칸 최대까지 확장 완료 최대 무료 뽑기 50 뽑기 🔧 자동합성 ⚡ 최대 뽑기 23회 · 1,150 📺 광고로 무료 물고기 뽑기 SSS "
+      "detail": "수집 간식 창고 · 스킨 · 펫 ✕ 간식 창고 스킨 펫 🦴 간식 창고 24/24칸 최대까지 확장 완료 최대 무료 뽑기 50 뽑기 🔧 자동합성 ⚡ 최대 뽑기 23회 · 1,150 📺 광고로 무료 간식"
     },
     {
-      "test": "어항 화면 치명타 확률이 130%로 표기(상한 없음)",
+      "test": "간식 창고 화면 치명타 확률이 130%로 표기(상한 없음)",
       "ok": true,
       "detail": "치명타 확률 130% · 발동 100% 치명타 피해 배율 ×10 100% 초과분 → 치명타 피해 +0.6 같"
     },
@@ -1725,7 +1725,7 @@
     {
       "test": "주간 미션 5줄 렌더(목표·보상 표기)",
       "ok": true,
-      "detail": "주간 미션 전체받기 430 🏅 전선 확장 스테이지 140회 클리어 · 33/140  700 진행중 🪓 대량 파괴 나무·적 900개 파괴 · 30/900  350 진행중 ⚙️ 무기 개조 총기 42회 합성 · 42/42  250 받기 🎰"
+      "detail": "주간 미션 전체받기 430 🏅 전선 확장 스테이지 140회 클리어 · 33/140  700 진행중 🪓 대량 파괴 나무·적 900개 파괴 · 32/900  350 진행중 ⚙️ 무기 개조 총기 42회 합성 · 42/42  250 받기 🎰"
     },
     {
       "test": "주간 진행 바 표시",
@@ -1853,7 +1853,7 @@
       "detail": "1"
     },
     {
-      "test": "도움말 5개 주제(스킨·펫·어항·합성·환생) 안내",
+      "test": "도움말 5개 주제(스킨·펫·간식 창고·합성·환생) 안내",
       "ok": true,
       "detail": "설정 · 도움말 게임 안내 ✕ 설정 도움말 🛡️ 스킨 — 용병별 장착 용병 1·2·3 각자 스킨을 따로 입힐 수 있습니다. 지금 1/3 장착. 장착한 스킨 3개의 화력·연사·치명타·골드 보너스가 모두 합산되고, 용병마다 색조가 달라 외형으로 구분됩니다. (수집 → 스킨"
     },
@@ -1895,32 +1895,32 @@
     {
       "test": "스킨 탭 상단에 용병 1·2·3 슬롯 카드",
       "ok": true,
-      "detail": "용병 1 · 돌격병 | 정찰병 하바나 | 해제 | 용병 2 · 저격수 | 기본 외형 | 용병 3 · 중화기 | 기본 외형"
+      "detail": "용병 1 · 돌격병 | 정찰병 시바 | 해제 | 용병 2 · 저격수 | 기본 외형 | 용병 3 · 중화기 | 기본 외형"
     },
     {
       "test": "용병별 서로 다른 스킨 3개 장착",
       "ok": true,
-      "detail": "[\"scout\",\"ghost\",\"gold\"]"
+      "detail": "[\"scout\",\"police\",\"gold\"]"
     },
     {
       "test": "슬롯 카드에 장착 스킨 이름 표시",
       "ok": true,
-      "detail": "용병 1 · 돌격병 | 정찰병 하바나 | 해제 | 용병 2 · 저격수 | 고스트 캘리코 | 해제 | 용병 3 · 중화기 | 골드 러시 | 해제"
+      "detail": "용병 1 · 돌격병 | 정찰병 시바 | 해제 | 용병 2 · 저격수 | K-9 경찰견 | 해제 | 용병 3 · 중화기 | 황금 사령관 | 해제"
     },
     {
-      "test": "스킨 3개 보너스 합산(화력 .08+.38 · 골드 .25)",
+      "test": "스킨 3개 보너스 합산(화력 .08+.12+.38 · 골드 .25)",
       "ok": true,
-      "detail": "{'atk': 0.46, 'spd': 0, 'crit': 0, 'gold': 0.25}"
+      "detail": "{'atk': 0.58, 'spd': 0, 'crit': 0, 'gold': 0.25}"
     },
     {
       "test": "3슬롯 보너스가 실제 화력·골드에 반영",
       "ok": true,
-      "detail": "{'atk': 1.46, 'gold': 1.25, 'crit': 0}"
+      "detail": "{'atk': 1.58, 'gold': 1.25, 'crit': 0}"
     },
     {
-      "test": "슬롯 3을 사이버 사무라이로 교체",
+      "test": "슬롯 3을 사막 용병으로 교체",
       "ok": true,
-      "detail": "[\"scout\",\"ghost\",\"cyber\"]"
+      "detail": "[\"scout\",\"police\",\"desert\"]"
     },
     {
       "test": "스킨 치명타 보너스도 합산(치명타 +4%)",
@@ -1930,57 +1930,57 @@
     {
       "test": "같은 스킨을 두 용병에게 장착 가능",
       "ok": true,
-      "detail": "[\"scout\",\"ghost\",\"ghost\"]"
+      "detail": "[\"scout\",\"police\",\"police\"]"
     },
     {
       "test": "중복 장착 시 보너스도 두 번 합산",
       "ok": true,
-      "detail": "{'atk': 0.16, 'spd': 0, 'crit': 0, 'gold': 0, 'critDmg': 0}"
+      "detail": "{'atk': 0.32, 'spd': 0, 'crit': 0, 'gold': 0, 'critDmg': 0}"
     },
     {
       "test": "슬롯 해제(기본 외형 복귀)",
       "ok": true,
-      "detail": "[\"scout\",\"ghost\",null]"
+      "detail": "[\"scout\",\"police\",null]"
     },
     {
-      "test": "해제 후 보너스 감소(화력 .08만)",
+      "test": "해제 후 보너스 감소(화력 .20)",
       "ok": true,
-      "detail": "{'atk': 0.08, 'spd': 0, 'crit': 0, 'gold': 0, 'critDmg': 0}"
+      "detail": "{'atk': 0.2, 'spd': 0, 'crit': 0, 'gold': 0, 'critDmg': 0}"
     },
     {
       "test": "캔버스 — 용병 3마리에 각 슬롯 스킨 hue가 개별 적용(필터 3종)",
       "ok": true,
-      "detail": "['none', 'hue-rotate(-25deg) saturate(1.15)', 'hue-rotate(180deg) saturate(1.15)']"
+      "detail": "['hue-rotate(12deg) saturate(1.15)', 'hue-rotate(-25deg) saturate(1.15)', 'hue-rotate(45deg) saturate(1.15)']"
     },
     {
       "test": "캔버스 — 같은 스킨 3개면 같은 필터(대조군)",
       "ok": true,
-      "detail": "['none', 'none', 'none']"
+      "detail": "['hue-rotate(12deg) saturate(1.15)', 'hue-rotate(12deg) saturate(1.15)', 'hue-rotate(12deg) saturate(1.15)']"
     },
     {
       "test": "캔버스 — 슬롯 스킨을 바꾸면 그 용병만 색조가 바뀜",
       "ok": true,
-      "detail": "['hue-rotate(180deg) saturate(1.15)', 'hue-rotate(-25deg) saturate(1.15)', 'none']"
+      "detail": "['hue-rotate(45deg) saturate(1.15)', 'hue-rotate(-25deg) saturate(1.15)', 'hue-rotate(12deg) saturate(1.15)']"
     },
     {
       "test": "캔버스 — 용병 3종 기본 스프라이트(돌격·저격·중화기) 사용",
       "ok": true,
-      "detail": "['cat_heavy|rgba(8,18,28,0.92)', 'cat_sniper|rgba(8,18,28,0.92)', 'cat_assault|rgba(8,18,28,0.92)']"
+      "detail": "['unit_heavy|rgba(8,18,28,0.92)', 'unit_sniper|rgba(8,18,28,0.92)', 'unit_assault|rgba(8,18,28,0.92)']"
     },
     {
       "test": "각 슬롯의 hue 값이 서로 다름",
       "ok": true,
-      "detail": "[0, -25, 180]"
+      "detail": "[12, -25, 45]"
     },
     {
       "test": "분대 슬롯 썸네일에 스킨 hue 적용",
       "ok": true,
-      "detail": "['filter:drop-shadow(0 2px 3px #000) hue-rotate(0deg) saturate(1.15)', 'filter:drop-shadow(0 2px 3px #000) hue-rotate(-25deg) saturate(1.15)', 'filter:drop-shadow(0 2px 3px #000) hue-rotate(180deg) saturate(1.15)']"
+      "detail": "['filter:drop-shadow(0 2px 3px #000) hue-rotate(12deg) saturate(1.15)', 'filter:drop-shadow(0 2px 3px #000) hue-rotate(-25deg) saturate(1.15)', 'filter:drop-shadow(0 2px 3px #000) hue-rotate(45deg) saturate(1.15)']"
     },
     {
       "test": "구 세이브 skins.equipped → 1번 용병 슬롯 자동 마이그레이션",
       "ok": true,
-      "detail": "{'slots': ['venom', None, None], 'eq': 'venom'}"
+      "detail": "{'slots': ['jungle', None, None], 'eq': 'jungle'}"
     },
     {
       "test": "마이그레이션 후에도 보너스 적용",
@@ -1990,7 +1990,7 @@
     {
       "test": "새로고침 후 스킨 3슬롯 유지",
       "ok": true,
-      "detail": "[\"ghost\",\"ember\",\"cyber\"]"
+      "detail": "[\"scout\",\"fire\",\"desert\"]"
     },
     {
       "test": "3슬롯 합산 보너스 유지(화력 .08+.16+.45)",
@@ -2141,6 +2141,146 @@
       "test": "모의 결제 승인 → 40,000 지급 · 상점 유지",
       "ok": true,
       "detail": "40000"
+    },
+    {
+      "test": "캐릭터 3종 에셋(시바·코기·블랙탄) 로드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "스플래시 캐릭터 3종이 새 스프라이트",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "게임 타이틀 = 택티컬 댕댕 특공대",
+      "ok": true,
+      "detail": "택티컬 댕댕 특공대 : 방치형 건너"
+    },
+    {
+      "test": "간식 창고 26등급 구성",
+      "ok": true,
+      "detail": "26"
+    },
+    {
+      "test": "간식 이름 26종 모두 고유",
+      "ok": true,
+      "detail": "['개껌', '뼈다귀', '닭가슴살 육포', '연어 큐브', '삑삑이 공']"
+    },
+    {
+      "test": "간식 1등급=개껌 · 최고=신화의 황금 뼈다귀",
+      "ok": true,
+      "detail": "['개껌', '신화의 황금 뼈다귀']"
+    },
+    {
+      "test": "간식 아이콘 심볼 14종 정의",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "test": "모든 간식 등급에 아이콘 심볼 매핑",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "스킨 18종 · 이름 모두 고유",
+      "ok": true,
+      "detail": "['특공대 신병', '정찰병 시바', 'K-9 경찰견', '소방견']"
+    },
+    {
+      "test": "스킨 이름에 고양이 표현 없음",
+      "ok": true,
+      "detail": "['특공대 신병', '정찰병 시바', 'K-9 경찰견', '소방견', '정글 탐험가', '닌자 시바', '왕실 근위대', '해적 선장', '사이버 퍼피', '눈의 사냥꾼', '사막 용병', '황금 사령관', '밤그림자', '장난감 병정', '마그마 코기', '독니 코기', '오로라 수호자', '월식의 왕']"
+    },
+    {
+      "test": "수집 화면 = 간식 창고(물고기·어항 없음)",
+      "ok": true,
+      "detail": "수집\n간식 창고 · 스킨 · 펫\n✕\n간식 창고\n스킨\n펫\n🦴\n간식 창고 24/24칸\n최대까지 확장 완료\n최대\n무료 뽑기\n50\n뽑기\n🔧 자동합성\n⚡"
+    },
+    {
+      "test": "HUD·탭에 고양이 표현 없음",
+      "ok": true,
+      "detail": "🔊\nSTAGE 41-1\n0%\n999M\n40,000\n밀림 전선 SECTOR 9 · Lv.9\n화력\nLv.7\n74"
+    },
+    {
+      "test": "지원 언어 4종(ko/en/ja/zh)",
+      "ok": true,
+      "detail": "[{\"k\":\"ko\",\"nm\":\"한국어\"},{\"k\":\"en\",\"nm\":\"English\"},{\"k\":\"ja\",\"nm\":\"日本語\"},{\"k\":\"zh\",\"nm\":\"简体中文\"}]"
+    },
+    {
+      "test": "English 전환 — 탭/HUD/스탯",
+      "ok": true,
+      "detail": "{'tab': 'Battle', 'atk': 'Firepower\\nLv.8', 'hud': 'Jungle Front SECTOR 9 · Lv.9', 'shop': 'Shop', 'lang': 'en'}"
+    },
+    {
+      "test": "English — 저장(localStorage tps_lang_v1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "English — 간식 창고 화면(Treat Box)",
+      "ok": true,
+      "detail": "Collection\nTreat Box · Skins · Pets\n✕\nTreat Box\nSkins\nPets\n🦴\nTreat Box 24/24\nFul"
+    },
+    {
+      "test": "English 화면에 한글 잔여 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "test": "日本語 전환 — 전투/おやつ倉庫",
+      "ok": true,
+      "detail": "{'tab': '戦闘', 'box': 'おやつ倉庫', 'lang': 'ja'}"
+    },
+    {
+      "test": "日本語 — おやつ倉庫 화면",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "简体中文 전환 — 战斗/零食仓库",
+      "ok": true,
+      "detail": "{'tab': '战斗', 'box': '零食仓库', 'lang': 'zh'}"
+    },
+    {
+      "test": "简体中文 — 零食仓库 화면",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "새로고침 후 선택 언어 유지(zh)",
+      "ok": true,
+      "detail": "zh"
+    },
+    {
+      "test": "한국어 복귀 — 전투/간식 창고",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "OS 언어 감지 en-US → en",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "test": "OS 언어 감지 ja-JP → ja",
+      "ok": true,
+      "detail": "ja"
+    },
+    {
+      "test": "OS 언어 감지 zh-CN → zh",
+      "ok": true,
+      "detail": "zh"
+    },
+    {
+      "test": "OS 언어 감지 ko-KR → ko",
+      "ok": true,
+      "detail": "ko"
+    },
+    {
+      "test": "OS 언어 감지 fr-FR → en",
+      "ok": true,
+      "detail": "en"
     },
     {
       "test": "전체 콘솔/페이지 에러 0건",

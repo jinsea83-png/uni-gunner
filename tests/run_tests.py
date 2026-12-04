@@ -186,19 +186,19 @@ with sync_playwright() as p:
     check("자동배치 3정 장착", squad == 3, squad)
     check("분대 DPS > 0", g(pg, "__GAME__.Battle.cats.length") == 3)
 
-    # ---------------- 7. 어항 ----------------
-    print("\n[7] 어항 뽑기/합성")
+    # ---------------- 7. 간식 창고 ----------------
+    print("\n[7] 간식 창고 뽑기/합성")
     pg.click('[data-tab="collect"]'); pg.wait_for_timeout(400)
     d0 = g(pg, "__GAME__.S.dia")
-    pg.click('[data-act="fishPullDia"]'); pg.wait_for_timeout(400)
-    check("물고기 뽑기(50◆)", g(pg, "__GAME__.S.fish.filter(Boolean).length") == 1 and g(pg, "__GAME__.S.dia") == d0 - 50,
+    pg.click('[data-act="treatPullDia"]'); pg.wait_for_timeout(400)
+    check("간식 뽑기(50◆)", g(pg, "__GAME__.S.treats.filter(Boolean).length") == 1 and g(pg, "__GAME__.S.dia") == d0 - 50,
           f"dia {d0}->{g(pg, '__GAME__.S.dia')}")
-    g(pg, "(()=>{const s=__GAME__.S; s.fish[1]={grade:s.fish[0].grade}; __GAME__.UI.fishSel=-1; })()")
+    g(pg, "(()=>{const s=__GAME__.S; s.treats[1]={grade:s.treats[0].grade}; __GAME__.UI.treatSel=-1; })()")
     open_tab(pg, "collect")
-    pg.click('[data-act="fishSel"][data-arg="0"]'); pg.wait_for_timeout(250)
-    pg.click('[data-act="fishMerge"]'); pg.wait_for_timeout(300)
-    check("물고기 합성(등급 상승)", g(pg, "__GAME__.S.fish[0] && __GAME__.S.fish[0].grade>=1"),
-          g(pg, "JSON.stringify(__GAME__.S.fish.slice(0,3))"))
+    pg.click('[data-act="treatSel"][data-arg="0"]'); pg.wait_for_timeout(250)
+    pg.click('[data-act="treatMerge"]'); pg.wait_for_timeout(300)
+    check("간식 합성(등급 상승)", g(pg, "__GAME__.S.treats[0] && __GAME__.S.treats[0].grade>=1"),
+          g(pg, "JSON.stringify(__GAME__.S.treats.slice(0,3))"))
     pg.screenshot(path=os.path.join(SHOT, "aquarium.png"))
 
     # ---------------- 8. 미션 · 출석 · 광산 ----------------
@@ -311,14 +311,14 @@ with sync_playwright() as p:
     g(pg, "__GAME__.S.dia = 6000; __GAME__.S.bestStage = Math.max(3, __GAME__.S.bestStage); __GAME__.UI.syncAll();")
     open_tab(pg, "collect")
     pg.click('[data-act="collectTab"][data-arg="skin"]'); pg.wait_for_timeout(300)
-    pg.click('[data-act="buySkin"][data-arg="ghost"]'); pg.wait_for_timeout(350)
-    check("스킨 구매(고스트 캘리코)", g(pg, "__GAME__.S.skins.owned.includes('ghost') && __GAME__.S.skins.equipped==='ghost'"),
+    pg.click('[data-act="buySkin"][data-arg="scout"]'); pg.wait_for_timeout(350)
+    check("스킨 구매(정찰병 시바)", g(pg, "__GAME__.S.skins.owned.includes('scout') && __GAME__.S.skins.equipped==='scout'"),
           g(pg, "JSON.stringify(__GAME__.S.skins)"))
     pg.click('[data-act="collectTab"][data-arg="pet"]'); pg.wait_for_timeout(300)
     pg.click('[data-act="buyPet"][data-arg="moth"]'); pg.wait_for_timeout(350)
     check("펫 구매·장착(정찰 나방)", g(pg, "__GAME__.S.pets.owned.includes('moth') && __GAME__.S.pets.equipped==='moth'"),
           g(pg, "JSON.stringify(__GAME__.S.pets)"))
-    check("스킨 보너스가 화력에 반영", g(pg, "(__GAME__.S.skins.equipped==='ghost')"))
+    check("스킨 보너스가 화력에 반영", g(pg, "(__GAME__.S.skins.equipped==='scout')"))
     open_tab(pg, "shop")
     pg.click('[data-act="buy"][data-arg="catm_autoupgrade"]'); pg.wait_for_timeout(250)
     pg.click('[data-act="confirmBuy"]'); pg.wait_for_timeout(350)
@@ -441,7 +441,7 @@ with sync_playwright() as p:
 
     print("\n[17-e] 새 아트 에셋")
     loaded = pg.evaluate("""() => new Promise(res => {
-        const list = ['assets/cat-assault.png','assets/cat-sniper.png','assets/cat-heavy.png',
+        const list = ['assets/unit-shiba.png','assets/unit-sniper.png','assets/unit-corgi.png',
                       'assets/enemy-beast.png','assets/enemy-drone.png','assets/enemy-barricade.png',
                       'assets/boss-ironboar.png','assets/bg-jungle.jpg'];
         let done = 0; const out = {};
@@ -575,13 +575,13 @@ with sync_playwright() as p:
           g(pg, "document.querySelector('#toastWrap').innerText"))
     close_sheet(pg)
 
-    # ---------------- 22. 무기 · 물고기 등급 26단계 확장 ----------------
-    print("\n[22] 무기 · 물고기 등급 26단계")
+    # ---------------- 22. 무기 · 간식 등급 26단계 확장 ----------------
+    print("\n[22] 무기 · 간식 등급 26단계")
     close_sheet(pg)
-    info = g(pg, """(()=>{const G=__GAME__.GRADES, F=__GAME__.FISH;
+    info = g(pg, """(()=>{const G=__GAME__.GRADES, F=__GAME__.TREATS;
         const ratios=G.map((x,i)=> i? x.mult/G[i-1].mult : 1);
         const lbs=G.map(x=>x.lb||x.k);
-        return {n:G.length, gmax:__GAME__.GMAX, fish:F.length, fmax:__GAME__.FISH_MAX,
+        return {n:G.length, gmax:__GAME__.GMAX, treats:F.length, fmax:__GAME__.TREAT_MAX,
           uniqCol:new Set(G.map(x=>x.color)).size, uniqKey:new Set(G.map(x=>x.k)).size,
           uniqLb:new Set(lbs).size, maxKey:Math.max(...G.map(x=>x.k.length)), maxLb:Math.max(...lbs.map(x=>x.length)),
           mono:G.every((x,i)=>i===0||x.mult>G[i-1].mult),
@@ -590,8 +590,8 @@ with sync_playwright() as p:
           labels:lbs.join(',')};})()""")
     check("무기 등급 26단계(D~★3, 0~25)", info["n"] == 26 and info["gmax"] == 25,
           f"{info['n']}단계 / GMAX {info['gmax']}")
-    check("물고기 등급 26단계(0~25)", info["fish"] == 26 and info["fmax"] == 25,
-          f"{info['fish']}단계 / FISH_MAX {info['fmax']}")
+    check("간식 등급 26단계(0~25)", info["treats"] == 26 and info["fmax"] == 25,
+          f"{info['treats']}단계 / TREAT_MAX {info['fmax']}")
     check("등급 색상 26종 전부 고유", info["uniqCol"] == 26, info["uniqCol"])
     check("등급 키·배지 표기 26종 고유", info["uniqKey"] == 26 and info["uniqLb"] == 26, info["labels"])
     check("등급 배지 3글자 이내", info["maxKey"] <= 3 and info["maxLb"] <= 3,
@@ -626,20 +626,20 @@ with sync_playwright() as p:
     check("최고 등급(25) 합성 차단", blk["ng"] is None and blk["keep"] == 25, blk)
     check("최고 등급 안내 문구(★3)", "★3" in blk["toast"], blk["toast"][:40])
 
-    # 물고기 X(5) → SS(6) → ... → 25
-    g(pg, """(()=>{const s=__GAME__.S; s.fish=[{grade:5},{grade:5},null,null,null,null,null,null];
-        __GAME__.UI.fishSel=0;})()""")
-    fm = g(pg, "(()=>{__GAME__.ACTIONS.fishMerge(); const f=__GAME__.S.fish; return {g:f[0]&&f[0].grade, n:f.filter(Boolean).length}})()")
-    check("물고기 X(5) → SS(6) 합성", fm["g"] == 6 and fm["n"] == 1, fm)
-    g(pg, """(()=>{const s=__GAME__.S; s.fish=[{grade:24},{grade:24},null,null,null,null,null,null];
-        __GAME__.UI.fishSel=0;})()""")
-    fm2 = g(pg, "(()=>{__GAME__.ACTIONS.fishMerge(); const f=__GAME__.S.fish[0]; return f&&f.grade})()")
-    check("물고기 24 → 최고 25 합성", fm2 == 25, fm2)
-    g(pg, """(()=>{const s=__GAME__.S; s.fish=[{grade:25},{grade:25},null,null,null,null,null,null];
-        __GAME__.UI.fishSel=0; document.querySelector('#toastWrap').innerHTML='';})()""")
-    fb = g(pg, """(()=>{__GAME__.ACTIONS.fishMerge(); return {g:__GAME__.S.fish[0].grade,
-        n:__GAME__.S.fish.filter(Boolean).length, toast:document.querySelector('#toastWrap').innerText}})()""")
-    check("물고기 최고 등급(25) 합성 차단", fb["g"] == 25 and fb["n"] == 2, fb)
+    # 간식 X(5) → SS(6) → ... → 25
+    g(pg, """(()=>{const s=__GAME__.S; s.treats=[{grade:5},{grade:5},null,null,null,null,null,null];
+        __GAME__.UI.treatSel=0;})()""")
+    fm = g(pg, "(()=>{__GAME__.ACTIONS.treatMerge(); const f=__GAME__.S.treats; return {g:f[0]&&f[0].grade, n:f.filter(Boolean).length}})()")
+    check("간식 X(5) → SS(6) 합성", fm["g"] == 6 and fm["n"] == 1, fm)
+    g(pg, """(()=>{const s=__GAME__.S; s.treats=[{grade:24},{grade:24},null,null,null,null,null,null];
+        __GAME__.UI.treatSel=0;})()""")
+    fm2 = g(pg, "(()=>{__GAME__.ACTIONS.treatMerge(); const f=__GAME__.S.treats[0]; return f&&f.grade})()")
+    check("간식 24 → 최고 25 합성", fm2 == 25, fm2)
+    g(pg, """(()=>{const s=__GAME__.S; s.treats=[{grade:25},{grade:25},null,null,null,null,null,null];
+        __GAME__.UI.treatSel=0; document.querySelector('#toastWrap').innerHTML='';})()""")
+    fb = g(pg, """(()=>{__GAME__.ACTIONS.treatMerge(); return {g:__GAME__.S.treats[0].grade,
+        n:__GAME__.S.treats.filter(Boolean).length, toast:document.querySelector('#toastWrap').innerText}})()""")
+    check("간식 최고 등급(25) 합성 차단", fb["g"] == 25 and fb["n"] == 2, fb)
 
     # 360px 배지 잘림/이탈
     pg.set_viewport_size({"width": 360, "height": 640})
@@ -677,11 +677,11 @@ with sync_playwright() as p:
     check("스킨 카드마다 색조(hue) 적용",
           g(pg, "Array.from(document.querySelectorAll('.skincard img:not(.ico)')).every(im=>/hue-rotate/.test(im.getAttribute('style')||''))"))
     pg.screenshot(path=os.path.join(SHOT, "_skins18.png"))
-    pg.click('[data-act="buySkin"][data-arg="plasma"]'); pg.wait_for_timeout(400)
-    check("신규 스킨 구매·장착(플라즈마 캣)",
-          g(pg, "__GAME__.S.skins.owned.includes('plasma') && __GAME__.S.skins.equipped==='plasma'"))
+    pg.click('[data-act="buySkin"][data-arg="magma"]'); pg.wait_for_timeout(400)
+    check("신규 스킨 구매·장착(마그마 코기)",
+          g(pg, "__GAME__.S.skins.owned.includes('magma') && __GAME__.S.skins.equipped==='magma'"))
     skin_ratio = g(pg, """(()=>{const s=__GAME__.S; const keep=s.skins.slots.slice();
-        s.skins.slots=['scout',null,null]; const base=atkValue();
+        s.skins.slots=[null,null,null]; const base=atkValue();
         s.skins.slots=keep; const now=atkValue();
         return Math.round(now/base*100)/100})()""")
     check("신규 스킨 화력 보너스 반영(+60%)", abs(skin_ratio - 1.60) < 0.02, skin_ratio)
@@ -691,12 +691,12 @@ with sync_playwright() as p:
     pet_n = g(pg, "document.querySelectorAll('.list .item').length")
     check("펫 36종 전부 렌더", pet_n == cnt["pets"], pet_n)
     check("펫 고유 아이콘 표시", g(pg, "document.querySelector('[data-act=\"buyPet\"][data-arg=\"phoenix\"]').closest('.item').querySelector('.ic').textContent.trim()") != "🐾")
-    crit_before = g(pg, "fishStats().critDmg")
+    crit_before = g(pg, "treatStats().critDmg")
     pg.click('[data-act="buyPet"][data-arg="phoenix"]'); pg.wait_for_timeout(400)
     check("신규 펫 구매·장착(불사조)",
           g(pg, "__GAME__.S.pets.owned.includes('phoenix') && __GAME__.S.pets.equipped==='phoenix'"))
-    check("펫 치명타 피해 보너스 반영(+90%)", g(pg, "fishStats().critDmg") - crit_before >= 0.85,
-          f"{crit_before:.2f} -> {g(pg, 'fishStats().critDmg'):.2f}")
+    check("펫 치명타 피해 보너스 반영(+90%)", g(pg, "treatStats().critDmg") - crit_before >= 0.85,
+          f"{crit_before:.2f} -> {g(pg, 'treatStats().critDmg'):.2f}")
     pg.screenshot(path=os.path.join(SHOT, "_pets16.png"))
     # 새 스킨/펫 장착 상태로 캔버스 렌더 정상
     g(pg, """(()=>{closeSheet(); const s=__GAME__.S; s.slotsUnlocked=3;
@@ -764,47 +764,47 @@ with sync_playwright() as p:
     check("스킨 장착 후에도 스크롤 유지", cs0 > 50 and abs(cs1 - cs0) <= 2, f"{cs0} -> {cs1}")
     close_sheet(pg)
 
-    # ---------------- 25. 어항(수집) 칸 확장 구매 ----------------
-    print("\n[25] 어항 칸 확장 구매")
+    # ---------------- 25. 간식 창고(수집) 칸 확장 구매 ----------------
+    print("\n[25] 간식 창고 칸 확장 구매")
     close_sheet(pg)
-    g(pg, """(()=>{const s=__GAME__.S; s.dia=5000; s.fishSlots=8;
-        s.fish=new Array(8).fill(null); __GAME__.UI.fishSel=-1; __GAME__.UI.syncAll();})()""")
-    pg.evaluate("()=>__GAME__.Panel.collect('fish')"); pg.wait_for_timeout(350)
+    g(pg, """(()=>{const s=__GAME__.S; s.dia=5000; s.treatSlots=8;
+        s.treats=new Array(8).fill(null); __GAME__.UI.treatSel=-1; __GAME__.UI.syncAll();})()""")
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(350)
     ftext = g(pg, "document.querySelector('#overlay').innerText")
-    check("어항 기본 8칸 · 8/24칸 표시", "8/24칸" in ftext and "＋칸 확장" in ftext, "")
-    check("어항 셀 8개", g(pg, "document.querySelectorAll('.fishcell').length") == 8,
-          g(pg, "document.querySelectorAll('.fishcell').length"))
+    check("간식 창고 기본 8칸 · 8/24칸 표시", "8/24칸" in ftext and "＋칸 확장" in ftext, "")
+    check("간식 창고 셀 8개", g(pg, "document.querySelectorAll('.treatcell').length") == 8,
+          g(pg, "document.querySelectorAll('.treatcell').length"))
     dia0 = g(pg, "__GAME__.S.dia")
-    pg.click('[data-act="buyFishSlot"]'); pg.wait_for_timeout(400)
-    check("8 → 12칸 확장", g(pg, "__GAME__.S.fishSlots") == 12, g(pg, "__GAME__.S.fishSlots"))
+    pg.click('[data-act="buyTreatSlot"]'); pg.wait_for_timeout(400)
+    check("8 → 12칸 확장", g(pg, "__GAME__.S.treatSlots") == 12, g(pg, "__GAME__.S.treatSlots"))
     check("확장 비용 150◆ 차감", g(pg, "__GAME__.S.dia") == dia0 - 150, f"{dia0} -> {g(pg, '__GAME__.S.dia')}")
-    check("어항 셀 12개", g(pg, "document.querySelectorAll('.fishcell').length") == 12)
+    check("간식 창고 셀 12개", g(pg, "document.querySelectorAll('.treatcell').length") == 12)
     check("표시 12/24칸 갱신", "12/24칸" in g(pg, "document.querySelector('#overlay').innerText"))
     for _ in range(3):
-        pg.click('[data-act="buyFishSlot"]'); pg.wait_for_timeout(300)
-    check("최대 24칸 확장", g(pg, "__GAME__.S.fishSlots") == 24, g(pg, "__GAME__.S.fishSlots"))
+        pg.click('[data-act="buyTreatSlot"]'); pg.wait_for_timeout(300)
+    check("최대 24칸 확장", g(pg, "__GAME__.S.treatSlots") == 24, g(pg, "__GAME__.S.treatSlots"))
     check("확장 총 비용 2,400◆", g(pg, "__GAME__.S.dia") == dia0 - 2400, f"{dia0} -> {g(pg, '__GAME__.S.dia')}")
-    check("어항 셀 24개", g(pg, "document.querySelectorAll('.fishcell').length") == 24)
-    check("최대 도달 시 확장 버튼 없음", g(pg, "!document.querySelector('[data-act=\"buyFishSlot\"]')"))
+    check("간식 창고 셀 24개", g(pg, "document.querySelectorAll('.treatcell').length") == 24)
+    check("최대 도달 시 확장 버튼 없음", g(pg, "!document.querySelector('[data-act=\"buyTreatSlot\"]')"))
     check("최대 24/24칸 표시", "24/24칸" in g(pg, "document.querySelector('#overlay').innerText"))
-    # 확장된 칸(24번째)까지 물고기가 들어가는지
-    g(pg, """(()=>{const s=__GAME__.S; s.fish=new Array(24).fill(null); s.fish[23]={grade:3};
-        addFish(); __GAME__.UI.syncAll(); __GAME__.save();})()""")
-    check("확장 칸 사용 · 빈칸 자동 채움", g(pg, "__GAME__.S.fish.filter(Boolean).length") == 2 and g(pg, "!!__GAME__.S.fish[0]"),
-          g(pg, "JSON.stringify(__GAME__.S.fish.filter(Boolean))"))
-    pg.evaluate("()=>__GAME__.Panel.collect('fish')"); pg.wait_for_timeout(300)
+    # 확장된 칸(24번째)까지 간식가 들어가는지
+    g(pg, """(()=>{const s=__GAME__.S; s.treats=new Array(24).fill(null); s.treats[23]={grade:3};
+        addTreat(); __GAME__.UI.syncAll(); __GAME__.save();})()""")
+    check("확장 칸 사용 · 빈칸 자동 채움", g(pg, "__GAME__.S.treats.filter(Boolean).length") == 2 and g(pg, "!!__GAME__.S.treats[0]"),
+          g(pg, "JSON.stringify(__GAME__.S.treats.filter(Boolean))"))
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(300)
     pg.screenshot(path=os.path.join(SHOT, "_aquarium-24.png"))
     # 세이브/새로고침 유지
     pg.reload(); pg.wait_for_timeout(1900)
-    check("새로고침 후 24칸 유지", g(pg, "__GAME__.S.fishSlots") == 24, g(pg, "__GAME__.S.fishSlots"))
-    check("새로고침 후 확장 칸 물고기 유지", g(pg, "__GAME__.S.fish.filter(Boolean).length") == 2,
-          g(pg, "__GAME__.S.fish.filter(Boolean).length"))
+    check("새로고침 후 24칸 유지", g(pg, "__GAME__.S.treatSlots") == 24, g(pg, "__GAME__.S.treatSlots"))
+    check("새로고침 후 확장 칸 간식 유지", g(pg, "__GAME__.S.treats.filter(Boolean).length") == 2,
+          g(pg, "__GAME__.S.treats.filter(Boolean).length"))
     g(pg, "__GAME__.finishPrestige(1); __GAME__.UI.syncAll();")
     pg.wait_for_timeout(350)
-    check("환생 후에도 24칸 유지", g(pg, "__GAME__.S.fishSlots") == 24 and g(pg, "__GAME__.S.stage") == 1,
-          g(pg, "__GAME__.S.fishSlots"))
+    check("환생 후에도 24칸 유지", g(pg, "__GAME__.S.treatSlots") == 24 and g(pg, "__GAME__.S.stage") == 1,
+          g(pg, "__GAME__.S.treatSlots"))
     check("기존 8칸 세이브 호환(패딩)",
-          g(pg, "(()=>{const fs=fishSlots(); syncFishArray(); return __GAME__.S.fish.length>=fs})()"))
+          g(pg, "(()=>{const fs=treatSlots(); syncTreatArray(); return __GAME__.S.treats.length>=fs})()"))
 
     # ---------------- 26. 펫 슬롯 확장 (최대 3슬롯) ----------------
     print("\n[26] 펫 슬롯 2칸 추가 해금 · 3마리 동시 장착")
@@ -839,9 +839,9 @@ with sync_playwright() as p:
     # 합산 보너스 — 펫을 모두 뺀 값 대비 비율
     ratio = g(pg, """(()=>{const s=__GAME__.S; const keep=s.pets.slots.slice();
         s.pets.slots=[null,null,null]; s.pets.equipped='none';
-        const a0=atkValue(), g0=goldValue(), c0=fishStats().crit;
+        const a0=atkValue(), g0=goldValue(), c0=treatStats().crit;
         s.pets.slots=keep; s.pets.equipped=keep[0]||'none';
-        const a1=atkValue(), g1=goldValue(), c1=fishStats().crit;
+        const a1=atkValue(), g1=goldValue(), c1=treatStats().crit;
         return {atk:+(a1/a0).toFixed(4), gold:+(g1/g0).toFixed(4), crit:+(c1-c0).toFixed(4)};})()""")
     check("3펫 화력 보너스 합산(+10%)", abs(ratio["atk"] - 1.10) < 0.001, ratio)
     check("3펫 골드 보너스 합산(+15%)", abs(ratio["gold"] - 1.15) < 0.001, ratio)
@@ -997,82 +997,82 @@ with sync_playwright() as p:
     g(pg, """(()=>{const s=__GAME__.S; s.pets={owned:['none'],equipped:'none',slots:[null,null,null],unlocked:1};
         s.bestStage=%d; __GAME__.UI.syncAll();})()""" % keep_stage)
 
-    # ---------------- 26c. 자동합성 버튼 배치 (어항·뽑기 결과) ----------------
-    print("\n[26c] 자동합성 버튼 배치 — 어항 뽑기 옆 · 뽑기 결과 팝업")
+    # ---------------- 26c. 자동합성 버튼 배치 (간식 창고·뽑기 결과) ----------------
+    print("\n[26c] 자동합성 버튼 배치 — 간식 창고 뽑기 옆 · 뽑기 결과 팝업")
     close_sheet(pg)
-    g(pg, """(()=>{const s=__GAME__.S; s.dia=100000; s.fishSlots=24; s.fish=new Array(24).fill(null);
-        [0,0,2,2,3,3].forEach((gd,i)=>{s.fish[i]={grade:gd};}); __GAME__.UI.syncAll();})()""")
-    pg.evaluate("()=>__GAME__.Panel.collect('fish')"); pg.wait_for_timeout(400)
+    g(pg, """(()=>{const s=__GAME__.S; s.dia=100000; s.treatSlots=24; s.treats=new Array(24).fill(null);
+        [0,0,2,2,3,3].forEach((gd,i)=>{s.treats[i]={grade:gd};}); __GAME__.UI.syncAll();})()""")
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(400)
     fb = g(pg, """(()=>{const b=document.querySelector('[data-act="autoFishMerge"]');
-        const p=document.querySelector('[data-act="fishPullDia"]');
-        const grid=document.querySelector('.fishgrid');
+        const p=document.querySelector('[data-act="treatPullDia"]');
+        const grid=document.querySelector('.treatgrid');
         if(!b||!p||!grid) return null;
         const rb=b.getBoundingClientRect(), rp=p.getBoundingClientRect(), rg=grid.getBoundingClientRect();
         return {n:document.querySelectorAll('[data-act="autoFishMerge"]').length,
                 sameRow: Math.abs((rb.top+rb.bottom)/2-(rp.top+rp.bottom)/2)<4,
                 gap: Math.round(rb.left-rp.right),
                 belowGrid: rb.top > rg.bottom - 1};})()""")
-    check("어항 자동합성 버튼은 1개만(중복 없음)", fb and fb["n"] == 1, fb)
+    check("간식 창고 자동합성 버튼은 1개만(중복 없음)", fb and fb["n"] == 1, fb)
     check("자동합성 버튼이 50◆ 뽑기 버튼과 같은 줄에 인접", fb and fb["sameRow"] and 0 <= fb["gap"] <= 14, fb)
-    check("자동합성 버튼이 어항 그리드 아래로 밀리지 않음", fb and not fb["belowGrid"], fb)
-    f0 = g(pg, "__GAME__.S.fish.filter(Boolean).length")
+    check("자동합성 버튼이 간식 창고 그리드 아래로 밀리지 않음", fb and not fb["belowGrid"], fb)
+    f0 = g(pg, "__GAME__.S.treats.filter(Boolean).length")
     pg.click('[data-act="autoFishMerge"]'); pg.wait_for_timeout(500)
     ft = g(pg, "document.querySelector('#toastWrap').innerText")
-    check("어항 자동합성 동작(합성·토스트)",
-          g(pg, "__GAME__.S.fish.filter(Boolean).length") < f0 and "자동합성" in ft,
-          {"before": f0, "after": g(pg, "__GAME__.S.fish.filter(Boolean).length"), "toast": ft[:40]})
-    pg.screenshot(path=os.path.join(SHOT, "_fish-auto-merge.png"))
+    check("간식 창고 자동합성 동작(합성·토스트)",
+          g(pg, "__GAME__.S.treats.filter(Boolean).length") < f0 and "자동합성" in ft,
+          {"before": f0, "after": g(pg, "__GAME__.S.treats.filter(Boolean).length"), "toast": ft[:40]})
+    pg.screenshot(path=os.path.join(SHOT, "_treat-auto-merge.png"))
 
-    # 어항 최대 뽑기 — 빈 칸·보유 다이아로 가능한 만큼 일괄 지급
-    g(pg, """(()=>{const s=__GAME__.S; s.dia=520; s.fishSlots=24; s.fish=new Array(24).fill(null);
-        [0,1,2].forEach((gd,i)=>{s.fish[i]={grade:gd};}); __GAME__.UI.syncAll();})()""")
-    pg.evaluate("()=>__GAME__.Panel.collect('fish')"); pg.wait_for_timeout(350)
-    mb = g(pg, """(()=>{const b=document.querySelector('[data-act="fishPullMax"]');
+    # 간식 창고 최대 뽑기 — 빈 칸·보유 다이아로 가능한 만큼 일괄 지급
+    g(pg, """(()=>{const s=__GAME__.S; s.dia=520; s.treatSlots=24; s.treats=new Array(24).fill(null);
+        [0,1,2].forEach((gd,i)=>{s.treats[i]={grade:gd};}); __GAME__.UI.syncAll();})()""")
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(350)
+    mb = g(pg, """(()=>{const b=document.querySelector('[data-act="treatPullMax"]');
         if(!b) return null; const r=b.getBoundingClientRect();
-        const d=document.querySelector('[data-act="fishPullDia"]').getBoundingClientRect();
+        const d=document.querySelector('[data-act="treatPullDia"]').getBoundingClientRect();
         return {label:b.innerText.trim(), disabled:b.disabled, belowPull:Math.round(r.top-d.bottom),
-                empty:__GAME__.S.fish.filter(x=>!x).length, dia:__GAME__.S.dia};})()""")
-    check("어항 최대 뽑기 버튼 표시(빈 칸 21 · 다이아 520 → 10회 500◆)",
+                empty:__GAME__.S.treats.filter(x=>!x).length, dia:__GAME__.S.dia};})()""")
+    check("간식 창고 최대 뽑기 버튼 표시(빈 칸 21 · 다이아 520 → 10회 500◆)",
           bool(mb) and not mb["disabled"] and "10회" in mb["label"] and "500" in mb["label"], mb)
     check("최대 뽑기 버튼이 뽑기 버튼 바로 아래", bool(mb) and 0 <= mb["belowPull"] <= 26, mb)
-    pg.click('[data-act="fishPullMax"]'); pg.wait_for_timeout(600)
-    mf = g(pg, """(()=>{const S=__GAME__.S; const b=document.querySelector('[data-act="fishPullMax"]');
-        return {dia:S.dia, fish:S.fish.filter(Boolean).length,
+    pg.click('[data-act="treatPullMax"]'); pg.wait_for_timeout(600)
+    mf = g(pg, """(()=>{const S=__GAME__.S; const b=document.querySelector('[data-act="treatPullMax"]');
+        return {dia:S.dia, fish:S.treats.filter(Boolean).length,
                 toast:document.querySelector('#toastWrap').innerText,
                 label:b?b.innerText.trim():'', disabled:!!(b&&b.disabled)};})()""")
     check("최대 뽑기 — 10마리 지급 · 500◆ 차감", mf["fish"] == 13 and mf["dia"] == 20, mf)
-    check("최대 뽑기 — 결과 토스트 안내", "10마리" in mf["toast"] and "500" in mf["toast"], mf["toast"][:60])
+    check("최대 뽑기 — 결과 토스트 안내", "개 획득" in mf["toast"] and "500" in mf["toast"], mf["toast"][:60])
     check("최대 뽑기 — 다이아 소진 후 버튼 비활성", mf["disabled"] and "부족" in mf["label"], mf["label"])
-    g(pg, "__GAME__.S.dia=5000; __GAME__.S.fish=new Array(24).fill(null); __GAME__.UI.syncAll();")
-    pg.evaluate("()=>__GAME__.Panel.collect('fish')"); pg.wait_for_timeout(300)
-    mb2 = g(pg, """(()=>{const b=document.querySelector('[data-act="fishPullMax"]');
+    g(pg, "__GAME__.S.dia=5000; __GAME__.S.treats=new Array(24).fill(null); __GAME__.UI.syncAll();")
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(300)
+    mb2 = g(pg, """(()=>{const b=document.querySelector('[data-act="treatPullMax"]');
         return {label:b.innerText.trim(), n:Math.min(21, Math.floor(__GAME__.S.dia/50))};})()""")
     check("최대 뽑기는 빈 칸이 상한(빈 24칸 · 다이아 5,000 → 24회)", "24회" in mb2["label"], mb2)
-    pg.click('[data-act="fishPullMax"]'); pg.wait_for_timeout(600)
+    pg.click('[data-act="treatPullMax"]'); pg.wait_for_timeout(600)
     check("빈 칸 상한까지 일괄 지급(24마리 · 1,200◆)",
-          g(pg, "__GAME__.S.fish.filter(Boolean).length") == 24 and g(pg, "__GAME__.S.dia") == 3800,
-          f"fish={g(pg, '__GAME__.S.fish.filter(Boolean).length')} dia={g(pg, '__GAME__.S.dia')}")
-    check("가득 찬 어항에서는 최대 뽑기 비활성",
-          g(pg, "document.querySelector('[data-act=\"fishPullMax\"]').disabled") and
-          g(pg, "document.querySelector('[data-act=\"fishPullMax\"]').innerText.includes('가득')"),
-          g(pg, "document.querySelector('[data-act=\"fishPullMax\"]').innerText"))
-    pg.screenshot(path=os.path.join(SHOT, "_fish-max.png"))
+          g(pg, "__GAME__.S.treats.filter(Boolean).length") == 24 and g(pg, "__GAME__.S.dia") == 3800,
+          f"fish={g(pg, '__GAME__.S.treats.filter(Boolean).length')} dia={g(pg, '__GAME__.S.dia')}")
+    check("가득 찬 간식 창고에서는 최대 뽑기 비활성",
+          g(pg, "document.querySelector('[data-act=\"treatPullMax\"]').disabled") and
+          g(pg, "document.querySelector('[data-act=\"treatPullMax\"]').innerText.includes('가득')"),
+          g(pg, "document.querySelector('[data-act=\"treatPullMax\"]').innerText"))
+    pg.screenshot(path=os.path.join(SHOT, "_treat-max.png"))
 
-    # 유료 어항 뽑기는 최소 C등급(grade>=1) — 50◆ 1회 및 최대 뽑기
-    g(pg, "__GAME__.S.dia=5000; __GAME__.S.fish=new Array(24).fill(null); __GAME__.S.fishSlots=24; __GAME__.UI.syncAll();")
-    pg.evaluate("()=>__GAME__.Panel.collect('fish')"); pg.wait_for_timeout(300)
+    # 유료 간식 창고 뽑기는 최소 C등급(grade>=1) — 50◆ 1회 및 최대 뽑기
+    g(pg, "__GAME__.S.dia=5000; __GAME__.S.treats=new Array(24).fill(null); __GAME__.S.treatSlots=24; __GAME__.UI.syncAll();")
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(300)
     for _ in range(6):
-        pg.click('[data-act="fishPullDia"]'); pg.wait_for_timeout(180)
-    paid1 = g(pg, "JSON.stringify(__GAME__.S.fish.filter(Boolean).map(f=>f.grade))")
+        pg.click('[data-act="treatPullDia"]'); pg.wait_for_timeout(180)
+    paid1 = g(pg, "JSON.stringify(__GAME__.S.treats.filter(Boolean).map(f=>f.grade))")
     check("50◆ 유료 뽑기 — 모두 grade≥1(C 이상, D 없음)",
           len(json.loads(paid1)) == 6 and all(x >= 1 for x in json.loads(paid1)), paid1)
-    g(pg, "__GAME__.S.fish=new Array(24).fill(null); __GAME__.S.dia=5000; __GAME__.UI.syncAll();")
-    pg.evaluate("()=>__GAME__.Panel.collect('fish')"); pg.wait_for_timeout(300)
-    pg.click('[data-act="fishPullMax"]'); pg.wait_for_timeout(600)
-    paid2 = g(pg, "JSON.stringify(__GAME__.S.fish.filter(Boolean).map(f=>f.grade))")
-    check("최대 뽑기 — 지급된 물고기 모두 grade≥1",
+    g(pg, "__GAME__.S.treats=new Array(24).fill(null); __GAME__.S.dia=5000; __GAME__.UI.syncAll();")
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(300)
+    pg.click('[data-act="treatPullMax"]'); pg.wait_for_timeout(600)
+    paid2 = g(pg, "JSON.stringify(__GAME__.S.treats.filter(Boolean).map(f=>f.grade))")
+    check("최대 뽑기 — 지급된 간식 모두 grade≥1",
           len(json.loads(paid2)) == 24 and all(x >= 1 for x in json.loads(paid2)), paid2)
-    free_ok = g(pg, "(()=>{const out=[]; for(let i=0;i<400;i++) out.push(rollFishGrade(0)); return out.some(g=>g===0)})()")
+    free_ok = g(pg, "(()=>{const out=[]; for(let i=0;i<400;i++) out.push(rollTreatGrade(0)); return out.some(g=>g===0)})()")
     check("무료 뽑기는 기존대로 D등급 가능", bool(free_ok))
 
     # 뽑기 결과 팝업(10회/100회) 안의 자동합성
@@ -1119,42 +1119,42 @@ with sync_playwright() as p:
     pg.screenshot(path=os.path.join(SHOT, "_pull100-auto-merge.png"))
     close_sheet(pg)
 
-    # ---------------- 27. 어항 자동합성 연쇄 진화 ----------------
-    print("\n[27] 어항 자동합성")
+    # ---------------- 27. 간식 창고 자동합성 연쇄 진화 ----------------
+    print("\n[27] 간식 창고 자동합성")
     close_sheet(pg)
-    g(pg, """(()=>{const s=__GAME__.S; s.fishSlots=24; syncFishArray(); s.fish=new Array(24).fill(null);
-        [0,0,0,0,2,2,4].forEach((gd,i)=>{s.fish[i]={grade:gd};});
-        __GAME__.UI.fishSel=-1; __GAME__.UI.syncAll();})()""")
-    pg.evaluate("()=>__GAME__.Panel.collect('fish')"); pg.wait_for_timeout(350)
-    check("어항 자동합성 버튼 표시", g(pg, "!!document.querySelector('[data-act=\"autoFishMerge\"]')"))
-    crit_before = g(pg, "fishStats().critDmg")
+    g(pg, """(()=>{const s=__GAME__.S; s.treatSlots=24; syncTreatArray(); s.treats=new Array(24).fill(null);
+        [0,0,0,0,2,2,4].forEach((gd,i)=>{s.treats[i]={grade:gd};});
+        __GAME__.UI.treatSel=-1; __GAME__.UI.syncAll();})()""")
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(350)
+    check("간식 창고 자동합성 버튼 표시", g(pg, "!!document.querySelector('[data-act=\"autoFishMerge\"]')"))
+    crit_before = g(pg, "treatStats().critDmg")
     # 스크롤을 내린 상태에서 실행 → 스크롤 유지
     sb0 = g(pg, """(()=>{const ss=Array.from(document.querySelectorAll('#overlay *'))
         .filter(el=>el.scrollHeight>el.clientHeight+2);
         const sc=ss[ss.length-1]||ss[0]; if(!sc) return 0; sc.scrollTop=Math.min(sc.scrollHeight,150); return sc.scrollTop})()""")
     pg.click('[data-act="autoFishMerge"]'); pg.wait_for_timeout(450)
-    after = g(pg, "JSON.stringify(__GAME__.S.fish.filter(Boolean).map(f=>f.grade).sort((a,b)=>b-a))")
+    after = g(pg, "JSON.stringify(__GAME__.S.treats.filter(Boolean).map(f=>f.grade).sort((a,b)=>b-a))")
     check("4+2 연쇄 합성(4회) → [3,2,4]", after == "[4,3,2]", after)
-    check("합성한 물고기만 남음(3마리)", g(pg, "__GAME__.S.fish.filter(Boolean).length") == 3,
-          g(pg, "__GAME__.S.fish.filter(Boolean).length"))
+    check("합성한 간식만 남음(3마리)", g(pg, "__GAME__.S.treats.filter(Boolean).length") == 3,
+          g(pg, "__GAME__.S.treats.filter(Boolean).length"))
     check("앞쪽부터 빈칸 없이 정리",
-          g(pg, "(()=>{const f=__GAME__.S.fish, n=fishSlots(); for(let i=0;i<f.filter(Boolean).length;i++) if(!f[i]) return false; return true})()"))
-    check("물고기 배열 길이 = 해금 칸수", g(pg, "__GAME__.S.fish.length>=fishSlots()"))
-    check("자동합성 토스트(4회 완료)", "어항 자동합성 4회 완료" in g(pg, "document.querySelector('#toastWrap').innerText"),
+          g(pg, "(()=>{const f=__GAME__.S.treats, n=treatSlots(); for(let i=0;i<f.filter(Boolean).length;i++) if(!f[i]) return false; return true})()"))
+    check("간식 배열 길이 = 해금 칸수", g(pg, "__GAME__.S.treats.length>=treatSlots()"))
+    check("자동합성 토스트(4회 완료)", "간식 창고 자동합성 4회 완료" in g(pg, "document.querySelector('#toastWrap').innerText"),
           g(pg, "document.querySelector('#toastWrap').innerText")[:60])
-    expect_cd = g(pg, """(()=>{let s=1; for(let i=0;i<fishSlots();i++){const f=__GAME__.S.fish[i]; if(f) s+=FISH[f.grade].dmg;} return +s.toFixed(2);})()""")
-    check("합성 후 치명타 합계가 실제 물고기와 일치", abs(g(pg, "fishStats().critDmg") - expect_cd) < 0.02,
-          f"{crit_before} -> {g(pg, 'fishStats().critDmg')} (기대 {expect_cd})")
+    expect_cd = g(pg, """(()=>{let s=1; for(let i=0;i<treatSlots();i++){const f=__GAME__.S.treats[i]; if(f) s+=TREATS[f.grade].dmg;} return +s.toFixed(2);})()""")
+    check("합성 후 치명타 합계가 실제 간식와 일치", abs(g(pg, "treatStats().critDmg") - expect_cd) < 0.02,
+          f"{crit_before} -> {g(pg, 'treatStats().critDmg')} (기대 {expect_cd})")
     sb1 = g(pg, """(()=>{const ss=Array.from(document.querySelectorAll('#overlay *'))
         .filter(el=>el.scrollHeight>el.clientHeight+2);
         const sc=ss[ss.length-1]||ss[0]; return sc?sc.scrollTop:0})()""")
     check("자동합성 후 스크롤 위치 유지", sb0 < 5 or abs(sb1 - sb0) <= 2, f"{sb0} -> {sb1}")
-    check("합성 후 어항 칸수 그대로", g(pg, "fishSlots()") == 24 and g(pg, "document.querySelectorAll('.fishcell').length") == 24)
+    check("합성 후 간식 창고 칸수 그대로", g(pg, "treatSlots()") == 24 and g(pg, "document.querySelectorAll('.treatcell').length") == 24)
     # 짝이 없을 때 안내
     pg.click('[data-act="autoFishMerge"]'); pg.wait_for_timeout(400)
     check("짝 없을 때 안내 토스트", "합성할 짝이 없습니다" in g(pg, "document.querySelector('#toastWrap').innerText"),
           g(pg, "document.querySelector('#toastWrap').innerText")[:60])
-    pg.screenshot(path=os.path.join(SHOT, "_fish-automerge.png"))
+    pg.screenshot(path=os.path.join(SHOT, "_treat-automerge.png"))
     close_sheet(pg)
 
     # ---------------- 28. 같은 등급 무기 정렬(sortInv) ----------------
@@ -1254,15 +1254,15 @@ with sync_playwright() as p:
     close_sheet(pg)
     pg.screenshot(path=os.path.join(SHOT, "_invhead.png"))
 
-    # ---------------- 31. 스탯 전수 감사 (등급·어항·펫·스킨·버프) ----------------
+    # ---------------- 31. 스탯 전수 감사 (등급·간식 창고·펫·스킨·버프) ----------------
     print("\n[31] 스탯 전수 감사")
     close_sheet(pg)
     audit = g(pg, r"""(()=>{const S=__GAME__.S, B=__GAME__.Battle;
       const reset=()=>{ S.stats={atk:1,spd:1,gld:1}; S.perm={atk:0,spd:0,gld:0};
         S.buffs={atk:0,spd:0,gold:0}; S.prestigeBuffUntil=0;
-        S.skins={owned:['scout','ghost','jungle','cyber','gold','tundra','ember'], equipped:'scout'};
+        S.skins={owned:['scout','police','jungle','desert','gold','fire','snow'], slots:['rookie',null,null], equipped:'rookie'};
         S.pets={owned:['none','moth','crab','owl','cheetah','drake','hound','phoenix'],equipped:'none',slots:[null,null,null],unlocked:3};
-        S.fish=new Array(fishSlots()).fill(null);
+        S.treats=new Array(treatSlots()).fill(null);
         S.squad=[null,null,null]; S.slotsUnlocked=3; B.mode='stage'; };
       const out={};
       const cat={x:B.catX0,y:B.groundY,cool:0,bob:0,recoil:0,flash:0};
@@ -1277,29 +1277,29 @@ with sync_playwright() as p:
       out.bulletRatio=+(sZ/sA).toFixed(3);
       out.bulletMatchA=Math.abs(sA-catDamage({fam:'pistol',grade:0}))<1e-6;
       out.bulletMatchZ=Math.abs(sZ-catDamage({fam:'pistol',grade:25}))<1e-6;
-      // 2) 어항 26단계 치명타/치명타 피해
+      // 2) 간식 창고 26단계 치명타/치명타 피해
       reset();
-      const f0=fishStats();
-      S.fish[0]={grade:5};
-      const f1=fishStats();
-      out.fishCrit=+(f1.crit-f0.crit).toFixed(4); out.fishCritWant=FISH[5].crit;
-      out.fishDmg=+(f1.critDmg-f0.critDmg).toFixed(4); out.fishDmgWant=FISH[5].dmg;
+      const f0=treatStats();
+      S.treats[0]={grade:5};
+      const f1=treatStats();
+      out.fishCrit=+(f1.crit-f0.crit).toFixed(4); out.fishCritWant=TREATS[5].crit;
+      out.fishDmg=+(f1.critDmg-f0.critDmg).toFixed(4); out.fishDmgWant=TREATS[5].dmg;
       const g1={fam:'pistol',grade:0}, base1=catDamage(g1);
       let cb=-1;
       for(let t=0;t<600 && cb<0;t++){ B.bullets.length=0; cat.cool=0; B.fireCat(cat,g1,0.016);
         const b=B.bullets[B.bullets.length-1]; if(b&&b.crit) cb=b.dmg; }
       out.critBullet=cb>=0?+(cb/base1).toFixed(3):-1;
       out.critWant=+(2*f1.critDmg).toFixed(3);
-      S.fish[0]={grade:25};
-      const f26=fishStats();
+      S.treats[0]={grade:25};
+      const f26=treatStats();
       out.fish26Crit=+f26.crit.toFixed(3); out.fish26CritRaw=+f26.critRaw.toFixed(1); out.fish26Dmg=+f26.critDmg.toFixed(2);
-      out.fish26DmgWant=+(1+FISH[25].dmg+(FISH[25].crit-CRIT_MAX)*CRIT_OVER_TO_DMG).toFixed(2);
+      out.fish26DmgWant=+(1+TREATS[25].dmg+(TREATS[25].crit-CRIT_MAX)*CRIT_OVER_TO_DMG).toFixed(2);
       // 3) 펫 5종 스탯 (최대 3 합산)
       reset();
-      const a0=atkValue(), sp0=spdValue(), go0=goldValue(), fs0=fishStats();
+      const a0=atkValue(), sp0=spdValue(), go0=goldValue(), fs0=treatStats();
       const per=(k)=>{ S.pets.slots=[k,null,null]; S.pets.equipped=k;
         return {atk:+(atkValue()/a0).toFixed(3), spd:+(spdValue()/sp0).toFixed(3), gold:+(goldValue()/go0).toFixed(3),
-          crit:+(fishStats().crit-fs0.crit).toFixed(3), cd:+(fishStats().critDmg-fs0.critDmg).toFixed(3)}; };
+          crit:+(treatStats().crit-fs0.crit).toFixed(3), cd:+(treatStats().critDmg-fs0.critDmg).toFixed(3)}; };
       out.pet={}; ['moth','cheetah','owl','crab','drake'].forEach(k=>{ out.pet[k]=per(k); });
       S.pets.slots=['moth','cheetah','drake']; S.pets.equipped='moth';
       out.petSum={gold:+(goldValue()/go0).toFixed(3), spd:+(spdValue()/sp0).toFixed(3), atk:+(atkValue()/a0).toFixed(3)};
@@ -1312,8 +1312,8 @@ with sync_playwright() as p:
       reset();
       const sk=(k)=>{ S.skins.slots=[k,null,null]; S.skins.equipped=k;
         return {atk:+(atkValue()/a0).toFixed(3), spd:+(spdValue()/sp0).toFixed(3), gold:+(goldValue()/go0).toFixed(3),
-          crit:+(fishStats().crit-fs0.crit).toFixed(3)}; };
-      out.skin={}; ['ghost','jungle','cyber','gold'].forEach(k=>{ out.skin[k]=sk(k); });
+          crit:+(treatStats().crit-fs0.crit).toFixed(3)}; };
+      out.skin={}; ['scout','snow','desert','gold'].forEach(k=>{ out.skin[k]=sk(k); });
       // 5) 광고 버프 · 환생 버프 · 영구강화
       reset();
       const A0=atkValue(), SP0=spdValue(), G0=goldValue();
@@ -1343,13 +1343,13 @@ with sync_playwright() as p:
     check("무기 등급 배율 · 실탄 데미지 반영", abs(audit["gradeRatio"] - audit["gradeWant"]) < 0.01 and audit["bulletRatio"] > 1 and
           audit["bulletMatchA"] and audit["bulletMatchZ"],
           {"grade": audit["gradeRatio"], "want": audit["gradeWant"], "bulletRatio": audit["bulletRatio"]})
-    check("어항 치명타 확률 반영", abs(audit["fishCrit"] - audit["fishCritWant"]) < 1e-6,
+    check("간식 창고 치명타 확률 반영", abs(audit["fishCrit"] - audit["fishCritWant"]) < 1e-6,
           {"got": audit["fishCrit"], "want": audit["fishCritWant"]})
-    check("어항 치명타 피해 반영", abs(audit["fishDmg"] - audit["fishDmgWant"]) < 1e-6,
+    check("간식 창고 치명타 피해 반영", abs(audit["fishDmg"] - audit["fishDmgWant"]) < 1e-6,
           {"got": audit["fishDmg"], "want": audit["fishDmgWant"]})
     check("실탄 치명타 배율(2×치명타피해)", abs(audit["critBullet"] - audit["critWant"]) < 0.01,
           {"got": audit["critBullet"], "want": audit["critWant"]})
-    check("어항 26단계(★3) 치명타 — 발동 100% + 초과분 피해 전환",
+    check("간식 창고 26단계(★3) 치명타 — 발동 100% + 초과분 피해 전환",
           audit["fish26Crit"] == 1 and audit["fish26CritRaw"] > 100 and abs(audit["fish26Dmg"] - audit["fish26DmgWant"]) <= max(0.05, audit["fish26DmgWant"] * 1e-5),
           {"crit": audit["fish26Crit"], "raw": audit["fish26CritRaw"], "dmg": audit["fish26Dmg"], "want": audit["fish26DmgWant"]})
     pt = audit["pet"]
@@ -1362,9 +1362,9 @@ with sync_playwright() as p:
           abs(audit["petSum"]["spd"] - 1.08) < 0.001 and abs(audit["petSum"]["gold"] - 1.15) < 0.001, audit["petSum"])
     check("펫 보스 피해가 실탄에 반영(+20%)", abs(audit["boss"] - 1.20) < 0.002, audit["boss"])
     skn = audit["skin"]
-    check("스킨 화력(+8%)", abs(skn["ghost"]["atk"] - 1.08) < 0.001, skn["ghost"])
-    check("스킨 연사(+6%)", abs(skn["jungle"]["spd"] - 1.06) < 0.001, skn["jungle"])
-    check("스킨 치명타(+4%p)", abs(skn["cyber"]["crit"] - 0.04) < 0.001, skn["cyber"])
+    check("스킨 화력(+8%)", abs(skn["scout"]["atk"] - 1.08) < 0.001, skn["scout"])
+    check("스킨 연사(+6%)", abs(skn["snow"]["spd"] - 1.06) < 0.001, skn["snow"])
+    check("스킨 치명타(+4%p)", abs(skn["desert"]["crit"] - 0.04) < 0.001, skn["desert"])
     check("스킨 골드(+25%)", abs(skn["gold"]["gold"] - 1.25) < 0.001, skn["gold"])
     check("광고 화력 버프 ×2 (실탄 포함)", abs(audit["bufAtk"]["atk"] - 2) < 0.001 and abs(audit["bufAtk"]["bullet"] - 2) < 0.001,
           audit["bufAtk"])
@@ -1453,8 +1453,8 @@ with sync_playwright() as p:
                 bar:!!document.querySelector('#spFill'), pct:(document.querySelector('#spPct')||{}).textContent,
                 status:(document.querySelector('#spStatus')||{}).textContent,
                 cats:document.querySelectorAll('.sp-cat').length};})()""")
-    check("최초 기동 시 타이틀 스플래시 표시", sp["vis"] and "택티컬 냥용병단" in (sp["title"] or ""), sp)
-    check("스플래시 부제 표기", "CAT MERCENARY" in (sp["sub"] or ""), sp["sub"])
+    check("최초 기동 시 타이틀 스플래시 표시", sp["vis"] and "택티컬 댕댕 특공대" in (sp["title"] or ""), sp)
+    check("스플래시 부제 표기", "PUPPY SQUAD" in (sp["sub"] or ""), sp["sub"])
     check("하단 로딩바·퍼센트·상태 문구", sp["bar"] and (sp["pct"] or "").endswith("%") and len(sp["status"] or "") > 0, sp)
     check("용병 3종 포트레이트", sp["cats"] == 3, sp["cats"])
     pg.wait_for_timeout(1500)
@@ -1644,32 +1644,32 @@ with sync_playwright() as p:
     check("골드 부족 시 팝업 없이 안내 토스트", not poor["on"] and "골드가 부족합니다" in poor["toast"], poor)
     g(pg, "__GAME__.Battle.paused=false; __GAME__.UI.syncAll();")
 
-    # ---------------- 38. 어항 합성 역전 없음 · 스킨/펫 전수 · 100회 팝업 하단버튼 ----------------
-    print("\n[38] 어항 합성 역전 · 스킨/펫 전수 · 100회 팝업 레이아웃")
+    # ---------------- 38. 간식 창고 합성 역전 없음 · 스킨/펫 전수 · 100회 팝업 하단버튼 ----------------
+    print("\n[38] 간식 창고 합성 역전 · 스킨/펫 전수 · 100회 팝업 레이아웃")
     close_sheet(pg)
     pg.set_viewport_size({"width": 360, "height": 640}); pg.wait_for_timeout(300)
     fm = g(pg, """(()=>{const S=__GAME__.S; const out=[];
         S.pets={owned:['none'],equipped:'none',slots:[null,null,null],unlocked:1};
-        S.skins.equipped='scout'; S.fishSlots=24;
+        S.skins.equipped='scout'; S.treatSlots=24;
         for(let gr=0; gr<25; gr++){
-          syncFishArray(); S.fish=new Array(24).fill(null);
-          S.fish[0]={grade:gr}; S.fish[1]={grade:gr};
-          const b=fishStats();
-          UI.fishSel=0; ACTIONS.fishMerge();
-          const a=fishStats();
+          syncTreatArray(); S.treats=new Array(24).fill(null);
+          S.treats[0]={grade:gr}; S.treats[1]={grade:gr};
+          const b=treatStats();
+          UI.treatSel=0; ACTIONS.treatMerge();
+          const a=treatStats();
           out.push({g:gr, okC:a.crit>=b.crit-1e-9, okD:a.critDmg>b.critDmg+1e-9,
             bc:+b.crit.toFixed(3), ac:+a.crit.toFixed(3), bd:+b.critDmg.toFixed(2), ad:+a.critDmg.toFixed(2)});
         }
         return out;})()""")
     bad_c = [o for o in fm if not o["okC"]]
     bad_d = [o for o in fm if not o["okD"]]
-    check("어항 26등급 전부 — 2마리 합성 후 치명타 확률 감소 없음", not bad_c, bad_c[:3] or {"grades": len(fm)})
-    check("어항 26등급 전부 — 2마리 합성 후 치명타 피해 증가", not bad_d, bad_d[:3] or {"grades": len(fm)})
+    check("간식 창고 26등급 전부 — 2마리 합성 후 치명타 확률 감소 없음", not bad_c, bad_c[:3] or {"grades": len(fm)})
+    check("간식 창고 26등급 전부 — 2마리 합성 후 치명타 피해 증가", not bad_d, bad_d[:3] or {"grades": len(fm)})
     sp = g(pg, """(()=>{const S=__GAME__.S; const bad=[];
         S.pets={owned:['none'],equipped:'none',slots:[null,null,null],unlocked:1};
         S.skins={owned:__GAME__.SKINS.map(s=>s.k), slots:[null,null,null], equipped:'scout'};
-        S.fishSlots=24; syncFishArray(); S.fish=new Array(24).fill(null);
-        const a0=atkValue(), s0=spdValue(), g0=goldValue(), f0=fishStats();
+        S.treatSlots=24; syncTreatArray(); S.treats=new Array(24).fill(null);
+        const a0=atkValue(), s0=spdValue(), g0=goldValue(), f0=treatStats();
         const OK=['atk','spd','gold','crit','critDmg','boss'];
         __GAME__.SKINS.forEach(sk=>{
           const keys=Object.keys(skinB(sk.k)).filter(k=>skinB(sk.k)[k]);
@@ -1687,7 +1687,7 @@ with sync_playwright() as p:
           Object.keys(b).forEach(k=>{ if(!OK.includes(k)) bad.push('pet key '+p.k+':'+k); });
           if (!Object.keys(b).length) bad.push('pet no bonus '+p.k);
           S.pets.slots=[p.k,null,null]; S.pets.equipped=p.k;
-          const f=fishStats();
+          const f=treatStats();
           if (b.atk && Math.abs(atkValue()/a0-(1+b.atk))>1e-6) bad.push('pet atk '+p.k);
           if (b.spd && Math.abs(spdValue()/s0-(1+b.spd))>1e-6) bad.push('pet spd '+p.k);
           if (b.gold && Math.abs(goldValue()/g0-(1+b.gold))>1e-6) bad.push('pet gold '+p.k);
@@ -1729,44 +1729,44 @@ with sync_playwright() as p:
     print("\n[39] 치명타 하드캡(75%) 해제 · 100% 초과분 전환")
     close_sheet(pg)
     pg.set_viewport_size({"width": 390, "height": 844}); pg.wait_for_timeout(200)
-    g(pg, """(()=>{const s=__GAME__.S; s.fishSlots=24; syncFishArray(); s.fish=new Array(24).fill(null);
+    g(pg, """(()=>{const s=__GAME__.S; s.treatSlots=24; syncTreatArray(); s.treats=new Array(24).fill(null);
         s.pets={owned:['none'],equipped:'none',slots:[null,null,null],unlocked:1};
         s.skins={owned:['scout','cyber'],slots:[null,null,null],equipped:'scout'};
         __GAME__.Battle.mode='stage'; __GAME__.UI.syncAll();})()""")
-    base = g(pg, "(()=>{const f=fishStats(); return {raw:+f.critRaw.toFixed(4), crit:f.crit, over:f.critOver, dmg:+f.critDmg.toFixed(4)}})()")
-    check("어항 없을 때 기본 치명타 2%", abs(base["raw"] - 0.02) < 1e-9, base)
-    fish_tbl = g(pg, """(()=>{const F=__GAME__.FISH; const c=F.map(f=>f.crit);
+    base = g(pg, "(()=>{const f=treatStats(); return {raw:+f.critRaw.toFixed(4), crit:f.crit, over:f.critOver, dmg:+f.critDmg.toFixed(4)}})()")
+    check("간식 창고 없을 때 기본 치명타 2%", abs(base["raw"] - 0.02) < 1e-9, base)
+    fish_tbl = g(pg, """(()=>{const F=__GAME__.TREATS; const c=F.map(f=>f.crit);
         return {flat75:c.filter(x=>x===0.75).length, mono:c.every((x,i)=>i===0||x>c[i-1]),
                 above:c.filter(x=>x>0.75).length, max:c[c.length-1], n:c.length}})()""")
-    check("어항 치명타에 0.75 고정값 없음", fish_tbl["flat75"] == 0, fish_tbl)
-    check("어항 26등급 치명타 단조 증가(상위 등급도 계속 성장)", fish_tbl["mono"] and fish_tbl["above"] >= 18 and fish_tbl["max"] > 1000, fish_tbl)
-    over = g(pg, """(()=>{const s=__GAME__.S; const keep=s.fish.slice();
-        s.fish=new Array(24).fill(null); s.fish[0]={grade:7};
-        const f=fishStats(); const exp=1+FISH[7].dmg+(0.02+FISH[7].crit-CRIT_MAX)*2;
+    check("간식 창고 치명타에 0.75 고정값 없음", fish_tbl["flat75"] == 0, fish_tbl)
+    check("간식 창고 26등급 치명타 단조 증가(상위 등급도 계속 성장)", fish_tbl["mono"] and fish_tbl["above"] >= 18 and fish_tbl["max"] > 1000, fish_tbl)
+    over = g(pg, """(()=>{const s=__GAME__.S; const keep=s.treats.slice();
+        s.treats=new Array(24).fill(null); s.treats[0]={grade:7};
+        const f=treatStats(); const exp=1+TREATS[7].dmg+(0.02+TREATS[7].crit-CRIT_MAX)*2;
         const out={raw:+f.critRaw.toFixed(6), crit:f.crit, over:+f.critOver.toFixed(6),
           overDmg:+f.overDmg.toFixed(6), dmg:+f.critDmg.toFixed(6), exp:+exp.toFixed(6), k:CRIT_OVER_TO_DMG};
-        s.fish=keep; return out;})()""")
-    check("75% 상한 해제 — 어항 1마리로 100% 초과 달성", over["raw"] > 1.0 and over["crit"] == 1.0, over)
+        s.treats=keep; return out;})()""")
+    check("75% 상한 해제 — 간식 창고 1마리로 100% 초과 달성", over["raw"] > 1.0 and over["crit"] == 1.0, over)
     check("초과분 = (원래 확률 - 100%)", abs(over["over"] - (over["raw"] - 1.0)) < 1e-6, over)
     check("초과분이 치명타 피해로 전환(×2.0)", abs(over["overDmg"] - over["over"] * over["k"]) < 1e-6 and abs(over["dmg"] - over["exp"]) < 1e-5, over)
     shot = g(pg, """(()=>{const B=__GAME__.Battle, S=__GAME__.S; B.mode='stage'; B.enemies.length=0;
-        S.fish=new Array(fishSlots()).fill(null); S.fish[0]={grade:7};
+        S.treats=new Array(treatSlots()).fill(null); S.treats[0]={grade:7};
         const cat={x:B.catX0,y:B.groundY,cool:0,bob:0,recoil:0,flash:0};
         const gun={fam:'pistol',grade:0}; const d0=catDamage(gun);
         let got=null;
         for (let t=0;t<40 && !got;t++){ B.bullets.length=0; cat.cool=0; B.fireCat(cat,gun,0.016);
           const b=B.bullets[B.bullets.length-1]; if(b) got=b; }
-        const f=fishStats();
+        const f=treatStats();
         return {crit:!!(got&&got.crit), ratio:+(got.dmg/d0).toFixed(4), want:+(2*f.critDmg).toFixed(4),
           raw:+f.critRaw.toFixed(3)}})()""")
     check("치명타 100% → 모든 탄환이 치명타로 발동", shot["crit"] is True, shot)
     check("치명타 탄환 = 기본 × 2 × (치명타 피해 + 초과분)", abs(shot["ratio"] - shot["want"]) / max(1e-9, shot["want"]) < 1e-6, shot)
-    # 어항 화면에 확률·초과분 전환 표기 (★급 1마리 장착 상태)
-    g(pg, "(()=>{const s=__GAME__.S; s.fish=new Array(fishSlots()).fill(null); s.fish[0]={grade:7}; __GAME__.UI.syncAll();})()")
-    pg.evaluate("()=>__GAME__.Panel.collect('fish')"); pg.wait_for_timeout(400)
+    # 간식 창고 화면에 확률·초과분 전환 표기 (★급 1마리 장착 상태)
+    g(pg, "(()=>{const s=__GAME__.S; s.treats=new Array(treatSlots()).fill(null); s.treats[0]={grade:7}; __GAME__.UI.syncAll();})()")
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(400)
     ftxt = g(pg, "document.querySelector('#overlay').innerText")
-    check("어항 화면에 100% 초과 전환 안내 표시", "초과분" in ftxt and "발동 100%" in ftxt, ftxt.replace("\n", " ")[:110])
-    check("어항 화면 치명타 확률이 130%로 표기(상한 없음)", "130%" in ftxt, ftxt.replace("\n", " ")[ftxt.find("치명타 확률"):][:60])
+    check("간식 창고 화면에 100% 초과 전환 안내 표시", "초과분" in ftxt and "발동 100%" in ftxt, ftxt.replace("\n", " ")[:110])
+    check("간식 창고 화면 치명타 확률이 130%로 표기(상한 없음)", "130%" in ftxt, ftxt.replace("\n", " ")[ftxt.find("치명타 확률"):][:60])
     pg.screenshot(path=os.path.join(SHOT, "_crit-over.png"))
     close_sheet(pg)
     # 다른 하드캡 — 오프라인 누적 시간 24시간으로 완화
@@ -1898,7 +1898,7 @@ with sync_playwright() as p:
     # 도움말 탭
     g(pg, "document.querySelector('[data-act=\"setTab\"][data-arg=\"help\"]').click()"); pg.wait_for_timeout(400)
     htxt = g(pg, "document.querySelector('#overlay').innerText")
-    check("도움말 5개 주제(스킨·펫·어항·합성·환생) 안내", all(k in htxt for k in ["스킨", "펫", "어항", "합성", "환생"]),
+    check("도움말 5개 주제(스킨·펫·간식 창고·합성·환생) 안내", all(k in htxt for k in ["스킨", "펫", "간식 창고", "합성", "환생"]),
           htxt.replace("\n", " ")[:150])
     check("도움말에 100% 초과 치명타 전환 설명", "초과분" in htxt and "×2" in htxt, "")
     check("도움말에 3슬롯·합산 설명", "3" in htxt and "합산" in htxt, "")
@@ -1919,9 +1919,9 @@ with sync_playwright() as p:
     print("\n[43] 스킨 3슬롯 개별 장착 · 보너스 합산 · 3마리 캔버스 외형")
     close_sheet(pg)
     g(pg, """(()=>{const s=__GAME__.S; s.dia=200000; s.bestStage=99; s.slotsUnlocked=3;
-        s.skins={owned:['scout','ghost','ember','cyber','gold'], slots:['scout',null,null], equipped:'scout'};
+        s.skins={owned:['scout','police','fire','desert','gold'], slots:['scout',null,null], equipped:'scout'};
         s.pets={owned:['none'],equipped:'none',slots:[null,null,null],unlocked:1};
-        s.fish=new Array(fishSlots()).fill(null); s.guns=new Array(500).fill(null);
+        s.treats=new Array(treatSlots()).fill(null); s.guns=new Array(500).fill(null);
         __GAME__.UI.skinSlot=0; __GAME__.UI.syncAll();})()""")
     check("스킨 슬롯 3칸 상수", g(pg, "SKIN_SLOTS_MAX") == 3)
     check("장착 목록이 3칸으로 정규화", g(pg, "JSON.stringify(skinSlotList())") == '["scout",null,null]', g(pg, "JSON.stringify(skinSlotList())"))
@@ -1933,38 +1933,38 @@ with sync_playwright() as p:
     pg.screenshot(path=os.path.join(SHOT, "_skinslots3.png"))
     # 슬롯 2에 고스트, 슬롯 3에 골드 러시 장착
     g(pg, "document.querySelector('[data-act=\"skinSlotSel\"][data-arg=\"1\"]').click()"); pg.wait_for_timeout(250)
-    g(pg, "document.querySelector('[data-act=\"equipSkin\"][data-arg=\"ghost\"]').click()"); pg.wait_for_timeout(350)
+    g(pg, "document.querySelector('[data-act=\"equipSkin\"][data-arg=\"police\"]').click()"); pg.wait_for_timeout(350)
     g(pg, "document.querySelector('[data-act=\"skinSlotSel\"][data-arg=\"2\"]').click()"); pg.wait_for_timeout(250)
     g(pg, "document.querySelector('[data-act=\"equipSkin\"][data-arg=\"gold\"]').click()"); pg.wait_for_timeout(350)
-    check("용병별 서로 다른 스킨 3개 장착", g(pg, "JSON.stringify(skinSlotList())") == '["scout","ghost","gold"]', g(pg, "JSON.stringify(skinSlotList())"))
+    check("용병별 서로 다른 스킨 3개 장착", g(pg, "JSON.stringify(skinSlotList())") == '["scout","police","gold"]', g(pg, "JSON.stringify(skinSlotList())"))
     check("슬롯 카드에 장착 스킨 이름 표시",
-          all(t in g(pg, "document.querySelector('.skinslots').innerText") for t in ["정찰병 하바나", "고스트 캘리코", "골드 러시"]),
+          all(t in g(pg, "document.querySelector('.skinslots').innerText") for t in ["정찰병 시바", "K-9 경찰견", "황금 사령관"]),
           g(pg, "document.querySelector('.skinslots').innerText").replace("\n", " | ")[:100])
     bsum = g(pg, """(()=>{const B=skinBonusSum(); return {atk:+B.atk.toFixed(3), spd:+B.spd.toFixed(3), crit:+(B.crit*100).toFixed(2), gold:+B.gold.toFixed(3)}})()""")
-    check("스킨 3개 보너스 합산(화력 .08+.38 · 골드 .25)", abs(bsum["atk"] - 0.46) < 1e-3 and abs(bsum["gold"] - 0.25) < 1e-3, bsum)
+    check("스킨 3개 보너스 합산(화력 .08+.12+.38 · 골드 .25)", abs(bsum["atk"] - 0.58) < 1e-3 and abs(bsum["gold"] - 0.25) < 1e-3, bsum)
     ratio = g(pg, """(()=>{const s=__GAME__.S; const keep=s.skins.slots.slice();
-        s.skins.slots=[null,null,null]; const a0=atkValue(), g0=goldValue(), c0=fishStats().critRaw;
-        s.skins.slots=keep; return {atk:+(atkValue()/a0).toFixed(3), gold:+(goldValue()/g0).toFixed(3), crit:+(fishStats().critRaw-c0).toFixed(4)}})()""")
-    check("3슬롯 보너스가 실제 화력·골드에 반영", abs(ratio["atk"] - 1.46) < 1e-3 and abs(ratio["gold"] - 1.25) < 1e-3, ratio)
+        s.skins.slots=[null,null,null]; const a0=atkValue(), g0=goldValue(), c0=treatStats().critRaw;
+        s.skins.slots=keep; return {atk:+(atkValue()/a0).toFixed(3), gold:+(goldValue()/g0).toFixed(3), crit:+(treatStats().critRaw-c0).toFixed(4)}})()""")
+    check("3슬롯 보너스가 실제 화력·골드에 반영", abs(ratio["atk"] - 1.58) < 1e-3 and abs(ratio["gold"] - 1.25) < 1e-3, ratio)
     # 치명타 스킨을 슬롯 3에 장착 → 치명타 확률 합산
-    g(pg, "document.querySelector('[data-act=\"equipSkin\"][data-arg=\"cyber\"]').click()"); pg.wait_for_timeout(350)
-    check("슬롯 3을 사이버 사무라이로 교체", g(pg, "JSON.stringify(skinSlotList())") == '["scout","ghost","cyber"]', g(pg, "JSON.stringify(skinSlotList())"))
-    check("스킨 치명타 보너스도 합산(치명타 +4%)", abs(g(pg, "fishStats().critRaw") - 0.02 - 0.04) < 1e-6, g(pg, "fishStats().critRaw"))
+    g(pg, "document.querySelector('[data-act=\"equipSkin\"][data-arg=\"desert\"]').click()"); pg.wait_for_timeout(350)
+    check("슬롯 3을 사막 용병으로 교체", g(pg, "JSON.stringify(skinSlotList())") == '["scout","police","desert"]', g(pg, "JSON.stringify(skinSlotList())"))
+    check("스킨 치명타 보너스도 합산(치명타 +4%)", abs(g(pg, "treatStats().critRaw") - 0.02 - 0.04) < 1e-6, g(pg, "treatStats().critRaw"))
     # 같은 스킨을 여러 용병에게 (중복 허용)
     g(pg, "document.querySelector('[data-act=\"skinSlotSel\"][data-arg=\"2\"]').click()"); pg.wait_for_timeout(250)
-    g(pg, "document.querySelector('[data-act=\"equipSkin\"][data-arg=\"ghost\"]').click()"); pg.wait_for_timeout(350)
-    check("같은 스킨을 두 용병에게 장착 가능", g(pg, "JSON.stringify(skinSlotList())") == '["scout","ghost","ghost"]', g(pg, "JSON.stringify(skinSlotList())"))
-    check("중복 장착 시 보너스도 두 번 합산", abs(g(pg, "skinBonusSum().atk") - 0.16) < 1e-6, g(pg, "skinBonusSum()"))
+    g(pg, "document.querySelector('[data-act=\"equipSkin\"][data-arg=\"police\"]').click()"); pg.wait_for_timeout(350)
+    check("같은 스킨을 두 용병에게 장착 가능", g(pg, "JSON.stringify(skinSlotList())") == '["scout","police","police"]', g(pg, "JSON.stringify(skinSlotList())"))
+    check("중복 장착 시 보너스도 두 번 합산", abs(g(pg, "skinBonusSum().atk") - 0.32) < 1e-6, g(pg, "skinBonusSum()"))
     # 해제
     g(pg, "document.querySelector('[data-act=\"unequipSkin\"][data-arg=\"2\"]').click()"); pg.wait_for_timeout(350)
-    check("슬롯 해제(기본 외형 복귀)", g(pg, "JSON.stringify(skinSlotList())") == '["scout","ghost",null]', g(pg, "JSON.stringify(skinSlotList())"))
-    check("해제 후 보너스 감소(화력 .08만)", abs(g(pg, "skinBonusSum().atk") - 0.08) < 1e-6, g(pg, "skinBonusSum()"))
+    check("슬롯 해제(기본 외형 복귀)", g(pg, "JSON.stringify(skinSlotList())") == '["scout","police",null]', g(pg, "JSON.stringify(skinSlotList())"))
+    check("해제 후 보너스 감소(화력 .20)", abs(g(pg, "skinBonusSum().atk") - 0.20) < 1e-6, g(pg, "skinBonusSum()"))
     pg.screenshot(path=os.path.join(SHOT, "_skinslots-filled.png"))
     # 캔버스 — 용병마다 다른 스킨 hue 적용
     pg.evaluate("()=>{document.querySelector('#overlay').classList.remove('on');}")
     g(pg, """(()=>{const s=__GAME__.S; s.guns=new Array(500).fill(null);
         s.guns[0]={id:'c1',fam:'rifle',grade:12}; s.guns[1]={id:'c2',fam:'smg',grade:10}; s.guns[2]={id:'c3',fam:'laser',grade:8};
-        s.squad=['c1','c2','c3']; s.slotsUnlocked=3; s.skins.slots=['scout','ember','cyber'];
+        s.squad=['c1','c2','c3']; s.slotsUnlocked=3; s.skins.slots=['scout','fire','desert'];
         __GAME__.UI.syncAll(); __GAME__.Battle.paused=false;})()""")
     pg.wait_for_timeout(700)
     cv = g(pg, """(()=>{const B=__GAME__.Battle, S=__GAME__.S;
@@ -1976,18 +1976,18 @@ with sync_playwright() as p:
         const grab=(slots)=>{ S.skins.slots=slots; seen.length=0;
           for (let i=0;i<3;i++){ c2.clearRect(0,0,cv.width,cv.height); B.drawCat(c2,i); }
           return seen.slice(); };
-        const mixed=grab(['scout','ember','cyber']);
+        const mixed=grab(['scout','fire','desert']);
         const same=grab(['scout','scout','scout']);
-        const swapped=grab(['cyber','ember','scout']);
-        S.skins.slots=['scout','ember','cyber'];
+        const swapped=grab(['desert','fire','scout']);
+        S.skins.slots=['scout','fire','desert'];
         c2.drawImage=orig;
         const hue=g=>{const f=skinDef(g); return f&&f.hue?f.hue:0};
-        return {mixed, same, swapped, artKeys:Object.keys(B._outCache).filter(k=>k.indexOf('cat_')===0),
-          hues:[hue('scout'),hue('ember'),hue('cyber')]}})()""")
+        return {mixed, same, swapped, artKeys:Object.keys(B._outCache).filter(k=>k.indexOf('unit_')===0),
+          hues:[hue('scout'),hue('fire'),hue('desert')]}})()""")
     check("캔버스 — 용병 3마리에 각 슬롯 스킨 hue가 개별 적용(필터 3종)", len(set(cv["mixed"])) == 3, cv["mixed"])
     check("캔버스 — 같은 스킨 3개면 같은 필터(대조군)", len(set(cv["same"])) == 1, cv["same"])
-    check("캔버스 — 슬롯 스킨을 바꾸면 그 용병만 색조가 바뀜", "180" in str(cv["swapped"][0]) and cv["swapped"][0] != cv["mixed"][0], cv["swapped"])
-    check("캔버스 — 용병 3종 기본 스프라이트(돌격·저격·중화기) 사용", all(any(k.startswith("cat_"+a) for k in cv["artKeys"]) for a in ("assault","sniper","heavy")), cv["artKeys"])
+    check("캔버스 — 슬롯 스킨을 바꾸면 그 용병만 색조가 바뀜", "45" in str(cv["swapped"][0]) and cv["swapped"][0] != cv["mixed"][0], cv["swapped"])
+    check("캔버스 — 용병 3종 기본 스프라이트(돌격·저격·중화기) 사용", all(any(k.startswith("unit_"+a) for k in cv["artKeys"]) for a in ("assault","sniper","heavy")), cv["artKeys"])
     check("각 슬롯의 hue 값이 서로 다름", len(set(cv["hues"])) == 3, cv["hues"])
     pg.screenshot(path=os.path.join(SHOT, "_skins3-canvas.png"))
     # 분대 슬롯 썸네일에도 스킨 색조
@@ -1995,18 +1995,18 @@ with sync_playwright() as p:
         return Array.from(document.querySelectorAll('.slot .portrait img')).map(im=>im.getAttribute('style')||'')})()""")
     check("분대 슬롯 썸네일에 스킨 hue 적용", len(thumbs) == 3 and all("hue-rotate" in t for t in thumbs), thumbs)
     # 구 세이브 마이그레이션 — equipped 문자열 → 1번 슬롯
-    g(pg, """(()=>{const S=__GAME__.S; S.skins={owned:['scout','ghost','venom'], equipped:'venom'}; save();})()""")
+    g(pg, """(()=>{const S=__GAME__.S; S.skins={owned:['scout','police','jungle'], equipped:'jungle'}; save();})()""")
     pg.reload(); pg.wait_for_function("() => document.documentElement.dataset.ready === '1'", timeout=15000)
     pg.wait_for_timeout(500); close_sheet(pg)
     mig2 = g(pg, "(()=>{const s=__GAME__.S.skins; return {slots:s.slots, eq:s.equipped}})()")
-    check("구 세이브 skins.equipped → 1번 용병 슬롯 자동 마이그레이션", mig2["slots"] == ["venom", None, None], mig2)
+    check("구 세이브 skins.equipped → 1번 용병 슬롯 자동 마이그레이션", mig2["slots"] == ["jungle", None, None], mig2)
     check("마이그레이션 후에도 보너스 적용", abs(g(pg, "skinBonusSum().atk") - 0.20) < 1e-6, g(pg, "skinBonusSum()"))
     # 3슬롯 저장 유지
-    g(pg, """(()=>{const S=__GAME__.S; S.skins={owned:['scout','ghost','ember','cyber'], slots:['ghost','ember','cyber'], equipped:'ghost'};
+    g(pg, """(()=>{const S=__GAME__.S; S.skins={owned:['scout','fire','desert','snow'], slots:['scout','fire','desert'], equipped:'scout'};
         __GAME__.UI.syncAll(); save();})()""")
     pg.reload(); pg.wait_for_function("() => document.documentElement.dataset.ready === '1'", timeout=15000)
     pg.wait_for_timeout(500); close_sheet(pg)
-    check("새로고침 후 스킨 3슬롯 유지", g(pg, "JSON.stringify(skinSlotList())") == '["ghost","ember","cyber"]', g(pg, "JSON.stringify(skinSlotList())"))
+    check("새로고침 후 스킨 3슬롯 유지", g(pg, "JSON.stringify(skinSlotList())") == '["scout","fire","desert"]', g(pg, "JSON.stringify(skinSlotList())"))
     check("3슬롯 합산 보너스 유지(화력 .08+.16+.45)", abs(g(pg, "skinBonusSum().atk") - 0.69) < 1e-6, g(pg, "skinBonusSum()"))
 
     # ---------------- 27. 상점 SKU · 5만/10만 다이아 · 결제 브리지 · 재화 아이콘 ----------------
@@ -2019,7 +2019,7 @@ with sync_playwright() as p:
       const cons=O.filter(k=>M[k].kind==='consumable');
       const per=cons.map(k=>+(M[k].grant/(parseInt(M[k].price.replace(/[^0-9]/g,''),10))*1000).toFixed(1));
       return {count:O.length, ids:O, kinds:O.map(k=>M[k].kind), per,
-        newPacks:O.filter(k=>['catm_dia_20000','catm_dia_40000'].indexOf(k)>=0).map(k=>[M[k].name,M[k].price,M[k].grant]),
+        newPacks:O.filter(k=>['catm_dia_20000','catm_dia_40000'].indexOf(k)>=0).map(k=>[M[k].nm.ko,M[k].price,M[k].grant]),
         skuOk:O.every(k=>/^catm_[a-z0-9_]+$/.test(k)),
         unique:new Set(O).size===O.length};})()""")
     check("상점 상품 7종 · SKU ID 규칙·중복 없음", meta["count"] == 7 and meta["skuOk"] and meta["unique"], meta["ids"])
@@ -2044,7 +2044,7 @@ with sync_playwright() as p:
       const G=['◆','💵','💰','💠','🪙'], out={};
       const scan=()=>{const ov=document.querySelector('#overlay');return ov.classList.contains('on')?ov.innerText:'';};
       for(const t of ['battle','armory','collect','mission','shop']){ __GAME__.UI.switchTab(t); out[t]=G.filter(x=>scan().includes(x)).join(''); }
-      __GAME__.Panel.collect('fish'); out.fish=G.filter(x=>scan().includes(x)).join('');
+      __GAME__.Panel.collect('treat'); out.fish=G.filter(x=>scan().includes(x)).join('');
       __GAME__.Panel.collect('pet'); out.pet=G.filter(x=>scan().includes(x)).join('');
       __GAME__.Panel.prestige(); out.prestige=G.filter(x=>scan().includes(x)).join('');
       __GAME__.Panel.armory(); out.pull=G.filter(x=>scan().includes(x)).join('');
@@ -2148,6 +2148,79 @@ with sync_playwright() as p:
     check("모의 결제 승인 → 40,000 지급 · 상점 유지", g(pg, "__GAME__.S.dia") == 40000, g(pg, "__GAME__.S.dia"))
     pg.screenshot(path=os.path.join(SHOT, "27-shop-new-packs.png"))
     close_sheet(pg)
+
+    # ---------------- 44. 신 콘셉트 — 시바·코기 댕댕이 특공대 ----------------
+    print("\n[44] 신 콘셉트 · 캐릭터/브랜딩/간식 창고/스킨")
+    close_sheet(pg)
+    meta = g(pg, """(()=>{
+      const T=__GAME__.TREATS, S=__GAME__.SKINS;
+      return {treats:T.length, treatNames:T.map(x=>x.nm.ko), treatIcons:T.map(x=>x.ic),
+        skins:S.length, skinNames:S.map(x=>x.nm.ko),
+        brand:document.title, treathd:__GAME__.t('간식 창고'), titleKey:__GAME__.t('택티컬 댕댕 특공대')};})()""")
+    check("캐릭터 3종 에셋(시바·코기·블랙탄) 로드", g(pg, """new Promise(r=>{
+        const L=['assets/unit-shiba.png','assets/unit-corgi.png','assets/unit-sniper.png']; let n=0, ok=0;
+        L.forEach(p=>{const i=new Image(); i.onload=()=>{ok+=i.naturalWidth>0; if(++n===L.length) r(ok===3);};
+          i.onerror=()=>{if(++n===L.length) r(false);}; i.src=p;});})"""))
+    check("스플래시 캐릭터 3종이 새 스프라이트", g(pg, "Array.from(document.querySelectorAll('.sp-cat')).every(i=>/assets\\/unit-(shiba|corgi|sniper)\\.png/.test(i.getAttribute('src')))"))
+    check("게임 타이틀 = 택티컬 댕댕 특공대", "택티컬 댕댕 특공대" in (meta["brand"] or "") and meta["titleKey"] == "택티컬 댕댕 특공대", meta["brand"])
+    check("간식 창고 26등급 구성", meta["treats"] == 26, meta["treats"])
+    check("간식 이름 26종 모두 고유", len(set(meta["treatNames"])) == 26, meta["treatNames"][:5])
+    check("간식 1등급=개껌 · 최고=신화의 황금 뼈다귀", meta["treatNames"][0] == "개껌" and meta["treatNames"][25] == "신화의 황금 뼈다귀", [meta["treatNames"][0], meta["treatNames"][25]])
+    check("간식 아이콘 심볼 14종 정의", g(pg, "document.querySelectorAll('symbol[id^=ic-treat-]').length") >= 14,
+          g(pg, "document.querySelectorAll('symbol[id^=ic-treat-]').length"))
+    check("모든 간식 등급에 아이콘 심볼 매핑", g(pg, "(()=>{const T=__GAME__.TREATS; return T.every(x=>!!document.getElementById('ic-treat-'+x.ic))})()"))
+    check("스킨 18종 · 이름 모두 고유", meta["skins"] == 18 and len(set(meta["skinNames"])) == 18, meta["skinNames"][:4])
+    check("스킨 이름에 고양이 표현 없음", not any(('고양이' in n or '냥용병' in n or '캣' in n) for n in meta["skinNames"]), meta["skinNames"])
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(400)
+    tt = g(pg, "document.querySelector('#overlay').innerText")
+    check("수집 화면 = 간식 창고(물고기·어항 없음)", "간식 창고" in tt and "어항" not in tt and "물고기" not in tt, tt[:80])
+    close_sheet(pg)
+    g(pg, "__GAME__.UI.switchTab('battle')")
+    check("HUD·탭에 고양이 표현 없음", not any(w in g(pg, "document.body.innerText") for w in ["냥용병", "고양이", "어항", "물고기"]),
+          g(pg, "document.body.innerText")[:60])
+
+    # ---------------- 45. 4개국어(i18n) · OS 언어 자동 감지 ----------------
+    print("\n[45] 4개국어 전환 · 저장 · OS 감지")
+    check("지원 언어 4종(ko/en/ja/zh)", g(pg, "JSON.stringify(__GAME__.LANGS.map(l=>l.k))") == '["ko","en","ja","zh"]',
+          g(pg, "JSON.stringify(__GAME__.LANGS)"))
+    def setlang(code):
+        g(pg, "__GAME__.ACTIONS.setLang('%s')" % code); pg.wait_for_timeout(500)
+    setlang("en")
+    ui = g(pg, "({tab:document.querySelector('[data-tab=battle]').innerText.trim(), atk:document.querySelector('.stat .stitle').innerText.trim(), hud:document.querySelector('#mapName').innerText.trim(), shop:__GAME__.t('상점'), lang:LANG})")
+    check("English 전환 — 탭/HUD/스탯", ui["tab"] == "Battle" and "Firepower" in ui["atk"] and "Jungle" in ui["hud"] and ui["lang"] == "en", ui)
+    check("English — 저장(localStorage tps_lang_v1)", g(pg, "localStorage.getItem('tps_lang_v1')") == "en")
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(400)
+    en_txt = g(pg, "document.querySelector('#overlay').innerText")
+    check("English — 간식 창고 화면(Treat Box)", "Treat Box" in en_txt and "4/" not in en_txt[:0] and "칸" not in en_txt, en_txt[:80])
+    close_sheet(pg)
+    check("English 화면에 한글 잔여 없음", not any('\uac00' <= ch <= '\ud7a3' for ch in g(pg, "document.body.innerText")),
+          [l for l in g(pg, "document.body.innerText").split("\n") if any('\uac00' <= c <= '\ud7a3' for c in l)][:3])
+    setlang("ja")
+    jp = g(pg, "({tab:document.querySelector('[data-tab=battle]').innerText.trim(), box:__GAME__.t('간식 창고'), lang:LANG})")
+    check("日本語 전환 — 전투/おやつ倉庫", jp["tab"] == "戦闘" and jp["box"] == "おやつ倉庫" and jp["lang"] == "ja", jp)
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(350)
+    check("日本語 — おやつ倉庫 화면", "おやつ倉庫" in g(pg, "document.querySelector('#overlay').innerText"))
+    close_sheet(pg)
+    setlang("zh")
+    zh = g(pg, "({tab:document.querySelector('[data-tab=battle]').innerText.trim(), box:__GAME__.t('간식 창고'), lang:LANG})")
+    check("简体中文 전환 — 战斗/零食仓库", zh["tab"] == "战斗" and zh["box"] == "零食仓库" and zh["lang"] == "zh", zh)
+    pg.evaluate("()=>__GAME__.Panel.collect('treat')"); pg.wait_for_timeout(350)
+    check("简体中文 — 零食仓库 화면", "零食仓库" in g(pg, "document.querySelector('#overlay').innerText"))
+    close_sheet(pg)
+    pg.reload(); pg.wait_for_function("() => document.documentElement.dataset.ready === '1'", timeout=15000)
+    pg.wait_for_timeout(500); close_sheet(pg)
+    check("새로고침 후 선택 언어 유지(zh)", g(pg, "LANG") == "zh" and g(pg, "document.documentElement.lang") == "zh", g(pg, "LANG"))
+    setlang("ko")
+    check("한국어 복귀 — 전투/간식 창고", g(pg, "document.querySelector('[data-tab=battle]').innerText.trim()") == "전투" and g(pg, "__GAME__.t('간식 창고')") == "간식 창고")
+
+    # OS 언어 자동 감지 — 저장값 없는 새 컨텍스트
+    for loc, want in [("en-US", "en"), ("ja-JP", "ja"), ("zh-CN", "zh"), ("ko-KR", "ko"), ("fr-FR", "en")]:
+        c2 = browser.new_context(viewport={"width": 390, "height": 844}, locale=loc)
+        p2 = c2.new_page()
+        p2.goto(URL); p2.wait_for_function("() => document.documentElement.dataset.ready === '1'", timeout=15000)
+        got = p2.evaluate("LANG")
+        check(f"OS 언어 감지 {loc} → {want}", got == want, got)
+        c2.close()
 
     # ---------------- 최종 에러 확인 ----------------
     print("\n[16] 콘솔 에러 최종 점검")
