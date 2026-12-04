@@ -1,0 +1,184 @@
+name: Build Android APK / AAB
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      build_release:
+        description: "서명된 Release AAB까지 빌드 (KEYSTORE_BASE64 시크릿 필요)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build web bundle (index.html + assets -> www/)
+        run: npm run build:web
+
+      - name: Add Android platform (first run only)
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
+      - name: Capacitor sync
+        run: npx cap sync android
+
+      - name: Set app label / inject AdMob App ID
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+        run: |
+          APPID="${ADMOB_APP_ID:-ca-app-pub-3940256099942544~3347511713}"
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          if ! grep -q "com.google.android.gms.ads.APPLICATION_ID" "$MANIFEST"; then
+            sed -i "//i\\        " "$MANIFEST"
+          fi
+          grep -n "APPLICATION_ID" "$MANIFEST" || true
+
+      - name: Add native bridge dependencies (Billing + AdMob)
+        run: |
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          dependencies {
+              implementation 'com.android.billingclient:billing:7.1.1'
+              implementation 'com.google.android.gms:play-services-ads:23.6.0'
+          }
+          GRADLE
+          echo "billing + ads dependencies appended"
+
+      - name: Copy native bridges (Store / AdMob)
+        run: |
+          DEST=android/app/src/main/java/com/jinsea83/catmercenary
+          for f in StoreBridge AdMobBridge; do
+            if [ -f "android-native/$f.java" ] && [ -d "$DEST" ]; then
+              cp "android-native/$f.java" "$DEST/"
+              echo "$f.java copied"
+            else
+              echo "skip: android-native/$f.java 또는 java 패키지 폴더 없음"
+            fi
+          done
+
+      - name: Attach bridges in MainActivity
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('android/app/src/main/java/com/jinsea83/catmercenary/MainActivity.java')
+          s = p.read_text()
+          if 'StoreBridge.attach' in s:
+              print('already attached')
+              raise SystemExit
+          def repl(m):
+              ind = m.group(1)
+              return m.group(0) + (
+                  "\n" + ind + "try {\n"
+                  + ind + "    if (getBridge() != null && getBridge().getWebView() != null) {\n"
+                  + ind + "        StoreBridge.attach(this, getBridge().getWebView());\n"
+                  + ind + "        AdMobBridge.attach(this, getBridge().getWebView());\n"
+                  + ind + "    }\n"
+                  + ind + "} catch (Throwable ignored) { }")
+          s2, n = re.subn(r'(\s*)super\.onCreate\(savedInstanceState\);', repl, s, count=1)
+          if n == 0:
+              print('WARN: super.onCreate not found — bridge attach 수동 필요')
+              raise SystemExit(0)
+          p.write_text(s2)
+          print('bridges attached')
+          PY
+
+      - name: Assemble Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: cat-mercenary-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      # ---------- Release (서명) ----------
+      - name: Decode keystore
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.build_release) || secrets.KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+            echo "keystore ready"
+          else
+            echo "KEYSTORE_BASE64 없음 — 릴리스 서명 단계 건너뜀"
+            exit 0
+          fi
+
+      - name: Configure release signing
+        env:
+          KS_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KS_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ ! -f android/app/release.keystore ]; then echo "no keystore"; exit 0; fi
+          python3 - <<'PY'
+          import os, re, pathlib
+          p = pathlib.Path('android/app/build.gradle')
+          s = p.read_text()
+          if 'release.keystore' in s:
+              print('signing already configured'); raise SystemExit
+          cfg = '''
+          signingConfigs {
+              release {
+                  storeFile file("release.keystore")
+                  storePassword System.getenv("KS_PASSWORD")
+                  keyAlias System.getenv("KS_ALIAS")
+                  keyPassword System.getenv("KS_KEY_PASSWORD")
+              }
+          }
+          '''
+          s = re.sub(r'(android\s*\{)', r'\1\n' + cfg, s, count=1)
+          s = s.replace('buildTypes {', 'buildTypes {\n        release {\n            signingConfig signingConfigs.release\n            minifyEnabled false\n        }', 1)
+          p.write_text(s)
+          print('signing config injected')
+          PY
+
+      - name: Assemble Release AAB
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.build_release) || secrets.KEYSTORE_BASE64 != '' }}
+        env:
+          KS_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KS_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ ! -f android/app/release.keystore ]; then echo "no keystore — skip"; exit 0; fi
+          cd android && ./gradlew bundleRelease --no-daemon --stacktrace
+
+      - name: Upload Release AAB
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.build_release) || secrets.KEYSTORE_BASE64 != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cat-mercenary-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: warn
