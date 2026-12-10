@@ -62,7 +62,8 @@ fi
 # ---------------------------------------------------------------- 4) 앱 아이콘
 if [ -f assets/app-icon.png ]; then
   echo "== 런처 아이콘 생성 (assets/app-icon.png)"
-  python3 -c "import PIL" 2>/dev/null || pip install --quiet --disable-pip-version-check pillow
+  python3 -c "import PIL" 2>/dev/null || pip install --quiet --disable-pip-version-check pillow \
+    || pip install --quiet --break-system-packages pillow
   python3 scripts/make_icons.py || echo "!! 아이콘 생성 실패 — 템플릿 기본 아이콘으로 빌드합니다"
   ls android/app/src/main/res/mipmap-xxxhdpi/ || true
 fi
