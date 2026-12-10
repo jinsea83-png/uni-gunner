@@ -83,7 +83,7 @@ const Battle = {
   start() { this.paused = false; },
   resetStage() {
     this.enemies.length = 0; this.bullets.length = 0; this.nums.length = 0;
-    this.spawned = 0; this.kills = 0; this.killsNeed = 6 + Math.min(6, Math.floor(S.stage / 5));
+    this.spawned = 0; this.kills = 0; this.killsNeed = 6 + Math.min(4, Math.floor(S.stage / 5));
     this.boss = null;
     if (S.stage % 5 === 0) { this.killsNeed = 1; }
     // HUD(진행 바·%)가 읽는 세이브 값과 동기화
@@ -118,8 +118,14 @@ const Battle = {
   },
 
   /* ---------- 스폰 ---------- */
-  stageHp() { return safeNum(Math.max(420 * Math.pow(1.72, S.stage - 1), squadDps() * 1.9)); },
-  stageGold() { return safeNum(55 * Math.pow(1.58, S.stage - 1)); },
+  /* 적 체력에 처치 시간 하한(1.9초)·상한(3.6초)을 둔다 — 무과금이 스탯 강화를 놓쳐도
+     스테이지가 막히지 않고, 반대로 성장이 빨라도 템포가 무너지지 않는다. (game1.js 정책 상수) */
+  stageHp() {
+    const base = STAGE_HP_BASE * Math.pow(STAGE_HP_GROW, S.stage - 1);
+    const dps = Math.max(1, squadDps());
+    return safeNum(Math.min(Math.max(base, dps * HP_MIN_S), dps * HP_MAX_S));
+  },
+  stageGold() { return safeNum(STAGE_GOLD_BASE * Math.pow(STAGE_GOLD_GROW, S.stage - 1)); },
 
   spawnTree() {
     const boss = S.stage % 5 === 0 && this.spawned === 0;
@@ -148,7 +154,12 @@ const Battle = {
   artScale(e) { return this.sizeK * (e && e.scale ? e.scale : 1); },
   spawnBoss(fromTimed) {
     const lvl = Math.max(1, Math.floor(S.stage / 5));
-    const maxHp = safeNum(fromTimed ? Math.max(2000 * Math.pow(1.6, S.stage - 1), squadDps() * 55) : this.stageHp() * 26);
+    const dps = Math.max(1, squadDps());
+    /* 스테이지 보스 : 일반 적의 14배(예전 26배) + DPS 44초 상한 → 5스테이지마다 오는 벽을 낮춘다
+       1분 보스전   : 60초 안에 잡을 수 있도록 DPS 42초분(예전 55초분) */
+    const maxHp = safeNum(fromTimed
+      ? Math.max(2000 * Math.pow(1.6, S.stage - 1), dps * 42)
+      : Math.min(this.stageHp() * BOSS_HP_MUL, dps * BOSS_HP_MAX_S));
     this.bossMaxHp = maxHp;
     this.spawned++;
     this.boss = {
@@ -186,16 +197,32 @@ const Battle = {
 
   fireCat(cat, gun, dt) {
     const f = FAMS[gun.fam], gr = GRADES[gun.grade];
-    const shotsPerSec = (spdValue() / 100) / f.rate;
+    /* 연사 상한(초당 120발) — 프레임당 1발만 쏘면 60발/초가 실제 상한이 되어
+       명목 DPS로 잡은 적 체력(1.9초분)을 실제로 깎지 못해 스테이지가 영구히 막혔다.
+       상한을 넘는 연사는 1발 피해 배율로 전환해 성장이 버려지지 않게 한다. */
+    const fr = gunFireRate(gun);
+    const interval = 1 / fr.rate;
     cat.cool -= dt;
     if (cat.cool > 0) return;
-    cat.cool += 1 / shotsPerSec;
-    if (cat.cool < -0.5) cat.cool = 0;
+    cat.recoil = 1; cat.flash = 0.09;
+    // 이번 프레임 첫 발 + 밀린 만큼 최대 SHOT_MAX_PER_FRAME발까지
+    this.shootOnce(cat, gun, f, gr, fr.overMul);
+    cat.cool += interval;
+    let fired = 1;
+    while (cat.cool < 0 && fired < SHOT_MAX_PER_FRAME) {
+      this.shootOnce(cat, gun, f, gr, fr.overMul);
+      cat.cool += interval;
+      fired++;
+    }
+    if (cat.cool < -interval * SHOT_MAX_PER_FRAME) cat.cool = 0;
+  },
+
+  /* 탄환 1회 발사 — 연사 상한 초과분(overMul)을 1발 피해에 곱해 넣는다 */
+  shootOnce(cat, gun, f, gr, overMul) {
     const target = this.nearestTarget(cat.x);
     const mx = cat.x + this.catW * 0.44, my = cat.y - this.catH * 0.60 + Math.sin(this.t * 2 + cat.bob) * 2;
-    cat.recoil = 1; cat.flash = 0.09;
     SFX.shot(gr.fx, gun.fam);
-    const baseDmg = catDamage(gun);
+    const baseDmg = catDamage(gun) * (overMul || 1);
     const critInfo = treatStats();
     const n = f.hitscan ? 1 : f.pellets;
     for (let p = 0; p < n; p++) {

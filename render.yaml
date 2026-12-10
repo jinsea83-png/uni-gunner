@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: uni-gunner
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /data
+    # 계정·세이브를 재시작 뒤에도 남기려면 Render Disk 가 필요합니다(유료 플랜).
+    # 무료 플랜에서는 디스크가 없어 재배포 때 세이브가 지워집니다.
+    # disk:
+    #   name: uni-gunner-data
+    #   mountPath: /data
+    #   sizeGB: 1

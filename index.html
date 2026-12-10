@@ -349,6 +349,14 @@ body{
 .btn.ghost{background:#16232d;}
 .btn.pri2{border-color:#7de3c3;background:linear-gradient(180deg,#1d3b34,#122722);color:#b8ffe9;box-shadow:0 2px 9px rgba(60,220,180,.18);}
 .btn:disabled{opacity:.55;filter:saturate(.55);cursor:default;}
+/* 쿨타임 실시간 카운트다운 — 버튼 안에서 남은 시간이 매초 줄어든다 */
+.btn.cooling{flex-direction:column;gap:1px;line-height:1.1;padding:6px 10px;min-height:46px;}
+.btn.cooling .cdlbl{font-size:10px;font-weight:800;letter-spacing:.02em;opacity:.9;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.btn.cooling .cdtime{font-size:15px;font-weight:900;letter-spacing:.05em;color:#ffd166;font-variant-numeric:tabular-nums;}
+.btn.cooling:disabled{opacity:.9;filter:none;}
+.mini.cooling{font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+.mini.cooling .cdtime{color:#ffe08a;}
+.mini.cooling:disabled{opacity:.85;filter:none;}
 .btn.wide{width:100%;}
 .row{display:flex;align-items:center;gap:9px;}
 .row .grow{flex:1;min-width:0;}
@@ -443,15 +451,27 @@ body{
 .card .cg{font-size:9.5px;color:#c7d4e0;}
 /* aquarium */
 .treatgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+/* 좁은 화면에서도 간식 뽑기 버튼 3개가 한 줄에 들어가도록 */
+@media (max-width:379px){
+  .treatbtns .btn{font-size:12px;padding:11px 6px;gap:4px;white-space:nowrap;}
+  .treatbtns .btn .ico{height:19px;}
+}
 .treatcell{
-  aspect-ratio:1/1;border-radius:11px;border:1.5px solid rgba(148,180,210,.22);position:relative;overflow:hidden;
+  aspect-ratio:1/1.1;border-radius:11px;border:1.5px solid rgba(148,180,210,.22);position:relative;overflow:hidden;
   background:radial-gradient(circle at 50% 30%, #173a4c, #08131a 75%);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:4px 4px 0;box-sizing:border-box;
 }
 .treatcell.empty{border-style:dashed;border-color:rgba(148,180,210,.16);}
 .treatcell.sel{border-color:#6fe3ff;box-shadow:0 0 12px rgba(111,227,255,.55);}
 .treatcell svg{width:76%;height:76%;}
-.treatcell .fl{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:9.5px;font-weight:900;text-shadow:0 1px 2px #000;}
+.treatcell .tart{width:100%;height:0;flex:1 1 auto;min-height:0;object-fit:contain;padding:2px 5px;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));pointer-events:none;}
+.treatcell.sel .tart{filter:drop-shadow(0 0 7px rgba(111,227,255,.75)) drop-shadow(0 2px 4px rgba(0,0,0,.5));}
+.item .ic.tart-ic{background:radial-gradient(circle at 50% 32%, #173a4c, #08131a 78%);}
+.item .ic .tart{width:100%;height:100%;object-fit:contain;padding:2px;box-sizing:border-box;}
+.treatcell .fl{position:relative;width:100%;text-align:center;font-size:9.5px;line-height:1.08;font-weight:900;
+  padding:1px 0 3px;text-shadow:0 1px 2px #000;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;}
 /* pet slots */
 .petslots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
 .petslot{
@@ -520,6 +540,21 @@ body{
   .tab{font-size:11.5px;gap:2px;}
   .tab svg{width:21px;height:21px;}
 }
+
+/* ============ 계정 · 클라우드 세이브 ============ */
+.acctbtn{position:relative;}
+.acctbtn .st{position:absolute;right:1px;bottom:1px;width:8px;height:8px;border-radius:50%;background:#94a3b8;border:1.5px solid #111b24;box-shadow:0 0 4px rgba(0,0,0,.7);}
+.acctbtn.acct-on .st{background:#34d399;}
+.acctbtn.acct-off .st{background:#ffb020;}
+.acct_in{display:block;width:100%;margin:3px 0;padding:9px 10px;border-radius:9px;border:1.5px solid rgba(148,180,210,.4);background:#0f1a22;color:#f8fafc;font-size:13px;font-weight:700;font-family:inherit;-webkit-appearance:none;appearance:none;}
+.acct_in:focus{outline:none;border-color:#ffb020;}
+.acct_in::placeholder{color:#8296a8;font-weight:600;font-size:12px;}
+.acct_note{font-size:11.5px;line-height:1.55;color:#bfe6ff;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:9px;padding:8px 9px;margin:6px 0;}
+.acct_note.warn{color:#ffe6b3;background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.4);}
+.acct_head h3{font-size:15px;}
+.acctsheet{max-height:86vh;display:flex;flex-direction:column;overflow:hidden;}
+.acctsheet .shead{flex:0 0 auto;}
+.acctsheet .sbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
 </style>
 </head>
 <body>
@@ -595,6 +630,7 @@ body{
     <button class="iconbtn" id="btnSettings" data-i18n-title="설정 · 도움말" title="설정 · 도움말" aria-label="설정 및 도움말">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:currentColor;stroke:none" d="M19.14 12.94a7.4 7.4 0 000-1.88l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.61-.22l-2.39.96a7.3 7.3 0 00-1.62-.94l-.36-2.54a.5.5 0 00-.5-.42h-3.84a.5.5 0 00-.5.42l-.36 2.54c-.58.24-1.12.55-1.62.94l-2.39-.96a.5.5 0 00-.61.22L2.71 8.84a.5.5 0 00.12.64l2.03 1.58a7.4 7.4 0 000 1.88L2.83 14.5a.5.5 0 00-.12.64l1.92 3.32c.13.22.39.31.61.22l2.39-.96c.5.39 1.04.7 1.62.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.58-.24 1.12-.55 1.62-.94l2.39.96c.22.09.48 0 .61-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.03-1.56zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/></svg>
     </button>
+    <button class="iconbtn acctbtn" id="btnAccount" data-i18n-title="계정 · 클라우드 세이브" title="계정 · 클라우드 세이브" aria-label="계정 및 클라우드 세이브"><svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:currentColor;stroke:none" d="M12 11.6a4.1 4.1 0 100-8.2 4.1 4.1 0 000 8.2zm0 1.9c-3.8 0-6.9 2-6.9 4.6 0 .8.6 1.3 1.3 1.3h11.2c.7 0 1.3-.5 1.3-1.3 0-2.6-3.1-4.6-6.9-4.6z"/></svg><span class="st"></span></button>
     <div class="stagepill">
       <b id="stageLabel">STAGE 1-1</b>
       <div class="pbar"><i id="stageBar"></i></div>
@@ -677,6 +713,7 @@ body{
   <div id="dragGhost"></div>
   <div id="overlay"></div>
 </div>
+<script src="config.js"></script>
 <script>
 /* 자동 생성 — tools/build_dict.py (key = 한국어 원문, value = [en, ja, zh]) */
 const TXT = {
@@ -1056,11 +1093,85 @@ const TXT = {
 "자동합성": ["Auto-Merge", "自動合成", "自动合成"],
 "같은 등급·같은 종류 무기를 연쇄 합성": ["Chain-merge same grade and type weapons", "同じ等級・同じ種類の武器を連続合成", "连锁合成同等级同种类武器"],
 "광고 제거 패스로 이 배너를 끌 수 있어요": ["Turn off this banner with the No-Ads Pass", "広告なしパスでこのバナーを消せます", "购买免广告通行证即可关闭此横幅"],
+" 은(는) 이미 용병 ": [" is already on merc ", " はすでに傭兵", " 已在佣兵"],
+"번 슬롯에 장착 중입니다": [" — one skin can only be worn by one mercenary", "番スロットに装備中です", "号槽位装备中"],
+" 해금 · 이미 용병 ": [" unlocked · already equipped on merc ", " 解放・すでに傭兵", " 已解锁 · 已在佣兵"],
+"번 슬롯에 장착 중": [" slot", "番スロットに装備中", "号槽位装备中"],
+" 장착 중": [" equipped", " 装備中", " 装备中"],
 "전투": ["Battle", "戦闘", "战斗"],
 "무기": ["Armory", "武器", "武器"],
 "택티컬 댕댕 특공대": ["Tactical Puppy Squad", "タクティカル・わんこ特攻隊", "战术柴犬特攻队"],
 "PUPPY SQUAD : IDLE GUNNER": ["PUPPY SQUAD : IDLE GUNNER", "わんこ特攻隊：放置ガンナー", "柴犬特攻队：放置枪手"],
 "끄기": ["Off", "オフ", "关闭"],
+"타이틀 화면 다시 보기": ["Replay Title Screen", "タイトル画面を再生", "重播标题画面"],
+"타이틀 · 로딩 화면을 처음부터 다시 재생합니다": ["Replays the title and loading screen from the start", "タイトル・ローディング画面を最初から再生し直します", "从头重新播放标题与加载画面"],
+"다시 보기": ["Replay", "再生", "重播"],
+"계정": ["Account", "アカウント", "账号"],
+"클라우드 세이브": ["Cloud Save", "クラウドセーブ", "云端存档"],
+"계정 · 클라우드 세이브": ["Account · Cloud Save", "アカウント・クラウドセーブ", "账号 · 云端存档"],
+"기기 세이브를 계정에 연결합니다": ["Link this device's save to your account", "端末のセーブをアカウントに接続します", "将本机存档关联到账号"],
+"서버 연결": ["Server", "サーバー接続", "服务器连接"],
+"확인": ["Check", "確認", "检查"],
+"열기": ["Open", "開く", "打开"],
+"로그인": ["Sign in", "ログイン", "登录"],
+"회원가입": ["Sign up", "新規登録", "注册"],
+"로그아웃": ["Sign out", "ログアウト", "退出登录"],
+"아이디": ["ID", "ID", "账号"],
+"비밀번호": ["Password", "パスワード", "密码"],
+"아이디 (영문 소문자·숫자 3~20자)": ["ID (lowercase letters/numbers, 3–20)", "ID（英小文字・数字3〜20）", "账号（小写字母/数字 3-20）"],
+"비밀번호 (6자 이상)": ["Password (6+ characters)", "パスワード（6文字以上）", "密码（6位以上）"],
+"로그인 · 회원가입": ["Sign in / Sign up", "ログイン・新規登録", "登录 / 注册"],
+"게스트로 계속하기": ["Continue as guest", "ゲストで続ける", "以游客身份继续"],
+"게스트로 계속합니다 · 진행은 이 기기에 저장됩니다": ["Continuing as guest · progress is saved on this device", "ゲストで続けます・進行はこの端末に保存されます", "以游客身份继续 · 进度保存在本机"],
+"게스트로 플레이한 기록은 로그인하면 그대로 계정에 올라갑니다. 계정을 만들면 다른 기기에서도 같은 진행을 이어서 할 수 있습니다.": ["Guest progress is uploaded to your account when you sign in. With an account you can continue on another device.", "ゲストの進行はログインするとそのままアカウントに保存されます。アカウントを作れば別の端末でも続きから遊べます。", "游客进度在登录后会保存到账号。创建账号后可在其他设备继续。"],
+"지금 동기화": ["Sync now", "今すぐ同期", "立即同步"],
+"동기화 완료": ["Synced", "同期完了", "同步完成"],
+"동기화 중...": ["Syncing...", "同期中...", "同步中..."],
+"동기화됨": ["Synced", "同期済み", "已同步"],
+"동기화 필요": ["Sync needed", "同期が必要", "需要同步"],
+"로그인 상태": ["Signed in", "ログイン中", "已登录"],
+"마지막 동기화": ["Last sync", "最終同期", "上次同步"],
+"게스트 (이 기기에만 저장)": ["Guest · saved on this device only", "ゲスト（この端末のみ）", "游客（仅本机）"],
+"오프라인": ["Offline", "オフライン", "离线"],
+"오프라인 · 기기에 저장 중": ["Offline · saving on device", "オフライン・端末に保存中", "离线 · 保存在本机"],
+"이 기기 세이브를 서버로 올리기": ["Upload this device's save", "この端末のセーブをサーバーへ", "将本机存档上传"],
+"지금 이 기기의 진행으로 서버 세이브를 바꿉니다": ["Replaces the server save with this device's progress", "この端末の進行でサーバーセーブを置き換えます", "用本机进度替换服务器存档"],
+"서버 세이브 불러오기": ["Load server save", "サーバーセーブを読み込む", "载入服务器存档"],
+"서버에 저장된 진행으로 이 기기를 맞춥니다": ["Matches this device to the server save", "サーバーの進行にこの端末を合わせます", "让本机与服务器进度一致"],
+"이 기기 세이브로 덮어쓰기": ["Overwrite with this device's save", "この端末のセーブで上書き", "用本机存档覆盖"],
+"올리기": ["Upload", "アップロード", "上传"],
+"불러오기": ["Load", "読み込む", "载入"],
+"다른 기기에서 더 최근 저장이 있습니다": ["A newer save exists on another device", "別の端末に新しいセーブがあります", "其他设备有更新的存档"],
+"다른 기기에서 더 최근 저장이 있습니다. 어느 쪽을 남길지 골라 주세요.": ["A newer save exists on another device. Choose which save to keep.", "別の端末に新しいセーブがあります。どちらを残すか選んでください。", "其他设备有更新的存档。请选择保留哪一份。"],
+"서버에 저장된 진행이 있습니다. 어느 쪽을 남길지 골라 주세요.": ["There is progress saved on the server. Choose which save to keep.", "サーバーに保存された進行があります。どちらを残すか選んでください。", "服务器上已有进度。请选择保留哪一份。"],
+"서버": ["Server", "サーバー", "服务器"],
+"이 기기": ["This device", "この端末", "本机"],
+"서버 주소 (고급)": ["Server URL (advanced)", "サーバーURL（上級）", "服务器地址（高级）"],
+"서버 주소 저장": ["Save server URL", "サーバーURLを保存", "保存服务器地址"],
+"기본 서버 주소는 uni-gunner.onrender.com 입니다. 직접 띄운 서버를 쓰면 그 주소(…/api)를 넣으세요.": ["The default server is uni-gunner.onrender.com. If you run your own server, enter its URL (…/api).", "既定のサーバーは uni-gunner.onrender.com です。自前のサーバーを使う場合はそのURL（…/api）を入れてください。", "默认服务器为 uni-gunner.onrender.com。若使用自建服务器，请输入其地址（…/api）。"],
+"서버 주소는 https:// 로 시작해야 합니다": ["The server URL must start with https://", "サーバーURLは https:// で始まる必要があります", "服务器地址需以 https:// 开头"],
+"서버 주소를 저장했습니다": ["Server URL saved", "サーバーURLを保存しました", "已保存服务器地址"],
+"서버에 연결되었습니다": ["Connected to server", "サーバーに接続しました", "已连接服务器"],
+"서버에 연결할 수 없습니다 · 오프라인으로 계속 플레이합니다": ["Cannot reach the server · continuing offline", "サーバーに接続できません・オフラインで続けます", "无法连接服务器 · 将以离线模式继续"],
+"동기화 실패 · 서버에 연결할 수 없습니다": ["Sync failed · cannot reach the server", "同期失敗・サーバーに接続できません", "同步失败 · 无法连接服务器"],
+"서버 세이브를 불러왔습니다": ["Server save loaded", "サーバーセーブを読み込みました", "已载入服务器存档"],
+"기기 세이브를 계정에 올렸습니다": ["Device save uploaded to your account", "端末のセーブをアカウントに保存しました", "已将本机存档上传到账号"],
+"계정을 만들었습니다 · 기기 세이브를 올렸습니다": ["Account created · device save uploaded", "アカウントを作成・端末のセーブを保存しました", "账号已创建 · 本机存档已上传"],
+"계정을 만들었습니다": ["Account created", "アカウントを作成しました", "账号已创建"],
+"로그인했습니다": ["Signed in", "ログインしました", "已登录"],
+"로그아웃했습니다 · 진행은 이 기기에 남습니다": ["Signed out · progress stays on this device", "ログアウトしました・進行はこの端末に残ります", "已退出登录 · 进度保留在本机"],
+"이 기기 세이브를 서버로 올렸습니다": ["This device's save was uploaded", "この端末のセーブをサーバーに保存しました", "已将本机存档上传到服务器"],
+"서버에 저장된 세이브가 없습니다": ["There is no save on the server yet", "サーバーにセーブがありません", "服务器上还没有存档"],
+"아이디는 영문 소문자·숫자 3~20자입니다": ["ID must be 3–20 lowercase letters or numbers", "IDは英小文字・数字3〜20文字です", "账号须为3-20位小写字母或数字"],
+"비밀번호는 6자 이상으로 정해 주세요": ["Password must be at least 6 characters", "パスワードは6文字以上にしてください", "密码请设置为6位以上"],
+"이미 사용 중인 아이디입니다": ["That ID is already taken", "そのIDはすでに使われています", "该账号已被使用"],
+"아이디 또는 비밀번호가 맞지 않습니다": ["ID or password is incorrect", "IDまたはパスワードが違います", "账号或密码不正确"],
+"요청이 너무 많습니다 · 잠시 뒤 다시 시도해 주세요": ["Too many requests · please try again shortly", "リクエストが多すぎます・しばらくして再度お試しください", "请求过多 · 请稍后再试"],
+"세이브가 서버 한도(2MB)를 넘었습니다": ["Save exceeds the server limit (2MB)", "セーブがサーバー上限（2MB）を超えています", "存档超过服务器上限（2MB）"],
+"세이브 형식이 올바르지 않습니다": ["Save format is invalid", "セーブ形式が正しくありません", "存档格式不正确"],
+"되돌릴 이전 세이브가 없습니다": ["No previous save to restore", "戻せる以前のセーブがありません", "没有可恢复的上一份存档"],
+"로그인이 만료되었습니다 · 다시 로그인해 주세요": ["Session expired · please sign in again", "ログインの有効期限が切れました・再度ログインしてください", "登录已过期 · 请重新登录"],
+"이 기기에 세이브를 저장하지 못했습니다 (저장 공간 부족)": ["Could not save on this device (storage full)", "この端末に保存できませんでした（容量不足）", "无法保存到本机（存储空间不足）"],
 };
 
 /* =========================================================
@@ -1144,6 +1255,485 @@ function applyI18n(root) {
     if (k) el.setAttribute('title', t(k));
   });
 }
+
+/* =========================================================
+   part 1b : 계정 · 클라우드 세이브 (uni-gunner 독립 서버)
+   · 로그인 전에는 지금까지처럼 기기(localStorage) 세이브로 플레이합니다.
+   · 로그인/가입하면 이 기기의 진행을 계정에 올리고, 이후 자동으로 동기화합니다.
+   · 서버가 꺼져 있거나 인터넷이 없으면 안내만 하고 로컬로 계속 플레이합니다.
+   ========================================================= */
+const ACCT_KEY = 'cmbg_acct_v1';
+const DEVICE_LS = 'cmbg_device_v1';
+const API_LS = 'cmbg_api_base';
+const FLASH_LS = 'cmbg_flash';
+const DEFAULT_API = 'https://uni-gunner.onrender.com/api';
+
+const Account = {
+  token: '', username: '', rev: 0,
+  online: null,            // null=아직 모름, true/false
+  conflict: null,          // rev 충돌 시 서버 세이브 {rev, updatedAt, data}
+  syncing: false, dirty: false, lastPushAt: 0, lastPushOk: 0,
+  _timer: null, _booted: false, _offlineWarned: false, adopting: false, _log: [],
+  note(what) {
+    try {
+      this._log.push(what);
+      if (this._log.length > 30) this._log.shift();
+    } catch (e) { /* ignore */ }
+  },
+
+  /* ---------- 설정 / 저장소 ---------- */
+  base() {
+    let v = '';
+    try { v = localStorage.getItem(API_LS) || ''; } catch (e) { v = ''; }
+    if (!v && typeof window !== 'undefined' && window.UNI_GUNNER_API) v = window.UNI_GUNNER_API;
+    v = String(v || DEFAULT_API).trim();
+    return v.replace(/\/+$/, '');
+  },
+  setBase(v) {
+    const nv = String(v || '').trim().replace(/\/+$/, '');
+    try {
+      if (nv) localStorage.setItem(API_LS, nv);
+      else localStorage.removeItem(API_LS);
+    } catch (e) { /* private mode */ }
+  },
+  device() {
+    let d = '';
+    try { d = localStorage.getItem(DEVICE_LS) || ''; } catch (e) { d = ''; }
+    if (!d) {
+      d = 'dev-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      try { localStorage.setItem(DEVICE_LS, d); } catch (e) { /* ignore */ }
+    }
+    return d;
+  },
+  restore() {
+    let o = null;
+    try { o = JSON.parse(localStorage.getItem(ACCT_KEY) || 'null'); } catch (e) { o = null; }
+    if (o && typeof o === 'object') {
+      this.token = String(o.token || '');
+      this.username = String(o.username || '');
+      this.rev = parseInt(o.rev, 10) || 0;
+    }
+    this.device();
+  },
+  persist() {
+    try {
+      localStorage.setItem(ACCT_KEY, JSON.stringify({ token: this.token, username: this.username, rev: this.rev }));
+    } catch (e) { /* ignore */ }
+  },
+  clear() {
+    this.token = ''; this.username = ''; this.rev = 0; this.conflict = null;
+    this.dirty = false;
+    try { localStorage.removeItem(ACCT_KEY); } catch (e) { /* ignore */ }
+  },
+  loggedIn() { return !!this.token; },
+  /* 아직 의미 있는 진행이 없는 세이브인가 — 새 기기에서 로그인했을 때 서버 세이브를 그냥 불러오기 위한 판단 */
+  isTrivialLocal() {
+    try {
+      if (!S) return true;
+      const g = Number(S.gold || 0);
+      const st = Number(S.bestStage || S.stage || 1);
+      const kills = Number((S.stats_total && S.stats_total.kills) || 0);
+      const pres = Number(S.prestigeCount || 0);
+      return st <= 1 && g < 5000 && kills < 40 && pres === 0;
+    } catch (e) { return true; }
+  },
+  localRaw() {
+    try { return localStorage.getItem(SAVE_KEY) || ''; } catch (e) { return ''; }
+  },
+
+  /* ---------- 통신 ---------- */
+  async req(path, opts) {
+    opts = opts || {};
+    const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) { /* ignore */ } }, opts.timeout || 12000);
+    const headers = { 'Content-Type': 'application/json', 'X-User': this.device(), 'X-App': 'uni-gunner' };
+    if (this.token) headers['Authorization'] = 'Bearer ' + this.token;
+    const init = {
+      method: opts.method || 'GET',
+      headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: 'no-store',
+    };
+    if (ctl) init.signal = ctl.signal;
+    if (opts.keepalive) init.keepalive = true;
+    try {
+      const res = await fetch(this.base() + path, init);
+      let data = null;
+      try { data = await res.json(); } catch (e) { data = null; }
+      this.online = true;
+      if (this._offlineWarned) { this._offlineWarned = false; }
+      return { ok: res.ok, status: res.status, data: data || {} };
+    } catch (e) {
+      this.online = false;
+      return { ok: false, status: 0, data: { ok: false, error: 'network' }, network: true };
+    } finally {
+      clearTimeout(timer);
+    }
+  },
+  errText(code) {
+    const map = {
+      bad_username: '아이디는 영문 소문자·숫자 3~20자입니다',
+      weak_password: '비밀번호는 6자 이상으로 정해 주세요',
+      username_taken: '이미 사용 중인 아이디입니다',
+      bad_credentials: '아이디 또는 비밀번호가 맞지 않습니다',
+      too_many_requests: '요청이 너무 많습니다 · 잠시 뒤 다시 시도해 주세요',
+      unauthorized: '로그인이 만료되었습니다 · 다시 로그인해 주세요',
+      too_large: '세이브가 서버 한도(2MB)를 넘었습니다',
+      bad_data: '세이브 형식이 올바르지 않습니다',
+      no_prev: '되돌릴 이전 세이브가 없습니다',
+    };
+    return t(map[code] || '서버에 연결할 수 없습니다 · 오프라인으로 계속 플레이합니다');
+  },
+
+  /* ---------- 화면 밖 알림(로그인 뒤 새로고침에 대비) ---------- */
+  flash(msg) {
+    try { sessionStorage.setItem(FLASH_LS, msg); } catch (e) { /* ignore */ }
+  },
+  takeFlash() {
+    let v = '';
+    try {
+      v = sessionStorage.getItem(FLASH_LS) || '';
+      if (v) sessionStorage.removeItem(FLASH_LS);
+    } catch (e) { v = ''; }
+    return v;
+  },
+
+  /* ---------- 세이브 적용 ---------- */
+  applyServer(data, msg, reload) {
+    if (!data || typeof data !== 'object') return false;
+    const raw = JSON.stringify(data);
+    try {
+      const cur = localStorage.getItem(SAVE_KEY);
+      if (cur && cur !== raw) localStorage.setItem(SAVE_KEY + '_backup', cur);
+      localStorage.setItem(SAVE_KEY, raw);
+    } catch (e) {
+      toast(t('이 기기에 세이브를 저장하지 못했습니다 (저장 공간 부족)'));
+      return false;
+    }
+    if (reload) {
+      /* 곹 서버 세이브를 받아들이는 중 — pagehide 플러시가 옛 메모리 상태를 덮어쓰지 않도록 막는다 */
+      this.adopting = true; this.dirty = false; clearTimeout(this._timer); this._timer = null;
+      this.flash(msg || '서버 세이브를 불러왔습니다');
+      setTimeout(() => { try { location.reload(); } catch (e) { /* ignore */ } }, 120);
+      return true;
+    }
+    this.conflict = null;
+    load();
+    this.rev = Math.max(0, parseInt(this.rev, 10) || 0);
+    try { UI && UI.syncAll && UI.syncAll(); } catch (e) { /* ignore */ }
+    try { Battle && Battle.resetStage && Battle.resetStage(); } catch (e) { /* ignore */ }
+    if (msg) toast(msg);
+    return true;
+  },
+
+  /* ---------- 기동 : 토큰이 있으면 서버 세이브를 먼저 확인 ---------- */
+  async boot() {
+    this.restore();
+    this._booted = true;
+    this.adopting = false;
+    this.mark();
+    const flash = this.takeFlash();
+    if (flash) setTimeout(() => { try { toast(flash, 2600); } catch (e) { /* ignore */ } }, 1400);
+    if (!this.token) return false;
+    const me = await this.req('/auth/me', { timeout: 6000 });
+    if (me.status === 401) {
+      this.clear(); this.mark();
+      setTimeout(() => { try { toast(t('로그인이 만료되었습니다 · 다시 로그인해 주세요'), 2400); } catch (e) { /* ignore */ } }, 1400);
+      return false;
+    }
+    if (me.network) return false;                      // 오프라인 — 로컬 세이브로 계속
+    if (me.data && me.data.account) this.username = me.data.account.username || this.username;
+    const meta = me.data && me.data.save;
+    if (meta && meta.rev) this.rev = meta.rev;
+    this.persist();
+    if (!meta) {                                        // 서버에 세이브가 아직 없다 → 기기 세이브를 올린다
+      save();
+      await this.pushNow(true);
+      return true;
+    }
+    const got = await this.req('/save', { timeout: 6000 });
+    if (got.network) return false;
+    const srv = got.data && got.data.save;
+    if (!srv || !srv.data) { save(); await this.pushNow(true); return true; }
+    this.rev = srv.rev || this.rev;
+    const sSeen = Number(srv.data.lastSeen || 0);
+    const lSeen = Number((S && S.lastSeen) || 0);
+    if (!this.localRaw() || sSeen > lSeen + 1500) {
+      this.applyServer(srv.data, t('서버 세이브를 불러왔습니다'), false);
+    } else if (lSeen > sSeen + 1500) {
+      await this.pushNow(true);                         // 이 기기가 더 최신
+    }
+    this.persist(); this.mark();
+    return true;
+  },
+
+  /* ---------- 자동 동기화 ---------- */
+  touch() {
+    if (!this.token || this.adopting) return;
+    this.dirty = true;
+    if (this.conflict) return;              // 덮어쓰기 전에는 더 밀지 않는다 (사용자 선택 대기)
+    if (this._timer) return;                // 이미 예약된 전송이 있으면 그대로 둔다
+    this.schedule(9000);
+  },
+  schedule(ms) {
+    if (!this.token) return;
+    clearTimeout(this._timer);
+    this._timer = setTimeout(() => { this._timer = null; this.pushNow(false); }, Math.max(1000, ms || 9000));
+  },
+  async pushNow(force, keepalive) {
+    if (!this.token || this.syncing || this.adopting) return;
+    if (!force && !this.dirty) return;
+    if (!force && this.conflict) return;
+    const now = Date.now();
+    if (!force && this.lastPushAt && now - this.lastPushAt < 8000) { this.schedule(8000 - (now - this.lastPushAt)); return; }
+    this.syncing = true;
+    this._timer = null;
+    this.lastPushAt = now;
+    let payload = null;
+    try { payload = JSON.parse(JSON.stringify(S)); } catch (e) { payload = null; }
+    if (!payload) { this.syncing = false; return; }
+    const r = await this.req('/save', { method: 'POST', body: { rev: this.rev, data: payload }, timeout: 15000, keepalive: !!keepalive });
+    this.syncing = false;
+    this.note('push rev=' + this.rev + ' → ' + (r.status || 'net'));
+    if (r.network) {
+      this.dirty = true;
+      if (this._offlineWarned !== true) { this._offlineWarned = true; try { toast(t('동기화 실패 · 서버에 연결할 수 없습니다'), 2200); } catch (e) { /* ignore */ } }
+      this.mark();
+      return;
+    }
+    if (r.status === 401) {
+      this.clear(); this.mark();
+      try { toast(t('로그인이 만료되었습니다 · 다시 로그인해 주세요'), 2400); } catch (e) { /* ignore */ }
+      return;
+    }
+    if (r.status === 409) {
+      const srv = r.data && r.data.save;
+      this.conflict = srv && srv.data ? { rev: srv.rev, data: srv.data, updatedAt: srv.updatedAt, reason: 'sync' } : null;
+      this.dirty = true;
+      if (srv && srv.rev) this.rev = srv.rev;
+      try { toast(t('다른 기기에서 더 최근 저장이 있습니다'), 2600); } catch (e) { /* ignore */ }
+      this.mark();
+      return;
+    }
+    if (r.ok) {
+      this.rev = parseInt(r.data && r.data.rev, 10) || this.rev;
+      this.dirty = false; this.conflict = null; this.lastPushOk = Date.now();
+      this.persist(); this.mark();
+    }
+  },
+
+  /* ---------- 로그인 / 가입 / 로그아웃 ---------- */
+  formUser() {
+    const el = $('#acctUser');
+    return el ? String(el.value || '').trim().toLowerCase() : '';
+  },
+  formPass() {
+    const el = $('#acctPass');
+    return el ? String(el.value || '') : '';
+  },
+  async doAuth(kind) {
+    const u = this.formUser(), p = this.formPass();
+    if (!/^[a-z0-9_]{3,20}$/.test(u)) { toast(t('아이디는 영문 소문자·숫자 3~20자입니다')); return; }
+    if (p.length < 6) { toast(t('비밀번호는 6자 이상으로 정해 주세요')); return; }
+    const btns = $$('#overlay [data-act="acctLogin"], #overlay [data-act="acctRegister"]');
+    btns.forEach(b => { b.disabled = true; });
+    const r = await this.req('/auth/' + kind, { method: 'POST', body: { username: u, password: p, device: this.device() }, timeout: 20000 });
+    if (!r.ok) {
+      btns.forEach(b => { b.disabled = false; });
+      const code = (r.data && r.data.error) || 'network';
+      if (r.network && this._offlineWarned !== true) this._offlineWarned = true;
+      toast(this.errText(code), 2600);
+      this.render();
+      return;
+    }
+    this.token = String((r.data && r.data.token) || '');
+    this.username = String((r.data && r.data.account && r.data.account.username) || u);
+    this.rev = 0;
+    this.persist();
+    await this.afterLogin(kind);
+  },
+  async afterLogin(kind) {
+    const me = await this.req('/auth/me', { timeout: 15000 });
+    const meta = me.data && me.data.save;
+    const localRaw = this.localRaw();
+    if (meta && meta.rev) {
+      this.rev = meta.rev;
+      const got = await this.req('/save', { timeout: 15000 });
+      const srv = got.data && got.data.save;
+      if (srv && srv.data) {
+        // 새 기기(진행이 거의 없는 세이브)라면 서버 진행을 그대로 불러온다
+        if (!localRaw || this.isTrivialLocal()) {
+          this.applyServer(srv.data, t('서버 세이브를 불러왔습니다'), true);
+          return;
+        }
+        // 양쪽 다 의미 있는 진행 → 덮어쓰지 않고 사용자에게 고르게 한다
+        this.conflict = { rev: srv.rev || this.rev, data: srv.data, updatedAt: srv.updatedAt, reason: 'login' };
+        this.persist(); this.mark(); this.render();
+        toast(t('서버에 저장된 진행이 있습니다. 어느 쪽을 남길지 골라 주세요.'), 3000);
+        return;
+      }
+    }
+    // 서버에 세이브가 없으면 이 기기의 진행을 그대로 계정에 올린다
+    if (localRaw) {
+      await this.pushNow(true);
+      this.flash(kind === 'register' ? t('계정을 만들었습니다 · 기기 세이브를 올렸습니다') : t('기기 세이브를 계정에 올렸습니다'));
+      setTimeout(() => { try { location.reload(); } catch (e) { /* ignore */ } }, 120);
+      return;
+    }
+    save();
+    await this.pushNow(true);
+    this.persist(); this.mark();
+    toast(kind === 'register' ? t('계정을 만들었습니다') : t('로그인했습니다'), 2200);
+    this.render();
+  },
+  async logout() {
+    await this.req('/auth/logout', { method: 'POST', timeout: 8000 });
+    this.clear(); this.mark();
+    toast(t('로그아웃했습니다 · 진행은 이 기기에 남습니다'), 2400);
+    closeSheet();
+  },
+  /* ---------- 수동 동기화 ---------- */
+  async manualSync() {
+    if (!this.token) return;
+    clearTimeout(this._timer);
+    this.dirty = true;
+    this.lastPushAt = 0;
+    await this.pushNow(true);
+    if (this.online) toast(t('동기화 완료') + (this.rev ? ' · rev ' + this.rev : ''), 1800);
+    this.render();
+  },
+  async forcePush() {
+    if (!this.token) return;
+    this.dirty = true; this.lastPushAt = 0;
+    if (this.conflict && this.conflict.rev) this.rev = this.conflict.rev;
+    await this.pushNow(true);
+    if (this.online) { toast(t('이 기기 세이브를 서버로 올렸습니다'), 2200); }
+    this.render();
+  },
+  async loadServerSave() {
+    if (!this.token) return;
+    const got = await this.req('/save', { timeout: 15000 });
+    const srv = got.data && got.data.save;
+    if (!srv || !srv.data) { toast(t('서버에 저장된 세이브가 없습니다')); this.render(); return; }
+    this.rev = srv.rev || this.rev;
+    this.conflict = null;
+    this.applyServer(srv.data, t('서버 세이브를 불러왔습니다'), true);
+  },
+  async ping() {
+    const r = await this.req('/health', { timeout: 9000 });
+    if (r.ok) toast(t('서버에 연결되었습니다') + ' · ' + this.base(), 2200);
+    else toast(this.errText((r.data && r.data.error) || 'network'), 2600);
+    this.render();
+  },
+  saveApiFromForm() {
+    const el = $('#acctApi');
+    const v = el ? String(el.value || '').trim() : '';
+    if (v && !/^https?:\/\/[^\s]+$/i.test(v)) { toast(t('서버 주소는 https:// 로 시작해야 합니다')); return; }
+    this.setBase(v);
+    toast(t('서버 주소를 저장했습니다') + ' · ' + this.base(), 2400);
+    this.render();
+  },
+
+  /* ---------- HUD 표시 ---------- */
+  mark() {
+    const b = $('#btnAccount');
+    if (!b) return;
+    b.classList.toggle('acct-on', this.loggedIn() && this.online !== false && !this.conflict);
+    b.classList.toggle('acct-off', !this.loggedIn() || this.online === false || !!this.conflict);
+    const st = b.querySelector('.st');
+    if (st) {
+      st.title = this.loggedIn()
+        ? (this.online === false ? t('오프라인') : (this.conflict ? t('동기화 필요') : t('동기화됨')))
+        : t('게스트 (이 기기에만 저장)');
+    }
+  },
+  statusLine() {
+    if (!this.loggedIn()) return t('게스트 (이 기기에만 저장)');
+    if (this.conflict) return t('다른 기기에서 더 최근 저장이 있습니다');
+    if (this.online === false) return t('오프라인 · 기기에 저장 중');
+    if (this.syncing) return t('동기화 중...');
+    if (!this.lastPushOk) return t('로그인 상태');
+    const d = new Date(this.lastPushOk);
+    const hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
+    return t('마지막 동기화') + ' ' + hh + ':' + mm + (this.rev ? ' · rev ' + this.rev : '');
+  },
+
+  summary(o) {
+    if (!o) return '—';
+    const st = Number(o.bestStage || o.stage || 1);
+    const g = Number(o.gold || 0);
+    const gtxt = (typeof fmtInt === 'function') ? fmtInt(g) : String(Math.round(g));
+    return 'STAGE ' + st + ' · ' + gtxt + 'G';
+  },
+  /* ---------- 화면 ---------- */
+  render() {
+    if (!this._booted) this.restore();
+    const row = (ic, tt, ss, right) => `<div class="item"><div class="ic">${ic}</div><div class="grow"><div class="tt">${tt}</div><div class="ss">${ss}</div></div>${right ? `<div class="rt">${right}</div>` : ''}</div>`;
+    const logged = this.loggedIn();
+    const head = `<div class="shead"><h3>${t('계정')}</h3><span class="sub">${t('클라우드 세이브')}</span><button class="x" data-act="close">✕</button></div>`;
+    const status = row('☁️', t('서버 연결'), this.statusLine(), `<button class="mini" data-act="acctPing">${t('확인')}</button>`);
+
+    let body;
+    if (!logged) {
+      body = `
+        ${status}
+        <div class="acct_note">${t('게스트로 플레이한 기록은 로그인하면 그대로 계정에 올라갑니다. 계정을 만들면 다른 기기에서도 같은 진행을 이어서 할 수 있습니다.')}</div>
+        <div class="sectiontitle">${t('로그인 · 회원가입')}</div>
+        <input class="acct_in" id="acctUser" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${t('아이디 (영문 소문자·숫자 3~20자)')}">
+        <input class="acct_in" id="acctPass" type="password" autocomplete="current-password" placeholder="${t('비밀번호 (6자 이상)')}">
+        <div class="row" style="gap:6px;margin-top:6px">
+          <button class="btn primary grow" data-act="acctLogin">${t('로그인')}</button>
+          <button class="btn ghost grow" data-act="acctRegister">${t('회원가입')}</button>
+        </div>
+        <button class="btn ghost wide" style="margin-top:6px" data-act="acctGuest">${t('게스트로 계속하기')}</button>`;
+    } else {
+      body = `
+        ${status}
+        ${row('👤', t('로그인 상태'), '@' + this.username, `<button class="mini" data-act="acctSync">${t('지금 동기화')}</button>`)}
+        ${this.conflict ? `<div class="acct_note warn">${this.conflict.reason === 'login'
+            ? t('서버에 저장된 진행이 있습니다. 어느 쪽을 남길지 골라 주세요.')
+            : t('다른 기기에서 더 최근 저장이 있습니다. 어느 쪽을 남길지 골라 주세요.')}
+          <div class="tiny" style="margin-top:5px"><b>${t('서버')}</b> ${this.summary(this.conflict.data)}<br><b>${t('이 기기')}</b> ${this.summary(S)}</div>
+          <div class="row" style="gap:6px;margin-top:6px">
+            <button class="btn ghost grow" data-act="acctPull">${t('서버 세이브 불러오기')}</button>
+            <button class="btn primary grow" data-act="acctForce">${t('이 기기 세이브로 덮어쓰기')}</button>
+          </div></div>` : ''}
+        ${row('💾', t('이 기기 세이브를 서버로 올리기'), t('지금 이 기기의 진행으로 서버 세이브를 바꿉니다'), `<button class="mini" data-act="acctForce">${t('올리기')}</button>`)}
+        ${row('⬇️', t('서버 세이브 불러오기'), t('서버에 저장된 진행으로 이 기기를 맞춥니다'), `<button class="mini" data-act="acctPull">${t('불러오기')}</button>`)}
+        <button class="btn ghost wide" style="margin-top:6px" data-act="acctLogout">${t('로그아웃')}</button>`;
+    }
+    const api = `
+        <div class="sectiontitle">${t('서버 주소 (고급)')}</div>
+        <input class="acct_in" id="acctApi" autocapitalize="off" autocorrect="off" spellcheck="false" value="${this.base()}">
+        <button class="btn ghost wide" data-act="acctSaveApi">${t('서버 주소 저장')}</button>
+        <div class="tiny">${t('기본 서버 주소는 uni-gunner.onrender.com 입니다. 직접 띄운 서버를 쓰면 그 주소(…/api)를 넣으세요.')}</div>`;
+    openSheet(`
+      <div class="sheet acctsheet" style="max-width:370px">
+        ${head}
+        <div class="sbody scrollpane">${body}${api}</div>
+      </div>`);
+  },
+  sheet() { this.render(); },
+
+  actions: {
+    acctOpen: () => { Account.sheet(); },
+    acctLogin: () => { Account.doAuth('login'); },
+    acctRegister: () => { Account.doAuth('register'); },
+    acctGuest: () => { closeSheet(); toast(t('게스트로 계속합니다 · 진행은 이 기기에 저장됩니다'), 2200); },
+    acctLogout: () => { Account.logout(); },
+    acctSync: () => { Account.manualSync(); },
+    acctForce: () => { Account.forcePush(); },
+    acctPull: () => { Account.loadServerSave(); },
+    acctPing: () => { Account.ping(); },
+    acctSaveApi: () => { Account.saveApiFromForm(); },
+  },
+};
+
+/* 백그라운드로 들어갈 때 마지막 진행을 밀어 넣는다 */
+try {
+  document.addEventListener('visibilitychange', () => { if (document.hidden) Account.pushNow(true, true); });
+  window.addEventListener('pagehide', () => { Account.pushNow(true, true); });
+} catch (e) { /* ignore */ }
 
 /* =========================================================
    택티컬 냥용병단 (Cat Mercenary: Idle Gunner)
@@ -1362,6 +1952,13 @@ const TREATS = [
   { k: '★3',  nm:{ko:'신화의 황금 뼈다귀',en:'Mythic Golden Bone',ja:'神話の黄金骨',zh:'神话黄金骨'}, ic:'gbone', color: '#ffd1f5', crit: 335544.32, dmg: 6750000 },
 ];
 const TREAT_MAX = TREATS.length - 1; // 간식 등급 상한 (25)
+/* 간식 아이콘 — 등급마다 직접 제작한 3D 렌더 PNG (어두운 남색 슬롯 배경에 맞춘 투명 배경)
+   파일명: assets/treat-<2자리 등급번호>-<등급키>.png */
+const TREAT_ART = TREATS.map((d, i) => 'assets/treat-' + String(i).padStart(2, '0') + '-' + (GRADES[i] ? GRADES[i].k : d.k) + '.png');
+function treatArt(g) { return TREAT_ART[clamp(parseInt(g, 10) || 0, 0, TREAT_MAX)] || TREAT_ART[0]; }
+function treatImg(g, cls) {
+  return '<img class="tart' + (cls ? ' ' + cls : '') + '" src="' + treatArt(g) + '" alt="" draggable="false" loading="lazy">';
+}
 function treatDef(g) { return TREATS[g] || TREATS[0]; }
 function treatName(g) { return nm4(treatDef(g).nm); }
 function treatDesc(g) {
@@ -1416,6 +2013,14 @@ function ensurePetSlots() {
   if (!Array.isArray(S.pets.slots)) S.pets.slots = [S.pets.equipped && S.pets.equipped !== 'none' ? S.pets.equipped : null, null, null];
   while (S.pets.slots.length < PET_SLOTS_MAX) S.pets.slots.push(null);
   S.pets.slots = S.pets.slots.slice(0, PET_SLOTS_MAX);
+  /* 같은 펫 중복 장착은 첫 번째 슬롯만 남기고 정리 */
+  const seen = new Set();
+  for (let i = 0; i < PET_SLOTS_MAX; i++) {
+    const k = S.pets.slots[i];
+    if (!k || k === 'none' || seen.has(k)) { S.pets.slots[i] = null; continue; }
+    seen.add(k);
+  }
+  S.pets.equipped = S.pets.slots[0] || 'none';
   return S.pets.slots;
 }
 function equippedPets() {
@@ -1496,12 +2101,16 @@ let S = defaultState();
 
 function save() {
   try {
+    /* 서버 세이브를 받아들이는 중에는 옛 메모리 상태를 쓰지 않는다 (적용 직후 새로고침되므로) */
+    if (typeof Account !== 'undefined' && Account.adopting) return;
     S.lastSeen = Date.now();
     // 저장 직전 수치 보정 — NaN/Infinity는 JSON에서 null이 되어 세이브가 망가진다
     S.gold = clampGold(S.gold);
     S.dia = clampGold(S.dia);
     if (S.stats_total) S.stats_total.goldEarned = clampGold(S.stats_total.goldEarned);
     localStorage.setItem(SAVE_KEY, JSON.stringify(S));
+    /* 로그인 상태면 서버로도 흘려보낸다 (debounce · 실패하면 이 기기 세이브로 계속) */
+    if (typeof Account !== 'undefined' && Account.touch) Account.touch();
   } catch (e) { /* ignore quota */ }
 }
 function load() {
@@ -1576,13 +2185,19 @@ function load() {
     let sslots = Array.isArray(so.slots) ? so.slots.slice(0, SKIN_SLOTS_MAX) : [];
     while (sslots.length < SKIN_SLOTS_MAX) sslots.push(null);
     if (!sslots[0] && so.equipped && skinExists(so.equipped) && (so.equipped === 'rookie' || sowned.includes(so.equipped))) sslots[0] = so.equipped;
+    const sseen = new Set();
     for (let i = 0; i < SKIN_SLOTS_MAX; i++) {
       const k = sslots[i];
-      if (!k || !skinExists(k) || !(k === 'rookie' || sowned.includes(k))) { sslots[i] = null; }
+      /* 같은 스킨 중복 장착은 첫 번째 슬롯만 남기고 정리 (구 세이브 호환) */
+      if (!k || !skinExists(k) || !(k === 'rookie' || sowned.includes(k)) || sseen.has(k)) { sslots[i] = null; continue; }
+      sseen.add(k);
     }
     S.skins = { owned: sowned, slots: sslots, equipped: sslots[0] || 'rookie' };
     return true;
-  } catch (e) { return false; }
+  } catch (e) {
+    try { console.warn('[save] load failed:', e && e.message); } catch (_) { /* ignore */ }
+    return false;
+  }
 }
 
 /* ---------- 파생 수치 ---------- */
@@ -1609,14 +2224,19 @@ function skinDesc(k) { const d = bonusText(skinB(k)); return d || t('기본 지�
 /* ---------- 스킨 슬롯 (용병 1·2·3 각각 개별 장착) ----------
    예전 세이브는 S.skins.equipped 문자열 하나였으므로, slots 배열이 없으면
    1번 용병 슬롯으로 자동 승계한다. 3칸 모두 처음부터 열려 있고(해당 스킨 보유가 조건),
-   같은 스킨을 여러 용병에게 입히는 것도 허용한다. */
+   같은 스킨을 여러 용병에게 중복으로 입히는 것은 허용하지 않는다 — 한 스킨은 한 슬롯만. */
 const SKIN_SLOTS_MAX = 3;
 function skinSlotList() {
   const sk = S.skins || {};
   let arr = Array.isArray(sk.slots) ? sk.slots.slice(0, SKIN_SLOTS_MAX) : [];
   if (!arr.length && sk.equipped) arr = [sk.equipped];
   while (arr.length < SKIN_SLOTS_MAX) arr.push(null);
-  return arr.map(k => (k && skinExists(k) && skinOwned(k)) ? k : null);
+  const seen = new Set();
+  return arr.map(k => {
+    if (!k || !skinExists(k) || !skinOwned(k) || seen.has(k)) return null;
+    seen.add(k);
+    return k;
+  });
 }
 function ensureSkinSlots() {
   if (!S.skins) S.skins = { owned: ['rookie'], equipped: 'rookie' };
@@ -1721,8 +2341,25 @@ function goldValue() {
   const buff = goldBuffOn() ? 2 : 1;
   return safeNum(base * perm * skin * pet * buff);
 }
-function statCost(lvl) { return Math.min(MAX_NUM, 50 * Math.pow(1.16, lvl - 1)); }
+function statCost(lvl) { return Math.min(MAX_NUM, 45 * Math.pow(1.15, lvl - 1)); }
 function statCostOf(k) { return safeNum(Math.ceil(statCost(S.stats[k]))); }
+
+/* ---------- 스테이지 템포 정책 (무과금 진행 보호) ----------
+   적 1기 처치 시간 = 적 체력 / 분대 DPS. 체력 곡선만 두면 성장이 빨라질 때 스테이지가
+   순식간에 지나가고(템포 붕괴), 반대로 스탯 강화를 놓친 무과금은 체력 벽에 막혀
+   주간 미션을 못 깨는 문제가 있었다. 그래서 처치 시간에 하한·상한을 둔다.
+   · HP_MIN_S  1.9초 — 아무리 강해도 적 1기는 최소 1.9초(스테이지 템포 유지)
+   · HP_MAX_S  3.6초 — 스탯을 거의 안 올려도 적 1기는 3.6초를 넘지 않음(진행 정체 방지)
+   · BOSS_HP_MUL 14 — 보스 스테이지 체력 = 일반 적의 14배(26배 → 14배, 5스테이지마다 오는 벽 완화)
+   · BOSS_HP_MAX_S 44 — 보스도 DPS의 44초를 넘지 않게 상한 */
+const HP_MIN_S = 1.9;
+const HP_MAX_S = 3.6;
+const BOSS_HP_MUL = 14;
+const BOSS_HP_MAX_S = 44;
+const STAGE_HP_BASE = 380;      // 420 → 380 (스테이지 1 기준)
+const STAGE_HP_GROW = 1.55;     // 1.72 → 1.55 (스테이지당 체력 증가)
+const STAGE_GOLD_BASE = 60;     // 55 → 60
+const STAGE_GOLD_GROW = 1.6;    // 1.58 → 1.6
 
 function gunAt(i) { return S.guns[i] || null; }
 function equippedIds() { return S.squad.filter(Boolean); }
@@ -1730,6 +2367,19 @@ function catDamage(gun) {
   if (!gun) return safeNum(atkValue() * 0.5);
   const f = FAMS[gun.fam], gr = GRADES[gun.grade];
   return safeNum(atkValue() * f.dmg * gr.mult);
+}
+/* ---------- 연사 상한 · 초과분 → 1발 피해 전환 ----------
+   프레임당 1발만 쏘면 실제 연사는 초당 60발에서 멈추는데, 적 체력은 '명목 DPS'로 잡혀 있어서
+   연사 레벨이 오를수록 적이 지워지지 않고 스테이지가 사실상 막혔다(무과금 주간 미션 불가의 원인).
+   이제 초당 90발까지 실제로 쏘고, 그 위의 연사는 1발 피해 배율로 전환한다.
+   → 화력·연사 성장이 버려지지 않고, 적 체력 계산과 실제 화력이 일치한다. */
+const SHOT_CAP_S = 90;         // 무기 1정의 실제 최대 발사 수(초당) — 30fps 저사양에서도 보장되는 값
+const SHOT_MAX_PER_FRAME = 3;  // 프레임당 최대 3발(60fps에서 초당 180발까지 소화)
+function gunFireRate(gun) {
+  if (!gun || !FAMS[gun.fam]) return { nominal: 0, rate: 0, overMul: 1 };
+  const nominal = (spdValue() / 100) / FAMS[gun.fam].rate;   // 스탯이 만든 명목 연사(발/초)
+  const rate = Math.min(nominal, SHOT_CAP_S);                // 실제로 발사하는 연사
+  return { nominal, rate, overMul: rate > 0 ? nominal / rate : 1 };  // 넘친 연사 → 피해 배율
 }
 function catDps(gun) {
   if (!gun) return 0;
@@ -1972,7 +2622,7 @@ const Battle = {
   start() { this.paused = false; },
   resetStage() {
     this.enemies.length = 0; this.bullets.length = 0; this.nums.length = 0;
-    this.spawned = 0; this.kills = 0; this.killsNeed = 6 + Math.min(6, Math.floor(S.stage / 5));
+    this.spawned = 0; this.kills = 0; this.killsNeed = 6 + Math.min(4, Math.floor(S.stage / 5));
     this.boss = null;
     if (S.stage % 5 === 0) { this.killsNeed = 1; }
     // HUD(진행 바·%)가 읽는 세이브 값과 동기화
@@ -2007,8 +2657,14 @@ const Battle = {
   },
 
   /* ---------- 스폰 ---------- */
-  stageHp() { return safeNum(Math.max(420 * Math.pow(1.72, S.stage - 1), squadDps() * 1.9)); },
-  stageGold() { return safeNum(55 * Math.pow(1.58, S.stage - 1)); },
+  /* 적 체력에 처치 시간 하한(1.9초)·상한(3.6초)을 둔다 — 무과금이 스탯 강화를 놓쳐도
+     스테이지가 막히지 않고, 반대로 성장이 빨라도 템포가 무너지지 않는다. (game1.js 정책 상수) */
+  stageHp() {
+    const base = STAGE_HP_BASE * Math.pow(STAGE_HP_GROW, S.stage - 1);
+    const dps = Math.max(1, squadDps());
+    return safeNum(Math.min(Math.max(base, dps * HP_MIN_S), dps * HP_MAX_S));
+  },
+  stageGold() { return safeNum(STAGE_GOLD_BASE * Math.pow(STAGE_GOLD_GROW, S.stage - 1)); },
 
   spawnTree() {
     const boss = S.stage % 5 === 0 && this.spawned === 0;
@@ -2037,7 +2693,12 @@ const Battle = {
   artScale(e) { return this.sizeK * (e && e.scale ? e.scale : 1); },
   spawnBoss(fromTimed) {
     const lvl = Math.max(1, Math.floor(S.stage / 5));
-    const maxHp = safeNum(fromTimed ? Math.max(2000 * Math.pow(1.6, S.stage - 1), squadDps() * 55) : this.stageHp() * 26);
+    const dps = Math.max(1, squadDps());
+    /* 스테이지 보스 : 일반 적의 14배(예전 26배) + DPS 44초 상한 → 5스테이지마다 오는 벽을 낮춘다
+       1분 보스전   : 60초 안에 잡을 수 있도록 DPS 42초분(예전 55초분) */
+    const maxHp = safeNum(fromTimed
+      ? Math.max(2000 * Math.pow(1.6, S.stage - 1), dps * 42)
+      : Math.min(this.stageHp() * BOSS_HP_MUL, dps * BOSS_HP_MAX_S));
     this.bossMaxHp = maxHp;
     this.spawned++;
     this.boss = {
@@ -2075,16 +2736,32 @@ const Battle = {
 
   fireCat(cat, gun, dt) {
     const f = FAMS[gun.fam], gr = GRADES[gun.grade];
-    const shotsPerSec = (spdValue() / 100) / f.rate;
+    /* 연사 상한(초당 120발) — 프레임당 1발만 쏘면 60발/초가 실제 상한이 되어
+       명목 DPS로 잡은 적 체력(1.9초분)을 실제로 깎지 못해 스테이지가 영구히 막혔다.
+       상한을 넘는 연사는 1발 피해 배율로 전환해 성장이 버려지지 않게 한다. */
+    const fr = gunFireRate(gun);
+    const interval = 1 / fr.rate;
     cat.cool -= dt;
     if (cat.cool > 0) return;
-    cat.cool += 1 / shotsPerSec;
-    if (cat.cool < -0.5) cat.cool = 0;
+    cat.recoil = 1; cat.flash = 0.09;
+    // 이번 프레임 첫 발 + 밀린 만큼 최대 SHOT_MAX_PER_FRAME발까지
+    this.shootOnce(cat, gun, f, gr, fr.overMul);
+    cat.cool += interval;
+    let fired = 1;
+    while (cat.cool < 0 && fired < SHOT_MAX_PER_FRAME) {
+      this.shootOnce(cat, gun, f, gr, fr.overMul);
+      cat.cool += interval;
+      fired++;
+    }
+    if (cat.cool < -interval * SHOT_MAX_PER_FRAME) cat.cool = 0;
+  },
+
+  /* 탄환 1회 발사 — 연사 상한 초과분(overMul)을 1발 피해에 곱해 넣는다 */
+  shootOnce(cat, gun, f, gr, overMul) {
     const target = this.nearestTarget(cat.x);
     const mx = cat.x + this.catW * 0.44, my = cat.y - this.catH * 0.60 + Math.sin(this.t * 2 + cat.bob) * 2;
-    cat.recoil = 1; cat.flash = 0.09;
     SFX.shot(gr.fx, gun.fam);
-    const baseDmg = catDamage(gun);
+    const baseDmg = catDamage(gun) * (overMul || 1);
     const critInfo = treatStats();
     const n = f.hitscan ? 1 : f.pellets;
     for (let p = 0; p < n; p++) {
@@ -2757,22 +3434,27 @@ const DAILY = [
     tm: { ko: '광고 시청', en: 'Watch an Ad', ja: '広告視聴', zh: '观看广告' },
     sm: { ko: '보상형 광고 1회 시청', en: 'Watch 1 rewarded ad', ja: 'リワード広告を1回視聴', zh: '观看1次激励广告' } },
 ];
+/* 주간 목표는 '무과금 7일 플레이(하루 15~30분)'로 전부 달성 가능한 선에 맞춘다.
+   근거·계산은 BALANCE-AUDIT.md 2장과 tests/run_tests.py [40] 참고.
+   · 스테이지 70 : 주간 전투 약 23분(보스 14회 포함) · 처치 600 : 70스테이지에서 534 + 파괴 도전
+   · 합성 15     : 주간 뽑기 20회(총기 20정)로 만들어지는 최대 합성 수의 75%
+   · 보스 5      : 70스테이지에 14회 등장 → 여유 있게 달성 */
 const WEEKLY = [
-  { k: 'stage', n: 140, rew: 700, ic: '🏅',
+  { k: 'stage', n: 70, rew: 520, ic: '🏅',
     tm: { ko: '전선 확장', en: 'Push the Line', ja: '戦線拡大', zh: '扩展战线' },
-    sm: { ko: '스테이지 140회 클리어', en: 'Clear 140 stages', ja: 'ステージ140回クリア', zh: '通关140个关卡' } },
-  { k: 'kill',  n: 900, rew: 350, ic: '🪓',
+    sm: { ko: '스테이지 70회 클리어', en: 'Clear 70 stages', ja: 'ステージ70回クリア', zh: '通关70个关卡' } },
+  { k: 'kill',  n: 600, rew: 280, ic: '🪓',
     tm: { ko: '대량 파괴', en: 'Mass Destruction', ja: '大量破壊', zh: '大量破坏' },
-    sm: { ko: '나무·적 900개 파괴', en: 'Destroy 900 trees / foes', ja: '木・敵を900個破壊', zh: '破坏900棵树或敌人' } },
-  { k: 'merge', n: 42,  rew: 250, ic: '⚙️',
+    sm: { ko: '나무·적 600개 파괴', en: 'Destroy 600 trees / foes', ja: '木・敵を600個破壊', zh: '破坏600棵树或敌人' } },
+  { k: 'merge', n: 15,  rew: 180, ic: '⚙️',
     tm: { ko: '무기 개조', en: 'Weapon Overhaul', ja: '武器改造', zh: '武器改造' },
-    sm: { ko: '총기 42회 합성', en: 'Merge weapons 42 times', ja: '武器を42回合成', zh: '合成武器42次' } },
-  { k: 'pull',  n: 20,  rew: 180, ic: '🎰',
+    sm: { ko: '총기 15회 합성', en: 'Merge weapons 15 times', ja: '武器を15回合成', zh: '合成武器15次' } },
+  { k: 'pull',  n: 20,  rew: 170, ic: '🎰',
     tm: { ko: '대량 보급', en: 'Bulk Supply', ja: '大量補給', zh: '大量补给' },
     sm: { ko: '총기 20회 뽑기', en: 'Pull weapons 20 times', ja: '武器ガチャ20回', zh: '抽取武器20次' } },
-  { k: 'boss',  n: 8,   rew: 520, ic: '💀',
+  { k: 'boss',  n: 5,   rew: 380, ic: '💀',
     tm: { ko: '보스 사냥', en: 'Boss Hunt', ja: 'ボス狩り', zh: '首领狩猎' },
-    sm: { ko: '보스 8회 처치', en: 'Defeat 8 bosses', ja: 'ボスを8回撃破', zh: '击败8个首领' } },
+    sm: { ko: '보스 5회 처치', en: 'Defeat 5 bosses', ja: 'ボスを5回撃破', zh: '击败5个首领' } },
 ];
 function missionTitle(d) { return nm4(d.tm); }
 function missionSub(d) { return nm4(d.sm); }
@@ -2796,7 +3478,7 @@ function checkReset() {
   const dk = todayKey(), wk = weekKey();
   if (S.missions.dailyKey !== dk) { S.missions.dailyKey = dk; S.missions.daily = {}; S.missions.claimedD = {}; }
   if (S.missions.weeklyKey !== wk) { S.missions.weeklyKey = wk; S.missions.weekly = {}; S.missions.claimedW = {}; }
-  // 개편된 주간 미션 키를 보장한다 — 기존 세이브의 진행도는 키별로 그대로 유지된다
+  // 주간 미션 키를 보장한다 — 기존 세이브의 진행도는 키별로 그대로 유지된다
   if (!S.missions.weekly || typeof S.missions.weekly !== 'object') S.missions.weekly = {};
   if (!S.missions.claimedW || typeof S.missions.claimedW !== 'object') S.missions.claimedW = {};
   for (const d of WEEKLY) if (typeof S.missions.weekly[d.k] !== 'number') S.missions.weekly[d.k] = 0;
@@ -3260,6 +3942,14 @@ function setPetSlot(i, k) {
   const un = petSlotsUnlocked();
   const isPet = k && k !== 'none';
   if (isPet && !S.pets.owned.includes(k)) { toast(t('아직 보유하지 않은 펫입니다')); return false; }
+  /* 한 펫은 한 슬롯만 — 다른 슬롯에 이미 있으면 중복 장착을 막는다 */
+  const dup = isPet ? slots.indexOf(k) : -1;
+  if (dup >= 0) {
+    const target = (i >= 0 && i < un) ? i : UI.petSlot;
+    if (target === dup) { toast(petName(k) + t(' 은(는) 이미 ') + (dup + 1) + t('번 슬롯에 있습니다')); SFX.fail(); }
+    else { toast(petName(k) + t(' 은(는) 이미 ') + (dup + 1) + t('번 슬롯에 있습니다'), 2000); SFX.fail(); }
+    return false;
+  }
   let idx = (i >= 0 && i < un) ? i : -1;
   if (idx < 0) idx = slots.findIndex((v, j) => j < un && !v);
   // 슬롯이 모두 차 있으면 선택한 슬롯을 교체한다
@@ -3471,8 +4161,17 @@ const UI = {
     const dm = DAILY.some(d => Missions.claimable(d, false));
     const wm = WEEKLY.some(d => Missions.claimable(d, true));
     $('#dotMission').classList.toggle('on', dm || wm || canClaimAttendance());
-    $('#dotShop').classList.toggle('on', !S.ads.removed);
-    $('#dotCollect').classList.toggle('on', S.treats.some(f => f && f.grade < TREAT_MAX));
+    $('#dotShop').classList.toggle('on', false);
+    const treatMergeable = (() => {
+      const counts = {};
+      for (const f of S.treats) {
+        if (!f || f.grade >= TREAT_MAX) continue;
+        counts[f.grade] = (counts[f.grade] || 0) + 1;
+        if (counts[f.grade] >= 2) return true;
+      }
+      return false;
+    })();
+    $('#dotCollect').classList.toggle('on', treatMergeable);
   },
   syncAll() {
     this.syncHud(); this.syncStage(); this.syncStats(); this.syncCats(); this.syncGrid(); this.syncPages(); this.syncBuffs(); this.dotCheck();
@@ -3595,6 +4294,9 @@ const UI = {
     // 설정 · 도움말 (상단 톱니바퀴 버튼)
     const bs = $('#btnSettings');
     if (bs) bs.onclick = () => { SFX.init(); SFX.click(); Panel.settings(); };
+    // 계정 · 클라우드 세이브 (상단 사람 아이콘)
+    const ba = $('#btnAccount');
+    if (ba) ba.onclick = () => { SFX.init(); SFX.click(); Account.sheet(); };
     $('#btnAutoDeploy').onclick = () => { autoDeploy(); SFX.click(); };
     $('#btnPrestige').onclick = () => Panel.prestige();
     $('#btnPull').onclick = () => Panel.pull();
@@ -3904,6 +4606,52 @@ function autoDeploy(silent) {
   if (!silent) toast(t('최적 화력 자동 배치 완료 · DPS ') + fmt(squadDps()));
 }
 
+/* ---------- 쿨타임 버튼 · 실시간 카운트다운 ----------
+   버튼에 data-cd(끝 시각)를 붙여 두면 mainTick(0.4초)마다 남은 시간을 다시 그린다.
+   · data-cd-label : 쿨타임이 끝난 뒤 되돌릴 문구
+   · data-cd-only  : 문구 없이 남은 시간만 표시(작은 버튼)
+   · data-cd-lock  : 쿨타임 동안 비활성화하고, 끝나면 다시 누를 수 있게 한다 */
+function cdClock(ms) {
+  const sec = Math.max(0, Math.ceil(ms / 1000));
+  return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+}
+/* 쿨타임 중이면 data-cd가 붙은 버튼을 만든다(openSheet가 곧바로 cdTick으로 그린다) */
+function cdButton(act, cls, label, end, only) {
+  const on = end > Date.now();
+  return `<button class="${cls}${on ? ' cooling' : ''}" data-act="${act}" data-cd-label="${label}"` +
+    (on ? ` data-cd="${end}" data-cd-lock="1"${only ? ' data-cd-only="1"' : ''} disabled` : '') +
+    `>${on && only ? cdClock(end - Date.now()) : label}</button>`;
+}
+function cdPaint(el, now) {
+  const end = Number(el.dataset.cd) || 0;
+  const left = end - (now || Date.now());
+  if (left > 0) {
+    el.classList.add('cooling');
+    if (el.dataset.cdLock === '1') el.disabled = true;
+    const txt = cdClock(left);
+    if (el.dataset.cdShown === txt) return;
+    el.dataset.cdShown = txt;
+    const only = el.dataset.cdOnly === '1';
+    el.innerHTML = (only ? '' : '<span class="cdlbl"></span>') + '<span class="cdtime">' + txt + '</span>';
+    if (!only) {
+      const lb = el.firstElementChild;
+      if (lb && lb.classList.contains('cdlbl')) lb.textContent = el.dataset.cdLabel || '';
+    }
+    return;
+  }
+  /* 00:00 — 즉시 원래 버튼으로 복귀 */
+  el.classList.remove('cooling');
+  el.textContent = el.dataset.cdLabel || '';
+  if (el.dataset.cdLock === '1') el.disabled = false;
+  delete el.dataset.cd; delete el.dataset.cdShown;
+}
+function cdTick() {
+  const list = document.querySelectorAll('#overlay [data-cd]');
+  if (!list.length) return;
+  const now = Date.now();
+  list.forEach(el => cdPaint(el, now));
+}
+
 /* ---------- 패널 ---------- */
 /* 같은 팝업을 다시 그릴 때 스크롤 위치를 그대로 유지한다.
    (모달을 새로 열 때만 맨 위에서 시작) */
@@ -3944,6 +4692,7 @@ function openSheet(html) {
     apply();
     requestAnimationFrame(apply);
   }
+  cdTick(); /* 새로 그린 팝업의 쿨타임 버튼을 바로 카운트다운 상태로 */
 }
 function closeSheet() {
   const ov = $('#overlay');
@@ -4010,7 +4759,7 @@ const Panel = {
         if (!f) { cells.push(`<div class="treatcell empty" data-act="treatSel" data-arg="${i}"></div>`); continue; }
         const d = TREATS[f.grade];
         cells.push(`<div class="treatcell ${UI.treatSel === i ? 'sel' : ''}" data-act="treatSel" data-arg="${i}">
-          <svg viewBox="0 0 24 24" style="fill:${d.color};filter:drop-shadow(0 0 5px ${d.color}66)"><use href="#ic-treat-${d.ic}"/></svg>
+          ${treatImg(f.grade)}
           <span class="fl" style="color:${d.color}">${gLb(GRADES[f.grade])} ${treatName(f.grade)}</span></div>`);
       }
       let mergeInfo = '';
@@ -4018,26 +4767,28 @@ const Panel = {
         const cur = S.treats[UI.treatSel];
         let pairs = 0;
         for (let i = 0; i < fs; i++) if (S.treats[i] && S.treats[i].grade === cur.grade) pairs++;
-        mergeInfo = `<div class="item"><div class="ic">🦴</div><div class="grow"><div class="tt">${treatName(cur.grade)} ×${pairs}</div>
+        mergeInfo = `<div class="item"><div class="ic tart-ic">${treatImg(cur.grade)}</div><div class="grow"><div class="tt">${treatName(cur.grade)} ×${pairs}</div>
           <div class="ss">${t('같은 등급 2개 합성 →')} ${cur.grade < TREAT_MAX ? treatName(cur.grade + 1) : t('최고 등급')}</div></div>
           <button class="mini pri" data-act="treatMerge" ${pairs < 2 ? 'disabled' : ''}>${t('합성')}</button></div>`;
       }
       const emptyCells = treatEmpty();
       const maxCnt = Math.min(emptyCells, treatAffordable());
+      /* 헤더 아이콘은 보유한 가장 높은 등급의 간식 그림을 쓴다 (없으면 D) */
+      const bestG = S.treats.reduce((m, f) => (f && f.grade > m ? f.grade : m), 0);
       const maxLb = maxCnt > 0
         ? `${t('⚡ 최대 뽑기')} ${maxCnt}${t('회 ·')} ${fmtInt(maxCnt * 50)}${ico('dia')}`
         : (emptyCells <= 0 ? t('⚡ 최대 뽑기 · 간식 창고 가득 참') : t('⚡ 최대 뽑기 · 다이아 부족'));
       body = `
         <div class="item">
-          <div class="ic">🦴</div>
+          <div class="ic tart-ic">${treatImg(bestG)}</div>
           <div class="grow"><div class="tt">${t('간식 창고')} ${fs}/${TREAT_SLOT_MAX}${t('칸')}</div>
             <div class="ss">${fTier ? t('다음 +') + (fTier.slots - fs) + t('칸 · 확장은 환생해도 유지') : t('최대까지 확장 완료')}</div></div>
           <div class="rt">${fTier
             ? `<span class="rew">${fTier.cost}${ico('dia')}</span><button class="mini pri" data-act="buyTreatSlot">${t('＋칸 확장')}</button>`
             : '<button class=\"mini\" disabled>' + t('최대') + '</button>'}</div>
         </div>
-        <div class="row" style="gap:7px">
-          <button class="btn ghost grow" data-act="treatPull">${t('무료 뽑기')} ${S.cd.treat > Date.now() ? '(' + Math.ceil((S.cd.treat - Date.now()) / 1000) + 's)' : ''}</button>
+        <div class="row treatbtns" style="gap:7px">
+          ${cdButton('treatPull', 'btn ghost grow', t('무료 뽑기'), S.cd.treat || 0)}
           <button class="btn primary grow" data-act="treatPullDia">50${ico('dia')} ${t('뽑기')}</button>
           <button class="btn ghost grow" data-act="autoFishMerge">${t('🔧 자동합성')}</button>
         </div>
@@ -4073,10 +4824,12 @@ const Panel = {
         const owned = S.skins.owned.includes(sk.k);
         const locked = !owned && (sk.unlock && S.bestStage < sk.unlock);
         const wears = slots.map((v, i) => v === sk.k ? (i + 1) : 0).filter(Boolean);
-        return `<div class="skincard ${wears.includes(UI.skinSlot + 1) ? 'sel' : ''} ${locked ? 'locked' : ''}" data-act="${owned ? 'equipSkin' : 'buySkin'}" data-arg="${sk.k}">
+        const wornSlot = wears[0] || 0;
+        const wornElse = wornSlot > 0 && wornSlot !== UI.skinSlot + 1;
+        return `<div class="skincard ${wornSlot === UI.skinSlot + 1 ? 'sel' : ''} ${wornElse ? 'worn' : ''} ${locked ? 'locked' : ''}" data-act="${owned ? 'equipSkin' : 'buySkin'}" data-arg="${sk.k}"${wornSlot ? ` data-worn="${wornSlot}"` : ''}>
           <img src="${ASSETS[sk.sprite]}" alt="" style="filter:drop-shadow(0 3px 4px #000) hue-rotate(${sk.hue || 0}deg) saturate(1.15)">
           <div class="sn">${skinName(sk.k)}</div><div class="sb">${skinDesc(sk.k)}</div>
-          ${wears.length ? `<div class="sw">${wears.join('·')}${t('번 용병')}</div>` : ''}
+          ${wornSlot ? `<div class="sw">${wornSlot}${t('번 용병')}${t(' 장착 중')}</div>` : ''}
           ${owned ? '' : `<div class="sl">${locked ? 'STAGE ' + sk.unlock : sk.cost + ico('dia')}</div>`}
         </div>`;
       }).join('') + `</div>`;
@@ -4187,8 +4940,6 @@ const Panel = {
     const wReady = WEEKLY.filter(d => Missions.claimable(d, true));
     const dSum = dReady.reduce((a, d) => a + d.rew, 0);
     const wSum = wReady.reduce((a, d) => a + d.rew, 0);
-    const bossCd = Math.max(0, (S.cd.boss || 0) - Date.now());
-    const chCd = Math.max(0, (S.cd.challenge || 0) - Date.now());
     openSheet(`
       <div class="sheet">
         <div class="shead"><h3>${t('임무')}</h3><span class="sub">${t('일일 초기화까지')} ${hh}:${mm}</span><button class="x" data-act="close">✕</button></div>
@@ -4204,12 +4955,12 @@ const Panel = {
             <div class="item">
               <div class="ic">💀</div>
               <div class="grow"><div class="tt">${t('1분 보스전')}</div><div class="ss">${t('60초 안에 IRON TUSK에 누적 피해 · 다이아 보상')}</div></div>
-              <div class="rt"><button class="mini pri" data-act="startBoss" ${bossCd > 0 ? 'disabled' : ''}>${bossCd > 0 ? Math.ceil(bossCd / 1000) + 's' : t('도전')}</button></div>
+              <div class="rt">${cdButton('startBoss', 'mini pri', t('도전'), S.cd.boss || 0, true)}</div>
             </div>
             <div class="item">
               <div class="ic">🪓</div>
               <div class="grow"><div class="tt">${t('1분 파괴 도전')}</div><div class="ss">${t('60초 동안 장애물 최대 파괴 · 파괴 수에 따라 보상')}</div></div>
-              <div class="rt"><button class="mini pri" data-act="startChallenge" ${chCd > 0 ? 'disabled' : ''}>${chCd > 0 ? Math.ceil(chCd / 1000) + 's' : t('도전')}</button></div>
+              <div class="rt">${cdButton('startChallenge', 'mini pri', t('도전'), S.cd.challenge || 0, true)}</div>
             </div>
           </div>
           <div class="sectiontitle">${t('전투 버프 (광고 · 5분)')}</div>
@@ -4319,11 +5070,18 @@ const Panel = {
         ${row('🐾', t('펫 — 3슬롯 동시 출격'), t('펫을 최대 3마리까지 동시에 데리고 다닙니다. 화력·골드·치명타 확률·치명타 피해·연사·보스 피해 보너스가 전부 합산됩니다. (수집 → 펫)'))}
         ${row('🦴', t('간식 창고 — 치명타 확률 / 피해'), t('같은 등급 간식 2개를 합성해 26등급까지 키웁니다. 치명타 확률은 100%까지 그대로 발동하고, 100%를 넘는 초과분은 치명타 피해(초과 ×') + CRIT_OVER_TO_DMG + t(')로 전환되어 한 푼도 버려지지 않습니다. (수집 → 간식 창고)'))}
         ${row('🔧', t('무기 합성 — 26등급 · 500칸'), t('같은 종류·같은 등급 총 2정을 드래그(또는 탭 2번)하면 한 단계 위 등급이 됩니다. D → ★3 총 26단계. 인벤토리는 최대 500칸(100칸 단위 페이지)까지 확장되고, 최고등급 정렬·자동합성을 지원합니다.'))}
+        ${row('⚡', nm4({ ko: '연사 — 초당 90발 · 초과분은 피해로', en: 'Fire Rate — 90 shots/s, overflow → damage', ja: '連射 — 毎秒90発・超過分はダメージへ', zh: '射速 — 每秒90发·超出转伤害' }),
+          nm4({ ko: '연사 강화는 초당 90발까지 실제로 발사되고, 그 위의 연사는 1발 피해로 전환됩니다. 연사를 아무리 올려도 화력이 버려지지 않고, 적 체력도 실제 화력에 맞춰 계산되어 스테이지가 막히지 않습니다.',
+            en: 'Fire rate fires up to 90 shots per second; anything beyond that is converted into per-shot damage. No upgrade is wasted, and enemy HP is scaled to your real firepower, so stages never stall.',
+            ja: '連射は毎秒90発まで実際に発射され、それを超える連射は1発のダメージに変換されます。強化が無駄にならず、敵の体力も実際の火力に合わせて計算されるため、ステージが詰まりません。',
+            zh: '射速每秒最多实际发射90发，超出的射速会转换为一发伤害。强化不会被浪费，敌人血量也按实际火力计算，关卡不会卡住。' }))}
         ${row('🌀', t('환생 — 영구 성장'), t('STAGE 10부터 환생할 수 있습니다. 스테이지·골드·스탯은 초기화되지만 총기·간식 창고·스킨·펫·인벤토리 확장·환생 포인트는 그대로 유지됩니다. 환생 포인트로 화력·연사·골드 영구 강화. (환생 버튼)'))}
         ${row('💡', t('막힐 때'), t('화력 자동배치 → 같은 총 합성 → 안 되면 환생 순서로 진행하면 가장 빨리 앞으로 나갑니다. 보스 구역(5스테이지마다)은 분대 3슬롯을 먼저 여는 게 효율적입니다.'))}
         <div class="tiny">${t('화면 흔들림이 불편하면 이 창의 설정 탭에서 바로 끌 수 있습니다.')}</div>`;
     } else {
       body = `
+        ${row('☁️', t('계정 · 클라우드 세이브'), Account.statusLine(), `<button class="mini pri" data-act="acctOpen">${t('열기')}</button>`)}
+        <div class="hr"></div>
         ${row('🔊', t('효과음'), S.muted ? t('사격·합성·보상 효과음 꺼짐') : t('사격·합성·보상 효과음 켜짐'), tg('sound', !S.muted))}
         ${row('💥', t('화면 흔들림'), shakeOn() ? t('보스 등장·처치에만 약하게 흔들립니다') : t('화면 흔들림 꺼짐 (가장 편안함)'), tg('shake', shakeOn()))}
         ${row('⚙️', t('자동 업그레이드'), S.ads.autoUpgrade ? (settingsOn('autoUp') ? t('골드가 남으면 화력·연사·수금 자동 강화') : t('자동 강화 꺼짐 (직접 강화)')) : t('상점에서 구매하면 사용할 수 있습니다'), S.ads.autoUpgrade ? tg('autoUp', settingsOn('autoUp')) : '<button class=\"mini pri\" data-act=\"openShop\">' + t('상점') + '</button>')}
@@ -4334,6 +5092,7 @@ const Panel = {
         </div>
         ${row('🔔', t('보상형 광고'), S.ads.removed ? t('광고 제거 패스 적용 중 (즉시 수령)') : t('광고 보고 2배 버프·다이아 수령'))}
         <div class="hr"></div>
+        ${row('🎬', t('타이틀 화면 다시 보기'), t('타이틀 · 로딩 화면을 처음부터 다시 재생합니다'), `<button class="mini pri" data-act="replayIntro">${t('다시 보기')}</button>`)}
         <button class="btn ghost wide" data-act="setTab" data-arg="help">${t('도움말 보기 (스킨 · 펫 · 간식 창고 · 합성 · 환생)')}</button>
         <div class="tiny">${t('배경음악은 없고 효과음만 재생됩니다. 설정은 저장되어 다음에 켜도 그대로 유지됩니다.')}</div>`;
     }
@@ -4507,6 +5266,14 @@ const ACTIONS = {
     if (!skinExists(k) || !skinOwned(k)) { toast(t('아직 보유하지 않은 스킨입니다')); return; }
     const slots = ensureSkinSlots();
     const i = (UI.skinSlot >= 0 && UI.skinSlot < SKIN_SLOTS_MAX) ? UI.skinSlot : 0;
+    /* 한 스킨은 한 용병만 — 다른 슬롯에 이미 입고 있으면 중복 장착을 막는다 */
+    const other = slots.indexOf(k);
+    if (other >= 0) {
+      if (other === i) { toast(skinName(k) + t(' 은(는) 이미 용병 ') + (i + 1) + t('번 슬롯에 장착 중입니다')); SFX.fail(); }
+      else { toast(skinName(k) + t(' 은(는) 이미 용병 ') + (other + 1) + t('번 슬롯에 장착 중입니다'), 2000); SFX.fail(); }
+      Panel.collect('skin');
+      return;
+    }
     slots[i] = k;
     S.skins.equipped = slots[0] || 'rookie';
     SFX.click();
@@ -4538,13 +5305,20 @@ const ACTIONS = {
     if (!S.skins.owned.includes(k)) S.skins.owned.push(k);
     const slots = ensureSkinSlots();
     const i = (UI.skinSlot >= 0 && UI.skinSlot < SKIN_SLOTS_MAX) ? UI.skinSlot : 0;
-    slots[i] = k;
+    /* 이미 다른 용병이 입고 있는 스킨이면 해금만 하고 장착은 건드리지 않는다 */
+    const other = slots.indexOf(k);
+    if (other < 0) slots[i] = k;
     S.skins.equipped = slots[0] || 'rookie';
-    SFX.prestige(); toast(skinName(k) + t(' 해금 · 용병 ') + (i + 1) + t(' 장착'));
+    SFX.prestige();
+    toast(other >= 0
+      ? skinName(k) + t(' 해금 · 이미 용병 ') + (other + 1) + t('번 슬롯에 장착 중')
+      : skinName(k) + t(' 해금 · 용병 ') + (i + 1) + t(' 장착'));
     Panel.collect('skin'); UI.syncAll(); save();
   },
   /* 설정 · 도움말 */
   setTab: (v) => { UI.setTab = (v === 'help') ? 'help' : 'config'; Panel.settings(UI.setTab); },
+  /* 설정 → 타이틀 화면 다시 보기: 설정 창을 닫고 기동 화면을 처음부터 재생 */
+  replayIntro: () => { SFX.click(); closeSheet(); Splash.replay(); },
   /* 언어 전환 — HUD·탭·현재 화면이 즉시 바뀐다 */
   setLang: (k) => {
     if (!setLang(k)) return;
@@ -4730,6 +5504,8 @@ const ACTIONS = {
   },
   prestigeBoostAd: () => { },
 };
+/* 계정 · 클라우드 세이브 동작 (src/account.js) */
+Object.assign(ACTIONS, Account.actions);
 function finishPrestige(gain) {
   S.prestigePts += gain;
   S.prestigeCount++;
@@ -5113,6 +5889,7 @@ function mainTick() {
   UI.syncHud();
   UI.syncStats();
   UI.syncBuffs();
+  cdTick(); /* 쿨타임 버튼 — 매초 남은 시간 갱신 */
   autoUpgradeTick();
   const now = performance.now();
   if (now - saveT > 8000) { saveT = now; save(); }
@@ -5122,20 +5899,75 @@ function mainTick() {
 /* ---------- 기동 화면(스플래시) ---------- */
 const Splash = {
   el: null, t0: 0, minMs: 950, done: false, pending: null, skipped: false,
+  _anim: null, _tap: false, _fading: false, _waitTimer: null, _res: null,
   init() {
     this.el = $('#splash');
     this.t0 = performance.now();
     if (!this.el) { this.done = true; return; }
+    this.bindTap();
     // 같은 세션에서 다시 들어오면(=백그라운드 복귀·재진입) 로딩 화면 없이 바로 전환
     let seen = false;
     try { seen = sessionStorage.getItem('cmbg_splashed') === '1'; } catch (e) { seen = false; }
     if (seen) { this.skip(); return; }
-    this.el.addEventListener('pointerdown', () => { this.minMs = 0; this.finish(); });
     this.progress(0, 1);
+  },
+  /* 탭하면 남은 로딩 시간을 건너뛴다 (최초 기동 · 다시 보기 공통) */
+  bindTap() {
+    if (!this.el || this._tap) return;
+    this._tap = true;
+    this.el.addEventListener('pointerdown', () => this.skipNow());
+  },
+  skipNow() {
+    if (this.done || !this.el) return;
+    this.minMs = 0;
+    if (!this.pending) this.finish();
+    clearTimeout(this._waitTimer);
+    this._fade();
+  },
+  _fade() {
+    if (this._fading || !this.el) return;
+    this._fading = true;
+    if (this._anim) { clearInterval(this._anim); this._anim = null; }
+    this.progress(1, 1);
+    this.el.classList.add('out');
+    setTimeout(() => {
+      this.done = true;
+      this._fading = false;
+      this.el.classList.add('gone');
+      this.el.style.display = 'none';
+      this.markSeen();
+      const res = this._res; this._res = null;
+      if (res) res();
+    }, 300);
+  },
+  /* 설정 → 타이틀 화면 다시 보기: 세션 스킵 표식을 지우고 기동 화면을 처음부터 재생한다 */
+  replay() {
+    if (!this.el) return false;
+    try { sessionStorage.removeItem('cmbg_splashed'); } catch (e) { /* private mode */ }
+    if (this._anim) { clearInterval(this._anim); this._anim = null; }
+    this.done = false; this.pending = null; this.skipped = false; this._res = null; this._fading = false;
+    clearTimeout(this._waitTimer);
+    this.t0 = performance.now(); this.minMs = 950;
+    this.el.style.display = '';
+    this.el.classList.remove('out', 'gone');
+    const fill = $('#spFill');
+    if (fill) { fill.style.transition = 'none'; fill.style.width = '0%'; void fill.offsetWidth; fill.style.transition = ''; }
+    this.progress(0, 1);
+    this.bindTap();
+    // 첫 기동과 같은 느낌으로 로딩바를 채운다
+    let n = 0;
+    const total = 20;
+    this._anim = setInterval(() => {
+      this.progress(++n, total);
+      if (n >= total) { clearInterval(this._anim); this._anim = null; }
+    }, 42);
+    this.finish();
+    return true;
   },
   skip() {
     this.skipped = true;
     this.done = true;
+    if (this._anim) { clearInterval(this._anim); this._anim = null; }
     if (this.el) { this.el.classList.add('gone'); this.el.style.display = 'none'; }
   },
   markSeen() {
@@ -5154,18 +5986,9 @@ const Splash = {
     if (this.pending) return this.pending;
     if (!this.el) { this.done = true; return Promise.resolve(); }
     this.pending = new Promise(res => {
+      this._res = res;
       const wait = Math.max(0, this.minMs - (performance.now() - this.t0));
-      setTimeout(() => {
-        this.progress(1, 1);
-        this.el.classList.add('out');
-        setTimeout(() => {
-          this.done = true;
-          this.el.classList.add('gone');
-          this.el.style.display = 'none';
-          this.markSeen();
-          res();
-        }, 300);
-      }, wait);
+      this._waitTimer = setTimeout(() => this._fade(), wait);
     });
     return this.pending;
   }
@@ -5173,6 +5996,8 @@ const Splash = {
 
 async function boot() {
   load();
+  // 계정에 로그인되어 있으면 서버 세이브를 먼저 확인한다 (오프라인이면 기기 세이브로 계속)
+  try { await Account.boot(); } catch (e) { /* 서버가 없어도 게임은 그대로 시작 */ }
   initLang();
   applyStoreEntitlements();
   checkReset();
@@ -5195,9 +6020,12 @@ async function boot() {
   // 테스트 훅
   window.__AD_CONFIG = AD_CONFIG;
   window.__GAME__ = {
-    S, Battle, UI, Panel, Ads, Missions, GRADES, TREATS, GMAX, TREAT_MAX, SKINS, PETS, LANGS, LANG, t, nm4, setLang, detectLang,
+    S, Battle, UI, Panel, Ads, Missions, GRADES, TREATS, TREAT_ART, treatArt, GMAX, TREAT_MAX, SKINS, PETS, LANGS, LANG, t, nm4, setLang, detectLang, Account,
     DAILY, WEEKLY, SKIN_SLOTS_MAX, skinSlotList, skinBonusSum, ensureSkinSlots, skinDef, skinB,
     CRIT_MAX, CRIT_OVER_TO_DMG, OFFLINE_MAX_H, treatStats, fmtPct, settingsOn, shakeOn, autoUpOn,
+    HP_MIN_S, HP_MAX_S, BOSS_HP_MUL, BOSS_HP_MAX_S, STAGE_HP_BASE, STAGE_HP_GROW,
+    STAGE_GOLD_BASE, STAGE_GOLD_GROW, statCost, statCostOf,
+    SHOT_CAP_S, SHOT_MAX_PER_FRAME, gunFireRate,
     mergePair, gLb, checkReset, ACTIONS, FIX: {
       setStage(n) { S.stage = n; Battle.resetStage(); UI.syncAll(); },
       addGold(n) { S.gold += n; UI.syncHud(); UI.syncStats(); },
@@ -5205,7 +6033,7 @@ async function boot() {
       reset() { localStorage.removeItem(SAVE_KEY); location.reload(); },
       state() { return JSON.parse(JSON.stringify(S)); }
     },
-    save, doPull, autoDeploy, finishPrestige, settleOffline, autoMergeAll, Hold,
+    save, load, doPull, autoDeploy, finishPrestige, settleOffline, autoMergeAll, Hold,
     Store, STORE, STORE_ORDER, STORE_DIA_SKUS, applyStoreEntitlements,
     lastPull: () => LAST_PULL, pullGradeA, compressGuns, Splash, packInventoryByRank, autoUpgradeTick,
   };

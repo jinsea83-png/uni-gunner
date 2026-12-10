@@ -6,3 +6,6 @@ __pycache__/
 *.pyc
 assets/raw/
 tools/
+config.js
+uni-gunner.db
+uni-gunner.db-*

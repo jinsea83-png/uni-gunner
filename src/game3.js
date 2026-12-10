@@ -26,22 +26,27 @@ const DAILY = [
     tm: { ko: '광고 시청', en: 'Watch an Ad', ja: '広告視聴', zh: '观看广告' },
     sm: { ko: '보상형 광고 1회 시청', en: 'Watch 1 rewarded ad', ja: 'リワード広告を1回視聴', zh: '观看1次激励广告' } },
 ];
+/* 주간 목표는 '무과금 7일 플레이(하루 15~30분)'로 전부 달성 가능한 선에 맞춘다.
+   근거·계산은 BALANCE-AUDIT.md 2장과 tests/run_tests.py [40] 참고.
+   · 스테이지 70 : 주간 전투 약 23분(보스 14회 포함) · 처치 600 : 70스테이지에서 534 + 파괴 도전
+   · 합성 15     : 주간 뽑기 20회(총기 20정)로 만들어지는 최대 합성 수의 75%
+   · 보스 5      : 70스테이지에 14회 등장 → 여유 있게 달성 */
 const WEEKLY = [
-  { k: 'stage', n: 140, rew: 700, ic: '🏅',
+  { k: 'stage', n: 70, rew: 520, ic: '🏅',
     tm: { ko: '전선 확장', en: 'Push the Line', ja: '戦線拡大', zh: '扩展战线' },
-    sm: { ko: '스테이지 140회 클리어', en: 'Clear 140 stages', ja: 'ステージ140回クリア', zh: '通关140个关卡' } },
-  { k: 'kill',  n: 900, rew: 350, ic: '🪓',
+    sm: { ko: '스테이지 70회 클리어', en: 'Clear 70 stages', ja: 'ステージ70回クリア', zh: '通关70个关卡' } },
+  { k: 'kill',  n: 600, rew: 280, ic: '🪓',
     tm: { ko: '대량 파괴', en: 'Mass Destruction', ja: '大量破壊', zh: '大量破坏' },
-    sm: { ko: '나무·적 900개 파괴', en: 'Destroy 900 trees / foes', ja: '木・敵を900個破壊', zh: '破坏900棵树或敌人' } },
-  { k: 'merge', n: 42,  rew: 250, ic: '⚙️',
+    sm: { ko: '나무·적 600개 파괴', en: 'Destroy 600 trees / foes', ja: '木・敵を600個破壊', zh: '破坏600棵树或敌人' } },
+  { k: 'merge', n: 15,  rew: 180, ic: '⚙️',
     tm: { ko: '무기 개조', en: 'Weapon Overhaul', ja: '武器改造', zh: '武器改造' },
-    sm: { ko: '총기 42회 합성', en: 'Merge weapons 42 times', ja: '武器を42回合成', zh: '合成武器42次' } },
-  { k: 'pull',  n: 20,  rew: 180, ic: '🎰',
+    sm: { ko: '총기 15회 합성', en: 'Merge weapons 15 times', ja: '武器を15回合成', zh: '合成武器15次' } },
+  { k: 'pull',  n: 20,  rew: 170, ic: '🎰',
     tm: { ko: '대량 보급', en: 'Bulk Supply', ja: '大量補給', zh: '大量补给' },
     sm: { ko: '총기 20회 뽑기', en: 'Pull weapons 20 times', ja: '武器ガチャ20回', zh: '抽取武器20次' } },
-  { k: 'boss',  n: 8,   rew: 520, ic: '💀',
+  { k: 'boss',  n: 5,   rew: 380, ic: '💀',
     tm: { ko: '보스 사냥', en: 'Boss Hunt', ja: 'ボス狩り', zh: '首领狩猎' },
-    sm: { ko: '보스 8회 처치', en: 'Defeat 8 bosses', ja: 'ボスを8回撃破', zh: '击败8个首领' } },
+    sm: { ko: '보스 5회 처치', en: 'Defeat 5 bosses', ja: 'ボスを5回撃破', zh: '击败5个首领' } },
 ];
 function missionTitle(d) { return nm4(d.tm); }
 function missionSub(d) { return nm4(d.sm); }
@@ -65,7 +70,7 @@ function checkReset() {
   const dk = todayKey(), wk = weekKey();
   if (S.missions.dailyKey !== dk) { S.missions.dailyKey = dk; S.missions.daily = {}; S.missions.claimedD = {}; }
   if (S.missions.weeklyKey !== wk) { S.missions.weeklyKey = wk; S.missions.weekly = {}; S.missions.claimedW = {}; }
-  // 개편된 주간 미션 키를 보장한다 — 기존 세이브의 진행도는 키별로 그대로 유지된다
+  // 주간 미션 키를 보장한다 — 기존 세이브의 진행도는 키별로 그대로 유지된다
   if (!S.missions.weekly || typeof S.missions.weekly !== 'object') S.missions.weekly = {};
   if (!S.missions.claimedW || typeof S.missions.claimedW !== 'object') S.missions.claimedW = {};
   for (const d of WEEKLY) if (typeof S.missions.weekly[d.k] !== 'number') S.missions.weekly[d.k] = 0;
@@ -529,6 +534,14 @@ function setPetSlot(i, k) {
   const un = petSlotsUnlocked();
   const isPet = k && k !== 'none';
   if (isPet && !S.pets.owned.includes(k)) { toast(t('아직 보유하지 않은 펫입니다')); return false; }
+  /* 한 펫은 한 슬롯만 — 다른 슬롯에 이미 있으면 중복 장착을 막는다 */
+  const dup = isPet ? slots.indexOf(k) : -1;
+  if (dup >= 0) {
+    const target = (i >= 0 && i < un) ? i : UI.petSlot;
+    if (target === dup) { toast(petName(k) + t(' 은(는) 이미 ') + (dup + 1) + t('번 슬롯에 있습니다')); SFX.fail(); }
+    else { toast(petName(k) + t(' 은(는) 이미 ') + (dup + 1) + t('번 슬롯에 있습니다'), 2000); SFX.fail(); }
+    return false;
+  }
   let idx = (i >= 0 && i < un) ? i : -1;
   if (idx < 0) idx = slots.findIndex((v, j) => j < un && !v);
   // 슬롯이 모두 차 있으면 선택한 슬롯을 교체한다
@@ -740,8 +753,17 @@ const UI = {
     const dm = DAILY.some(d => Missions.claimable(d, false));
     const wm = WEEKLY.some(d => Missions.claimable(d, true));
     $('#dotMission').classList.toggle('on', dm || wm || canClaimAttendance());
-    $('#dotShop').classList.toggle('on', !S.ads.removed);
-    $('#dotCollect').classList.toggle('on', S.treats.some(f => f && f.grade < TREAT_MAX));
+    $('#dotShop').classList.toggle('on', false);
+    const treatMergeable = (() => {
+      const counts = {};
+      for (const f of S.treats) {
+        if (!f || f.grade >= TREAT_MAX) continue;
+        counts[f.grade] = (counts[f.grade] || 0) + 1;
+        if (counts[f.grade] >= 2) return true;
+      }
+      return false;
+    })();
+    $('#dotCollect').classList.toggle('on', treatMergeable);
   },
   syncAll() {
     this.syncHud(); this.syncStage(); this.syncStats(); this.syncCats(); this.syncGrid(); this.syncPages(); this.syncBuffs(); this.dotCheck();
@@ -864,6 +886,9 @@ const UI = {
     // 설정 · 도움말 (상단 톱니바퀴 버튼)
     const bs = $('#btnSettings');
     if (bs) bs.onclick = () => { SFX.init(); SFX.click(); Panel.settings(); };
+    // 계정 · 클라우드 세이브 (상단 사람 아이콘)
+    const ba = $('#btnAccount');
+    if (ba) ba.onclick = () => { SFX.init(); SFX.click(); Account.sheet(); };
     $('#btnAutoDeploy').onclick = () => { autoDeploy(); SFX.click(); };
     $('#btnPrestige').onclick = () => Panel.prestige();
     $('#btnPull').onclick = () => Panel.pull();
@@ -1173,6 +1198,52 @@ function autoDeploy(silent) {
   if (!silent) toast(t('최적 화력 자동 배치 완료 · DPS ') + fmt(squadDps()));
 }
 
+/* ---------- 쿨타임 버튼 · 실시간 카운트다운 ----------
+   버튼에 data-cd(끝 시각)를 붙여 두면 mainTick(0.4초)마다 남은 시간을 다시 그린다.
+   · data-cd-label : 쿨타임이 끝난 뒤 되돌릴 문구
+   · data-cd-only  : 문구 없이 남은 시간만 표시(작은 버튼)
+   · data-cd-lock  : 쿨타임 동안 비활성화하고, 끝나면 다시 누를 수 있게 한다 */
+function cdClock(ms) {
+  const sec = Math.max(0, Math.ceil(ms / 1000));
+  return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+}
+/* 쿨타임 중이면 data-cd가 붙은 버튼을 만든다(openSheet가 곧바로 cdTick으로 그린다) */
+function cdButton(act, cls, label, end, only) {
+  const on = end > Date.now();
+  return `<button class="${cls}${on ? ' cooling' : ''}" data-act="${act}" data-cd-label="${label}"` +
+    (on ? ` data-cd="${end}" data-cd-lock="1"${only ? ' data-cd-only="1"' : ''} disabled` : '') +
+    `>${on && only ? cdClock(end - Date.now()) : label}</button>`;
+}
+function cdPaint(el, now) {
+  const end = Number(el.dataset.cd) || 0;
+  const left = end - (now || Date.now());
+  if (left > 0) {
+    el.classList.add('cooling');
+    if (el.dataset.cdLock === '1') el.disabled = true;
+    const txt = cdClock(left);
+    if (el.dataset.cdShown === txt) return;
+    el.dataset.cdShown = txt;
+    const only = el.dataset.cdOnly === '1';
+    el.innerHTML = (only ? '' : '<span class="cdlbl"></span>') + '<span class="cdtime">' + txt + '</span>';
+    if (!only) {
+      const lb = el.firstElementChild;
+      if (lb && lb.classList.contains('cdlbl')) lb.textContent = el.dataset.cdLabel || '';
+    }
+    return;
+  }
+  /* 00:00 — 즉시 원래 버튼으로 복귀 */
+  el.classList.remove('cooling');
+  el.textContent = el.dataset.cdLabel || '';
+  if (el.dataset.cdLock === '1') el.disabled = false;
+  delete el.dataset.cd; delete el.dataset.cdShown;
+}
+function cdTick() {
+  const list = document.querySelectorAll('#overlay [data-cd]');
+  if (!list.length) return;
+  const now = Date.now();
+  list.forEach(el => cdPaint(el, now));
+}
+
 /* ---------- 패널 ---------- */
 /* 같은 팝업을 다시 그릴 때 스크롤 위치를 그대로 유지한다.
    (모달을 새로 열 때만 맨 위에서 시작) */
@@ -1213,6 +1284,7 @@ function openSheet(html) {
     apply();
     requestAnimationFrame(apply);
   }
+  cdTick(); /* 새로 그린 팝업의 쿨타임 버튼을 바로 카운트다운 상태로 */
 }
 function closeSheet() {
   const ov = $('#overlay');
@@ -1279,7 +1351,7 @@ const Panel = {
         if (!f) { cells.push(`<div class="treatcell empty" data-act="treatSel" data-arg="${i}"></div>`); continue; }
         const d = TREATS[f.grade];
         cells.push(`<div class="treatcell ${UI.treatSel === i ? 'sel' : ''}" data-act="treatSel" data-arg="${i}">
-          <svg viewBox="0 0 24 24" style="fill:${d.color};filter:drop-shadow(0 0 5px ${d.color}66)"><use href="#ic-treat-${d.ic}"/></svg>
+          ${treatImg(f.grade)}
           <span class="fl" style="color:${d.color}">${gLb(GRADES[f.grade])} ${treatName(f.grade)}</span></div>`);
       }
       let mergeInfo = '';
@@ -1287,26 +1359,28 @@ const Panel = {
         const cur = S.treats[UI.treatSel];
         let pairs = 0;
         for (let i = 0; i < fs; i++) if (S.treats[i] && S.treats[i].grade === cur.grade) pairs++;
-        mergeInfo = `<div class="item"><div class="ic">🦴</div><div class="grow"><div class="tt">${treatName(cur.grade)} ×${pairs}</div>
+        mergeInfo = `<div class="item"><div class="ic tart-ic">${treatImg(cur.grade)}</div><div class="grow"><div class="tt">${treatName(cur.grade)} ×${pairs}</div>
           <div class="ss">${t('같은 등급 2개 합성 →')} ${cur.grade < TREAT_MAX ? treatName(cur.grade + 1) : t('최고 등급')}</div></div>
           <button class="mini pri" data-act="treatMerge" ${pairs < 2 ? 'disabled' : ''}>${t('합성')}</button></div>`;
       }
       const emptyCells = treatEmpty();
       const maxCnt = Math.min(emptyCells, treatAffordable());
+      /* 헤더 아이콘은 보유한 가장 높은 등급의 간식 그림을 쓴다 (없으면 D) */
+      const bestG = S.treats.reduce((m, f) => (f && f.grade > m ? f.grade : m), 0);
       const maxLb = maxCnt > 0
         ? `${t('⚡ 최대 뽑기')} ${maxCnt}${t('회 ·')} ${fmtInt(maxCnt * 50)}${ico('dia')}`
         : (emptyCells <= 0 ? t('⚡ 최대 뽑기 · 간식 창고 가득 참') : t('⚡ 최대 뽑기 · 다이아 부족'));
       body = `
         <div class="item">
-          <div class="ic">🦴</div>
+          <div class="ic tart-ic">${treatImg(bestG)}</div>
           <div class="grow"><div class="tt">${t('간식 창고')} ${fs}/${TREAT_SLOT_MAX}${t('칸')}</div>
             <div class="ss">${fTier ? t('다음 +') + (fTier.slots - fs) + t('칸 · 확장은 환생해도 유지') : t('최대까지 확장 완료')}</div></div>
           <div class="rt">${fTier
             ? `<span class="rew">${fTier.cost}${ico('dia')}</span><button class="mini pri" data-act="buyTreatSlot">${t('＋칸 확장')}</button>`
             : '<button class=\"mini\" disabled>' + t('최대') + '</button>'}</div>
         </div>
-        <div class="row" style="gap:7px">
-          <button class="btn ghost grow" data-act="treatPull">${t('무료 뽑기')} ${S.cd.treat > Date.now() ? '(' + Math.ceil((S.cd.treat - Date.now()) / 1000) + 's)' : ''}</button>
+        <div class="row treatbtns" style="gap:7px">
+          ${cdButton('treatPull', 'btn ghost grow', t('무료 뽑기'), S.cd.treat || 0)}
           <button class="btn primary grow" data-act="treatPullDia">50${ico('dia')} ${t('뽑기')}</button>
           <button class="btn ghost grow" data-act="autoFishMerge">${t('🔧 자동합성')}</button>
         </div>
@@ -1342,10 +1416,12 @@ const Panel = {
         const owned = S.skins.owned.includes(sk.k);
         const locked = !owned && (sk.unlock && S.bestStage < sk.unlock);
         const wears = slots.map((v, i) => v === sk.k ? (i + 1) : 0).filter(Boolean);
-        return `<div class="skincard ${wears.includes(UI.skinSlot + 1) ? 'sel' : ''} ${locked ? 'locked' : ''}" data-act="${owned ? 'equipSkin' : 'buySkin'}" data-arg="${sk.k}">
+        const wornSlot = wears[0] || 0;
+        const wornElse = wornSlot > 0 && wornSlot !== UI.skinSlot + 1;
+        return `<div class="skincard ${wornSlot === UI.skinSlot + 1 ? 'sel' : ''} ${wornElse ? 'worn' : ''} ${locked ? 'locked' : ''}" data-act="${owned ? 'equipSkin' : 'buySkin'}" data-arg="${sk.k}"${wornSlot ? ` data-worn="${wornSlot}"` : ''}>
           <img src="${ASSETS[sk.sprite]}" alt="" style="filter:drop-shadow(0 3px 4px #000) hue-rotate(${sk.hue || 0}deg) saturate(1.15)">
           <div class="sn">${skinName(sk.k)}</div><div class="sb">${skinDesc(sk.k)}</div>
-          ${wears.length ? `<div class="sw">${wears.join('·')}${t('번 용병')}</div>` : ''}
+          ${wornSlot ? `<div class="sw">${wornSlot}${t('번 용병')}${t(' 장착 중')}</div>` : ''}
           ${owned ? '' : `<div class="sl">${locked ? 'STAGE ' + sk.unlock : sk.cost + ico('dia')}</div>`}
         </div>`;
       }).join('') + `</div>`;
@@ -1456,8 +1532,6 @@ const Panel = {
     const wReady = WEEKLY.filter(d => Missions.claimable(d, true));
     const dSum = dReady.reduce((a, d) => a + d.rew, 0);
     const wSum = wReady.reduce((a, d) => a + d.rew, 0);
-    const bossCd = Math.max(0, (S.cd.boss || 0) - Date.now());
-    const chCd = Math.max(0, (S.cd.challenge || 0) - Date.now());
     openSheet(`
       <div class="sheet">
         <div class="shead"><h3>${t('임무')}</h3><span class="sub">${t('일일 초기화까지')} ${hh}:${mm}</span><button class="x" data-act="close">✕</button></div>
@@ -1473,12 +1547,12 @@ const Panel = {
             <div class="item">
               <div class="ic">💀</div>
               <div class="grow"><div class="tt">${t('1분 보스전')}</div><div class="ss">${t('60초 안에 IRON TUSK에 누적 피해 · 다이아 보상')}</div></div>
-              <div class="rt"><button class="mini pri" data-act="startBoss" ${bossCd > 0 ? 'disabled' : ''}>${bossCd > 0 ? Math.ceil(bossCd / 1000) + 's' : t('도전')}</button></div>
+              <div class="rt">${cdButton('startBoss', 'mini pri', t('도전'), S.cd.boss || 0, true)}</div>
             </div>
             <div class="item">
               <div class="ic">🪓</div>
               <div class="grow"><div class="tt">${t('1분 파괴 도전')}</div><div class="ss">${t('60초 동안 장애물 최대 파괴 · 파괴 수에 따라 보상')}</div></div>
-              <div class="rt"><button class="mini pri" data-act="startChallenge" ${chCd > 0 ? 'disabled' : ''}>${chCd > 0 ? Math.ceil(chCd / 1000) + 's' : t('도전')}</button></div>
+              <div class="rt">${cdButton('startChallenge', 'mini pri', t('도전'), S.cd.challenge || 0, true)}</div>
             </div>
           </div>
           <div class="sectiontitle">${t('전투 버프 (광고 · 5분)')}</div>
@@ -1588,11 +1662,18 @@ const Panel = {
         ${row('🐾', t('펫 — 3슬롯 동시 출격'), t('펫을 최대 3마리까지 동시에 데리고 다닙니다. 화력·골드·치명타 확률·치명타 피해·연사·보스 피해 보너스가 전부 합산됩니다. (수집 → 펫)'))}
         ${row('🦴', t('간식 창고 — 치명타 확률 / 피해'), t('같은 등급 간식 2개를 합성해 26등급까지 키웁니다. 치명타 확률은 100%까지 그대로 발동하고, 100%를 넘는 초과분은 치명타 피해(초과 ×') + CRIT_OVER_TO_DMG + t(')로 전환되어 한 푼도 버려지지 않습니다. (수집 → 간식 창고)'))}
         ${row('🔧', t('무기 합성 — 26등급 · 500칸'), t('같은 종류·같은 등급 총 2정을 드래그(또는 탭 2번)하면 한 단계 위 등급이 됩니다. D → ★3 총 26단계. 인벤토리는 최대 500칸(100칸 단위 페이지)까지 확장되고, 최고등급 정렬·자동합성을 지원합니다.'))}
+        ${row('⚡', nm4({ ko: '연사 — 초당 90발 · 초과분은 피해로', en: 'Fire Rate — 90 shots/s, overflow → damage', ja: '連射 — 毎秒90発・超過分はダメージへ', zh: '射速 — 每秒90发·超出转伤害' }),
+          nm4({ ko: '연사 강화는 초당 90발까지 실제로 발사되고, 그 위의 연사는 1발 피해로 전환됩니다. 연사를 아무리 올려도 화력이 버려지지 않고, 적 체력도 실제 화력에 맞춰 계산되어 스테이지가 막히지 않습니다.',
+            en: 'Fire rate fires up to 90 shots per second; anything beyond that is converted into per-shot damage. No upgrade is wasted, and enemy HP is scaled to your real firepower, so stages never stall.',
+            ja: '連射は毎秒90発まで実際に発射され、それを超える連射は1発のダメージに変換されます。強化が無駄にならず、敵の体力も実際の火力に合わせて計算されるため、ステージが詰まりません。',
+            zh: '射速每秒最多实际发射90发，超出的射速会转换为一发伤害。强化不会被浪费，敌人血量也按实际火力计算，关卡不会卡住。' }))}
         ${row('🌀', t('환생 — 영구 성장'), t('STAGE 10부터 환생할 수 있습니다. 스테이지·골드·스탯은 초기화되지만 총기·간식 창고·스킨·펫·인벤토리 확장·환생 포인트는 그대로 유지됩니다. 환생 포인트로 화력·연사·골드 영구 강화. (환생 버튼)'))}
         ${row('💡', t('막힐 때'), t('화력 자동배치 → 같은 총 합성 → 안 되면 환생 순서로 진행하면 가장 빨리 앞으로 나갑니다. 보스 구역(5스테이지마다)은 분대 3슬롯을 먼저 여는 게 효율적입니다.'))}
         <div class="tiny">${t('화면 흔들림이 불편하면 이 창의 설정 탭에서 바로 끌 수 있습니다.')}</div>`;
     } else {
       body = `
+        ${row('☁️', t('계정 · 클라우드 세이브'), Account.statusLine(), `<button class="mini pri" data-act="acctOpen">${t('열기')}</button>`)}
+        <div class="hr"></div>
         ${row('🔊', t('효과음'), S.muted ? t('사격·합성·보상 효과음 꺼짐') : t('사격·합성·보상 효과음 켜짐'), tg('sound', !S.muted))}
         ${row('💥', t('화면 흔들림'), shakeOn() ? t('보스 등장·처치에만 약하게 흔들립니다') : t('화면 흔들림 꺼짐 (가장 편안함)'), tg('shake', shakeOn()))}
         ${row('⚙️', t('자동 업그레이드'), S.ads.autoUpgrade ? (settingsOn('autoUp') ? t('골드가 남으면 화력·연사·수금 자동 강화') : t('자동 강화 꺼짐 (직접 강화)')) : t('상점에서 구매하면 사용할 수 있습니다'), S.ads.autoUpgrade ? tg('autoUp', settingsOn('autoUp')) : '<button class=\"mini pri\" data-act=\"openShop\">' + t('상점') + '</button>')}
@@ -1603,6 +1684,7 @@ const Panel = {
         </div>
         ${row('🔔', t('보상형 광고'), S.ads.removed ? t('광고 제거 패스 적용 중 (즉시 수령)') : t('광고 보고 2배 버프·다이아 수령'))}
         <div class="hr"></div>
+        ${row('🎬', t('타이틀 화면 다시 보기'), t('타이틀 · 로딩 화면을 처음부터 다시 재생합니다'), `<button class="mini pri" data-act="replayIntro">${t('다시 보기')}</button>`)}
         <button class="btn ghost wide" data-act="setTab" data-arg="help">${t('도움말 보기 (스킨 · 펫 · 간식 창고 · 합성 · 환생)')}</button>
         <div class="tiny">${t('배경음악은 없고 효과음만 재생됩니다. 설정은 저장되어 다음에 켜도 그대로 유지됩니다.')}</div>`;
     }
@@ -1776,6 +1858,14 @@ const ACTIONS = {
     if (!skinExists(k) || !skinOwned(k)) { toast(t('아직 보유하지 않은 스킨입니다')); return; }
     const slots = ensureSkinSlots();
     const i = (UI.skinSlot >= 0 && UI.skinSlot < SKIN_SLOTS_MAX) ? UI.skinSlot : 0;
+    /* 한 스킨은 한 용병만 — 다른 슬롯에 이미 입고 있으면 중복 장착을 막는다 */
+    const other = slots.indexOf(k);
+    if (other >= 0) {
+      if (other === i) { toast(skinName(k) + t(' 은(는) 이미 용병 ') + (i + 1) + t('번 슬롯에 장착 중입니다')); SFX.fail(); }
+      else { toast(skinName(k) + t(' 은(는) 이미 용병 ') + (other + 1) + t('번 슬롯에 장착 중입니다'), 2000); SFX.fail(); }
+      Panel.collect('skin');
+      return;
+    }
     slots[i] = k;
     S.skins.equipped = slots[0] || 'rookie';
     SFX.click();
@@ -1807,13 +1897,20 @@ const ACTIONS = {
     if (!S.skins.owned.includes(k)) S.skins.owned.push(k);
     const slots = ensureSkinSlots();
     const i = (UI.skinSlot >= 0 && UI.skinSlot < SKIN_SLOTS_MAX) ? UI.skinSlot : 0;
-    slots[i] = k;
+    /* 이미 다른 용병이 입고 있는 스킨이면 해금만 하고 장착은 건드리지 않는다 */
+    const other = slots.indexOf(k);
+    if (other < 0) slots[i] = k;
     S.skins.equipped = slots[0] || 'rookie';
-    SFX.prestige(); toast(skinName(k) + t(' 해금 · 용병 ') + (i + 1) + t(' 장착'));
+    SFX.prestige();
+    toast(other >= 0
+      ? skinName(k) + t(' 해금 · 이미 용병 ') + (other + 1) + t('번 슬롯에 장착 중')
+      : skinName(k) + t(' 해금 · 용병 ') + (i + 1) + t(' 장착'));
     Panel.collect('skin'); UI.syncAll(); save();
   },
   /* 설정 · 도움말 */
   setTab: (v) => { UI.setTab = (v === 'help') ? 'help' : 'config'; Panel.settings(UI.setTab); },
+  /* 설정 → 타이틀 화면 다시 보기: 설정 창을 닫고 기동 화면을 처음부터 재생 */
+  replayIntro: () => { SFX.click(); closeSheet(); Splash.replay(); },
   /* 언어 전환 — HUD·탭·현재 화면이 즉시 바뀐다 */
   setLang: (k) => {
     if (!setLang(k)) return;
@@ -1999,6 +2096,8 @@ const ACTIONS = {
   },
   prestigeBoostAd: () => { },
 };
+/* 계정 · 클라우드 세이브 동작 (src/account.js) */
+Object.assign(ACTIONS, Account.actions);
 function finishPrestige(gain) {
   S.prestigePts += gain;
   S.prestigeCount++;
@@ -2382,6 +2481,7 @@ function mainTick() {
   UI.syncHud();
   UI.syncStats();
   UI.syncBuffs();
+  cdTick(); /* 쿨타임 버튼 — 매초 남은 시간 갱신 */
   autoUpgradeTick();
   const now = performance.now();
   if (now - saveT > 8000) { saveT = now; save(); }
@@ -2391,20 +2491,75 @@ function mainTick() {
 /* ---------- 기동 화면(스플래시) ---------- */
 const Splash = {
   el: null, t0: 0, minMs: 950, done: false, pending: null, skipped: false,
+  _anim: null, _tap: false, _fading: false, _waitTimer: null, _res: null,
   init() {
     this.el = $('#splash');
     this.t0 = performance.now();
     if (!this.el) { this.done = true; return; }
+    this.bindTap();
     // 같은 세션에서 다시 들어오면(=백그라운드 복귀·재진입) 로딩 화면 없이 바로 전환
     let seen = false;
     try { seen = sessionStorage.getItem('cmbg_splashed') === '1'; } catch (e) { seen = false; }
     if (seen) { this.skip(); return; }
-    this.el.addEventListener('pointerdown', () => { this.minMs = 0; this.finish(); });
     this.progress(0, 1);
+  },
+  /* 탭하면 남은 로딩 시간을 건너뛴다 (최초 기동 · 다시 보기 공통) */
+  bindTap() {
+    if (!this.el || this._tap) return;
+    this._tap = true;
+    this.el.addEventListener('pointerdown', () => this.skipNow());
+  },
+  skipNow() {
+    if (this.done || !this.el) return;
+    this.minMs = 0;
+    if (!this.pending) this.finish();
+    clearTimeout(this._waitTimer);
+    this._fade();
+  },
+  _fade() {
+    if (this._fading || !this.el) return;
+    this._fading = true;
+    if (this._anim) { clearInterval(this._anim); this._anim = null; }
+    this.progress(1, 1);
+    this.el.classList.add('out');
+    setTimeout(() => {
+      this.done = true;
+      this._fading = false;
+      this.el.classList.add('gone');
+      this.el.style.display = 'none';
+      this.markSeen();
+      const res = this._res; this._res = null;
+      if (res) res();
+    }, 300);
+  },
+  /* 설정 → 타이틀 화면 다시 보기: 세션 스킵 표식을 지우고 기동 화면을 처음부터 재생한다 */
+  replay() {
+    if (!this.el) return false;
+    try { sessionStorage.removeItem('cmbg_splashed'); } catch (e) { /* private mode */ }
+    if (this._anim) { clearInterval(this._anim); this._anim = null; }
+    this.done = false; this.pending = null; this.skipped = false; this._res = null; this._fading = false;
+    clearTimeout(this._waitTimer);
+    this.t0 = performance.now(); this.minMs = 950;
+    this.el.style.display = '';
+    this.el.classList.remove('out', 'gone');
+    const fill = $('#spFill');
+    if (fill) { fill.style.transition = 'none'; fill.style.width = '0%'; void fill.offsetWidth; fill.style.transition = ''; }
+    this.progress(0, 1);
+    this.bindTap();
+    // 첫 기동과 같은 느낌으로 로딩바를 채운다
+    let n = 0;
+    const total = 20;
+    this._anim = setInterval(() => {
+      this.progress(++n, total);
+      if (n >= total) { clearInterval(this._anim); this._anim = null; }
+    }, 42);
+    this.finish();
+    return true;
   },
   skip() {
     this.skipped = true;
     this.done = true;
+    if (this._anim) { clearInterval(this._anim); this._anim = null; }
     if (this.el) { this.el.classList.add('gone'); this.el.style.display = 'none'; }
   },
   markSeen() {
@@ -2423,18 +2578,9 @@ const Splash = {
     if (this.pending) return this.pending;
     if (!this.el) { this.done = true; return Promise.resolve(); }
     this.pending = new Promise(res => {
+      this._res = res;
       const wait = Math.max(0, this.minMs - (performance.now() - this.t0));
-      setTimeout(() => {
-        this.progress(1, 1);
-        this.el.classList.add('out');
-        setTimeout(() => {
-          this.done = true;
-          this.el.classList.add('gone');
-          this.el.style.display = 'none';
-          this.markSeen();
-          res();
-        }, 300);
-      }, wait);
+      this._waitTimer = setTimeout(() => this._fade(), wait);
     });
     return this.pending;
   }
@@ -2442,6 +2588,8 @@ const Splash = {
 
 async function boot() {
   load();
+  // 계정에 로그인되어 있으면 서버 세이브를 먼저 확인한다 (오프라인이면 기기 세이브로 계속)
+  try { await Account.boot(); } catch (e) { /* 서버가 없어도 게임은 그대로 시작 */ }
   initLang();
   applyStoreEntitlements();
   checkReset();
@@ -2464,9 +2612,12 @@ async function boot() {
   // 테스트 훅
   window.__AD_CONFIG = AD_CONFIG;
   window.__GAME__ = {
-    S, Battle, UI, Panel, Ads, Missions, GRADES, TREATS, GMAX, TREAT_MAX, SKINS, PETS, LANGS, LANG, t, nm4, setLang, detectLang,
+    S, Battle, UI, Panel, Ads, Missions, GRADES, TREATS, TREAT_ART, treatArt, GMAX, TREAT_MAX, SKINS, PETS, LANGS, LANG, t, nm4, setLang, detectLang, Account,
     DAILY, WEEKLY, SKIN_SLOTS_MAX, skinSlotList, skinBonusSum, ensureSkinSlots, skinDef, skinB,
     CRIT_MAX, CRIT_OVER_TO_DMG, OFFLINE_MAX_H, treatStats, fmtPct, settingsOn, shakeOn, autoUpOn,
+    HP_MIN_S, HP_MAX_S, BOSS_HP_MUL, BOSS_HP_MAX_S, STAGE_HP_BASE, STAGE_HP_GROW,
+    STAGE_GOLD_BASE, STAGE_GOLD_GROW, statCost, statCostOf,
+    SHOT_CAP_S, SHOT_MAX_PER_FRAME, gunFireRate,
     mergePair, gLb, checkReset, ACTIONS, FIX: {
       setStage(n) { S.stage = n; Battle.resetStage(); UI.syncAll(); },
       addGold(n) { S.gold += n; UI.syncHud(); UI.syncStats(); },
@@ -2474,7 +2625,7 @@ async function boot() {
       reset() { localStorage.removeItem(SAVE_KEY); location.reload(); },
       state() { return JSON.parse(JSON.stringify(S)); }
     },
-    save, doPull, autoDeploy, finishPrestige, settleOffline, autoMergeAll, Hold,
+    save, load, doPull, autoDeploy, finishPrestige, settleOffline, autoMergeAll, Hold,
     Store, STORE, STORE_ORDER, STORE_DIA_SKUS, applyStoreEntitlements,
     lastPull: () => LAST_PULL, pullGradeA, compressGuns, Splash, packInventoryByRank, autoUpgradeTick,
   };

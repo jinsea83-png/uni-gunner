@@ -341,6 +341,14 @@ body{
 .btn.ghost{background:#16232d;}
 .btn.pri2{border-color:#7de3c3;background:linear-gradient(180deg,#1d3b34,#122722);color:#b8ffe9;box-shadow:0 2px 9px rgba(60,220,180,.18);}
 .btn:disabled{opacity:.55;filter:saturate(.55);cursor:default;}
+/* 쿨타임 실시간 카운트다운 — 버튼 안에서 남은 시간이 매초 줄어든다 */
+.btn.cooling{flex-direction:column;gap:1px;line-height:1.1;padding:6px 10px;min-height:46px;}
+.btn.cooling .cdlbl{font-size:10px;font-weight:800;letter-spacing:.02em;opacity:.9;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.btn.cooling .cdtime{font-size:15px;font-weight:900;letter-spacing:.05em;color:#ffd166;font-variant-numeric:tabular-nums;}
+.btn.cooling:disabled{opacity:.9;filter:none;}
+.mini.cooling{font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+.mini.cooling .cdtime{color:#ffe08a;}
+.mini.cooling:disabled{opacity:.85;filter:none;}
 .btn.wide{width:100%;}
 .row{display:flex;align-items:center;gap:9px;}
 .row .grow{flex:1;min-width:0;}
@@ -435,15 +443,27 @@ body{
 .card .cg{font-size:9.5px;color:#c7d4e0;}
 /* aquarium */
 .treatgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+/* 좁은 화면에서도 간식 뽑기 버튼 3개가 한 줄에 들어가도록 */
+@media (max-width:379px){
+  .treatbtns .btn{font-size:12px;padding:11px 6px;gap:4px;white-space:nowrap;}
+  .treatbtns .btn .ico{height:19px;}
+}
 .treatcell{
-  aspect-ratio:1/1;border-radius:11px;border:1.5px solid rgba(148,180,210,.22);position:relative;overflow:hidden;
+  aspect-ratio:1/1.1;border-radius:11px;border:1.5px solid rgba(148,180,210,.22);position:relative;overflow:hidden;
   background:radial-gradient(circle at 50% 30%, #173a4c, #08131a 75%);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:4px 4px 0;box-sizing:border-box;
 }
 .treatcell.empty{border-style:dashed;border-color:rgba(148,180,210,.16);}
 .treatcell.sel{border-color:#6fe3ff;box-shadow:0 0 12px rgba(111,227,255,.55);}
 .treatcell svg{width:76%;height:76%;}
-.treatcell .fl{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:9.5px;font-weight:900;text-shadow:0 1px 2px #000;}
+.treatcell .tart{width:100%;height:0;flex:1 1 auto;min-height:0;object-fit:contain;padding:2px 5px;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));pointer-events:none;}
+.treatcell.sel .tart{filter:drop-shadow(0 0 7px rgba(111,227,255,.75)) drop-shadow(0 2px 4px rgba(0,0,0,.5));}
+.item .ic.tart-ic{background:radial-gradient(circle at 50% 32%, #173a4c, #08131a 78%);}
+.item .ic .tart{width:100%;height:100%;object-fit:contain;padding:2px;box-sizing:border-box;}
+.treatcell .fl{position:relative;width:100%;text-align:center;font-size:9.5px;line-height:1.08;font-weight:900;
+  padding:1px 0 3px;text-shadow:0 1px 2px #000;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;}
 /* pet slots */
 .petslots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
 .petslot{
@@ -512,3 +532,18 @@ body{
   .tab{font-size:11.5px;gap:2px;}
   .tab svg{width:21px;height:21px;}
 }
+
+/* ============ 계정 · 클라우드 세이브 ============ */
+.acctbtn{position:relative;}
+.acctbtn .st{position:absolute;right:1px;bottom:1px;width:8px;height:8px;border-radius:50%;background:#94a3b8;border:1.5px solid #111b24;box-shadow:0 0 4px rgba(0,0,0,.7);}
+.acctbtn.acct-on .st{background:#34d399;}
+.acctbtn.acct-off .st{background:#ffb020;}
+.acct_in{display:block;width:100%;margin:3px 0;padding:9px 10px;border-radius:9px;border:1.5px solid rgba(148,180,210,.4);background:#0f1a22;color:#f8fafc;font-size:13px;font-weight:700;font-family:inherit;-webkit-appearance:none;appearance:none;}
+.acct_in:focus{outline:none;border-color:#ffb020;}
+.acct_in::placeholder{color:#8296a8;font-weight:600;font-size:12px;}
+.acct_note{font-size:11.5px;line-height:1.55;color:#bfe6ff;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:9px;padding:8px 9px;margin:6px 0;}
+.acct_note.warn{color:#ffe6b3;background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.4);}
+.acct_head h3{font-size:15px;}
+.acctsheet{max-height:86vh;display:flex;flex-direction:column;overflow:hidden;}
+.acctsheet .shead{flex:0 0 auto;}
+.acctsheet .sbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;}

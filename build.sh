@@ -18,6 +18,8 @@ out=index.html.tmp
   printf '\n'
   cat src/i18n.js
   printf '\n'
+  cat src/account.js
+  printf '\n'
   cat src/game1.js
   printf '\n'
   cat src/game2.js

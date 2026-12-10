@@ -1,0 +1,14 @@
+.git
+.gitignore
+android
+www
+node_modules
+screenshots
+tests
+assets
+store
+downloader
+*.apk
+*.aab
+*.db
+__pycache__

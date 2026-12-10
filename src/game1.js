@@ -215,6 +215,13 @@ const TREATS = [
   { k: '★3',  nm:{ko:'신화의 황금 뼈다귀',en:'Mythic Golden Bone',ja:'神話の黄金骨',zh:'神话黄金骨'}, ic:'gbone', color: '#ffd1f5', crit: 335544.32, dmg: 6750000 },
 ];
 const TREAT_MAX = TREATS.length - 1; // 간식 등급 상한 (25)
+/* 간식 아이콘 — 등급마다 직접 제작한 3D 렌더 PNG (어두운 남색 슬롯 배경에 맞춘 투명 배경)
+   파일명: assets/treat-<2자리 등급번호>-<등급키>.png */
+const TREAT_ART = TREATS.map((d, i) => 'assets/treat-' + String(i).padStart(2, '0') + '-' + (GRADES[i] ? GRADES[i].k : d.k) + '.png');
+function treatArt(g) { return TREAT_ART[clamp(parseInt(g, 10) || 0, 0, TREAT_MAX)] || TREAT_ART[0]; }
+function treatImg(g, cls) {
+  return '<img class="tart' + (cls ? ' ' + cls : '') + '" src="' + treatArt(g) + '" alt="" draggable="false" loading="lazy">';
+}
 function treatDef(g) { return TREATS[g] || TREATS[0]; }
 function treatName(g) { return nm4(treatDef(g).nm); }
 function treatDesc(g) {
@@ -269,6 +276,14 @@ function ensurePetSlots() {
   if (!Array.isArray(S.pets.slots)) S.pets.slots = [S.pets.equipped && S.pets.equipped !== 'none' ? S.pets.equipped : null, null, null];
   while (S.pets.slots.length < PET_SLOTS_MAX) S.pets.slots.push(null);
   S.pets.slots = S.pets.slots.slice(0, PET_SLOTS_MAX);
+  /* 같은 펫 중복 장착은 첫 번째 슬롯만 남기고 정리 */
+  const seen = new Set();
+  for (let i = 0; i < PET_SLOTS_MAX; i++) {
+    const k = S.pets.slots[i];
+    if (!k || k === 'none' || seen.has(k)) { S.pets.slots[i] = null; continue; }
+    seen.add(k);
+  }
+  S.pets.equipped = S.pets.slots[0] || 'none';
   return S.pets.slots;
 }
 function equippedPets() {
@@ -349,12 +364,16 @@ let S = defaultState();
 
 function save() {
   try {
+    /* 서버 세이브를 받아들이는 중에는 옛 메모리 상태를 쓰지 않는다 (적용 직후 새로고침되므로) */
+    if (typeof Account !== 'undefined' && Account.adopting) return;
     S.lastSeen = Date.now();
     // 저장 직전 수치 보정 — NaN/Infinity는 JSON에서 null이 되어 세이브가 망가진다
     S.gold = clampGold(S.gold);
     S.dia = clampGold(S.dia);
     if (S.stats_total) S.stats_total.goldEarned = clampGold(S.stats_total.goldEarned);
     localStorage.setItem(SAVE_KEY, JSON.stringify(S));
+    /* 로그인 상태면 서버로도 흘려보낸다 (debounce · 실패하면 이 기기 세이브로 계속) */
+    if (typeof Account !== 'undefined' && Account.touch) Account.touch();
   } catch (e) { /* ignore quota */ }
 }
 function load() {
@@ -429,13 +448,19 @@ function load() {
     let sslots = Array.isArray(so.slots) ? so.slots.slice(0, SKIN_SLOTS_MAX) : [];
     while (sslots.length < SKIN_SLOTS_MAX) sslots.push(null);
     if (!sslots[0] && so.equipped && skinExists(so.equipped) && (so.equipped === 'rookie' || sowned.includes(so.equipped))) sslots[0] = so.equipped;
+    const sseen = new Set();
     for (let i = 0; i < SKIN_SLOTS_MAX; i++) {
       const k = sslots[i];
-      if (!k || !skinExists(k) || !(k === 'rookie' || sowned.includes(k))) { sslots[i] = null; }
+      /* 같은 스킨 중복 장착은 첫 번째 슬롯만 남기고 정리 (구 세이브 호환) */
+      if (!k || !skinExists(k) || !(k === 'rookie' || sowned.includes(k)) || sseen.has(k)) { sslots[i] = null; continue; }
+      sseen.add(k);
     }
     S.skins = { owned: sowned, slots: sslots, equipped: sslots[0] || 'rookie' };
     return true;
-  } catch (e) { return false; }
+  } catch (e) {
+    try { console.warn('[save] load failed:', e && e.message); } catch (_) { /* ignore */ }
+    return false;
+  }
 }
 
 /* ---------- 파생 수치 ---------- */
@@ -462,14 +487,19 @@ function skinDesc(k) { const d = bonusText(skinB(k)); return d || t('기본 지�
 /* ---------- 스킨 슬롯 (용병 1·2·3 각각 개별 장착) ----------
    예전 세이브는 S.skins.equipped 문자열 하나였으므로, slots 배열이 없으면
    1번 용병 슬롯으로 자동 승계한다. 3칸 모두 처음부터 열려 있고(해당 스킨 보유가 조건),
-   같은 스킨을 여러 용병에게 입히는 것도 허용한다. */
+   같은 스킨을 여러 용병에게 중복으로 입히는 것은 허용하지 않는다 — 한 스킨은 한 슬롯만. */
 const SKIN_SLOTS_MAX = 3;
 function skinSlotList() {
   const sk = S.skins || {};
   let arr = Array.isArray(sk.slots) ? sk.slots.slice(0, SKIN_SLOTS_MAX) : [];
   if (!arr.length && sk.equipped) arr = [sk.equipped];
   while (arr.length < SKIN_SLOTS_MAX) arr.push(null);
-  return arr.map(k => (k && skinExists(k) && skinOwned(k)) ? k : null);
+  const seen = new Set();
+  return arr.map(k => {
+    if (!k || !skinExists(k) || !skinOwned(k) || seen.has(k)) return null;
+    seen.add(k);
+    return k;
+  });
 }
 function ensureSkinSlots() {
   if (!S.skins) S.skins = { owned: ['rookie'], equipped: 'rookie' };
@@ -574,8 +604,25 @@ function goldValue() {
   const buff = goldBuffOn() ? 2 : 1;
   return safeNum(base * perm * skin * pet * buff);
 }
-function statCost(lvl) { return Math.min(MAX_NUM, 50 * Math.pow(1.16, lvl - 1)); }
+function statCost(lvl) { return Math.min(MAX_NUM, 45 * Math.pow(1.15, lvl - 1)); }
 function statCostOf(k) { return safeNum(Math.ceil(statCost(S.stats[k]))); }
+
+/* ---------- 스테이지 템포 정책 (무과금 진행 보호) ----------
+   적 1기 처치 시간 = 적 체력 / 분대 DPS. 체력 곡선만 두면 성장이 빨라질 때 스테이지가
+   순식간에 지나가고(템포 붕괴), 반대로 스탯 강화를 놓친 무과금은 체력 벽에 막혀
+   주간 미션을 못 깨는 문제가 있었다. 그래서 처치 시간에 하한·상한을 둔다.
+   · HP_MIN_S  1.9초 — 아무리 강해도 적 1기는 최소 1.9초(스테이지 템포 유지)
+   · HP_MAX_S  3.6초 — 스탯을 거의 안 올려도 적 1기는 3.6초를 넘지 않음(진행 정체 방지)
+   · BOSS_HP_MUL 14 — 보스 스테이지 체력 = 일반 적의 14배(26배 → 14배, 5스테이지마다 오는 벽 완화)
+   · BOSS_HP_MAX_S 44 — 보스도 DPS의 44초를 넘지 않게 상한 */
+const HP_MIN_S = 1.9;
+const HP_MAX_S = 3.6;
+const BOSS_HP_MUL = 14;
+const BOSS_HP_MAX_S = 44;
+const STAGE_HP_BASE = 380;      // 420 → 380 (스테이지 1 기준)
+const STAGE_HP_GROW = 1.55;     // 1.72 → 1.55 (스테이지당 체력 증가)
+const STAGE_GOLD_BASE = 60;     // 55 → 60
+const STAGE_GOLD_GROW = 1.6;    // 1.58 → 1.6
 
 function gunAt(i) { return S.guns[i] || null; }
 function equippedIds() { return S.squad.filter(Boolean); }
@@ -583,6 +630,19 @@ function catDamage(gun) {
   if (!gun) return safeNum(atkValue() * 0.5);
   const f = FAMS[gun.fam], gr = GRADES[gun.grade];
   return safeNum(atkValue() * f.dmg * gr.mult);
+}
+/* ---------- 연사 상한 · 초과분 → 1발 피해 전환 ----------
+   프레임당 1발만 쏘면 실제 연사는 초당 60발에서 멈추는데, 적 체력은 '명목 DPS'로 잡혀 있어서
+   연사 레벨이 오를수록 적이 지워지지 않고 스테이지가 사실상 막혔다(무과금 주간 미션 불가의 원인).
+   이제 초당 90발까지 실제로 쏘고, 그 위의 연사는 1발 피해 배율로 전환한다.
+   → 화력·연사 성장이 버려지지 않고, 적 체력 계산과 실제 화력이 일치한다. */
+const SHOT_CAP_S = 90;         // 무기 1정의 실제 최대 발사 수(초당) — 30fps 저사양에서도 보장되는 값
+const SHOT_MAX_PER_FRAME = 3;  // 프레임당 최대 3발(60fps에서 초당 180발까지 소화)
+function gunFireRate(gun) {
+  if (!gun || !FAMS[gun.fam]) return { nominal: 0, rate: 0, overMul: 1 };
+  const nominal = (spdValue() / 100) / FAMS[gun.fam].rate;   // 스탯이 만든 명목 연사(발/초)
+  const rate = Math.min(nominal, SHOT_CAP_S);                // 실제로 발사하는 연사
+  return { nominal, rate, overMul: rate > 0 ? nominal / rate : 1 };  // 넘친 연사 → 피해 배율
 }
 function catDps(gun) {
   if (!gun) return 0;
