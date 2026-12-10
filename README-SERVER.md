@@ -31,7 +31,12 @@
 
 ## 배포
 
-### Render (Docker)
+### Render (가장 빠름)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/jinsea83-png/uni-gunner)
+
+위 버튼(또는 https://render.com/deploy?repo=https://github.com/jinsea83-png/uni-gunner)을 열고 Render 계정으로 이 저장소를 고르면 `render.yaml` 로 서비스가 만들어집니다. 배포가 끝나면 `https://<서비스>.onrender.com/api/health` 가 `{"ok":true,...}` 를 돌려줍니다.
+
+### Render (Docker 수동)
 1. New → Web Service → 이 저장소 연결, Runtime **Docker** 선택.
 2. 환경 변수 `DATA_DIR=/data`, Health Check Path `/api/health`.
 3. 세이브를 재시작 뒤에도 유지하려면 **Disk** 를 추가해 `/data` 에 붙입니다(유료 플랜).
