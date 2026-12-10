@@ -45,7 +45,7 @@ def main():
     src_assets = os.path.join(ROOT, "assets")
     if os.path.isdir(src_assets):
         shutil.copytree(src_assets, os.path.join(WWW, "assets"),
-                        ignore=shutil.ignore_patterns("raw"))
+                        ignore=shutil.ignore_patterns("raw", "app-icon*"))
 
     write_config(os.path.join(WWW, "config.js"), api)
     # 브라우저에서 저장소 루트를 그대로 열어 시험할 때도 같은 주소를 쓰게 한다
